@@ -1,10 +1,13 @@
 // Aurora · motion: one load sequence, then each section reveals once on scroll (GSAP).
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CustomEase } from 'gsap/CustomEase';
 import { SplitText } from 'gsap/SplitText';
 import type Lenis from 'lenis';
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(CustomEase, ScrollTrigger, SplitText);
+// leaves at once and settles softly: no pause between the finished logo and the opening photo
+CustomEase.create('open', '0.5,0.12,0.08,1');
 gsap.config({ nullTargetWarn: false });
 gsap.defaults({ ease: 'expo.out', duration: 1.1 });
 
@@ -37,25 +40,30 @@ const photo = () => {
 };
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
-/** Fills the logo from what has really arrived, and creeps a little in between so it never looks stuck. */
-async function preload() {
-  const fills = all('.ld b'), p = { v: 0 };
-  const draw = () => fills.forEach((b, i) => { b.style.transform = `translateY(${101 * (1 - gsap.utils.clamp(0, 1, p.v * 4 - i))}%)`; });
-  let got = 0.2;
-  const to = (v: number, d: number, ease: string) => gsap.to(p, { v, duration: d, ease, onUpdate: draw, overwrite: true });
-  const step = (v: number) => { got += v; to(got, 0.5, 'power2.out').then(() => { if (got < 0.99) to(Math.min(got + 0.15, 0.95), 5, 'power1.out'); }); };
-  step(0);
-  await Promise.race([Promise.all([document.fonts.ready.then(() => step(0.3)), photo().then(() => step(0.35)), wait(650)]), wait(8000)]);
-  await to(1, 0.35, 'power2.inOut');
+/**
+ * The four shapes fill one after another: scripts, font, photo, page ready. The fills are CSS transitions, so they run
+ * outside the main thread and keep flowing while the page is being prepared. A shape that has to wait creeps upwards.
+ */
+async function preload(prepare: () => void) {
+  const fills = all('.ld b');
+  const move = (i: number, y: number, ms: number, ease: string) => {
+    if (fills[i]) { fills[i].style.transition = `transform ${ms}ms ${ease}`; fills[i].style.transform = `translateY(${y}%)`; }
+  };
+  const limit = wait(8000);
+  const gates = [Promise.resolve(), document.fonts.ready, photo(), wait(0).then(prepare)];
+  for (let i = 0; i < gates.length; i++) {
+    move(i, 35, 6000, 'cubic-bezier(.1, .7, .3, 1)');
+    await Promise.race([gates[i], limit]);
+    move(i, 0, 420, 'cubic-bezier(.4, 0, .3, 1)');
+    await wait(i < 3 ? 190 : 330);
+  }
 }
-
-const BAR = '.hdr__logo, .hdr__nav ul, .hdr__cta, .hdr__burger';
 
 function load(morph: boolean, first: boolean) {
   const hero = one('.hero'), title = one('.hero__title');
   const tl = gsap.timeline({ defaults: { duration: 1.2 } });
   // on a photo page the opening card grows first; after a photo has flown in, or on a text page, the words come at once
-  const t = hero && !morph ? (first ? 0.85 : 0.6) : first ? 0.55 : 0.12;
+  const t = hero && !morph ? (first ? 0.7 : 0.6) : first ? 0.4 : 0.12;
   if (hero && !morph) {
     // after the loader the photo opens out of the logo, otherwise from a slightly smaller card
     let from = 'inset(7% 5% 7% 5% round 28px)';
@@ -64,15 +72,14 @@ function load(morph: boolean, first: boolean) {
       const h = hero.getBoundingClientRect(), l = ld.getBoundingClientRect();
       from = `inset(${l.top - h.top}px ${h.right - l.right}px ${h.bottom - l.bottom}px ${l.left - h.left}px round 10px)`;
     }
-    tl.fromTo(hero, { clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 16px)', duration: first ? 1.4 : 1.2, ease: 'expo.inOut', clearProps: 'clipPath' }, 0)
+    tl.fromTo(hero, { clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 16px)', duration: first ? 1.35 : 1.2, ease: first ? 'open' : 'expo.inOut', clearProps: 'clipPath' }, 0)
       .fromTo('.hero__media', { scale: 1.14 }, { scale: 1, duration: 1.6, ease: 'power3.out', force3D: true }, 0);
   }
-  if (first) tl.to('.ld i', { x: (i) => (i % 2 ? 46 : -46), y: (i) => (i > 1 ? 46 : -46), opacity: 0, duration: 0.7, ease: 'power3.in' }, 0)
-    .add(() => document.documentElement.classList.remove('load'), 0.72);
+  if (first) tl.to('.ld i', { x: (i) => (i % 2 ? 46 : -46), y: (i) => (i > 1 ? 46 : -46), opacity: 0, duration: 0.6, ease: 'power1.inOut' }, 0)
+    .add(() => one('.ld')?.remove(), 0.65);
   // Glass only fades, each piece by itself. Moving it makes the browser blur a new area every frame, which shimmers,
   // and a half-transparent parent would switch the blur off until the end.
   const glass = { opacity: 1, duration: 1.3, ease: 'sine.inOut', clearProps: 'opacity' };
-  if (first) tl.fromTo(BAR, { opacity: 0 }, { ...glass, duration: 1, stagger: 0.07 }, t + 0.1);
   tl.add(() => { if (title) lines(title, { duration: 1.35, stagger: 0.11 }); }, t)
     .fromTo('.rise', { y: 26, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, clearProps: 'transform,opacity' }, t + 0.3)
     .fromTo('.hero__tags a', { opacity: 0 }, { ...glass, duration: 1, stagger: 0.06 }, t + 0.35)
@@ -144,16 +151,20 @@ export function motion(lenis: Lenis, morph = false) {
   // take over the hidden start state from the stylesheet, then play once the font is in
   const c = (ctx = gsap.context(() => {
     gsap.set('.rv, .rise, .pic, .hero__title, .hero__tags a, .hero__progress, .hero__thumbs .thumb:not([hidden])', { opacity: 0 });
-    if (document.documentElement.classList.contains('load')) gsap.set(BAR, { opacity: 0 });
     if (one('.hero') && !morph) gsap.set('.hero', { clipPath: 'inset(7% 5% 7% 5% round 28px)' });
   }));
   document.documentElement.classList.remove('anim');
   const first = document.documentElement.classList.contains('load');
   if (first) lenis.stop();
-  const ready = first ? preload() : Promise.race([Promise.all([document.fonts.ready, photo()]), wait(1200)]);
+  const root = document.documentElement;
+  // everything heavy (splitting, measuring, scroll triggers) happens while the logo is still filling
+  const prepare = () => { if (ctx === c) c.add(() => { scroll(); ScrollTrigger.refresh(); }); };
+  const ready = first ? preload(prepare) : Promise.race([Promise.all([document.fonts.ready, photo()]), wait(1200)]).then(() => {});
   ready.then(() => requestAnimationFrame(() => {
     if (ctx !== c) return;
-    c.add(() => { if (first) gsap.set('.hero', { visibility: 'visible' }); load(morph, first); scroll(); ScrollTrigger.refresh(); });
+    if (first) { one('.ld')?.classList.add('is-out'); root.classList.replace('load', 'intro'); }
+    c.add(() => { load(morph, first); });
+    if (!first) prepare();
     lenis.start();
   }));
 

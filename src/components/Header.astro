@@ -9,7 +9,7 @@ const here = Astro.url.pathname.replace(/\/?$/, '/');
 const isHere = (h: string) => (h === '' ? here === link() : here.startsWith(link(h)));
 ---
 <header class="hdr" data-hdr transition:persist="hdr">
-  <a href={link()} class="hdr__logo" aria-label="CREACY home"><Logo /></a>
+  <a href={link()} class="hdr__logo" aria-label="AURORA home"><Logo /></a>
   <nav class="hdr__nav" aria-label="Main">
     <ul data-hdr-nav>
       <i class="hdr__ind" data-hdr-ind aria-hidden="true"></i>
@@ -29,7 +29,7 @@ const isHere = (h: string) => (h === '' ? here === link() : here.startsWith(link
     --t: .75s var(--ease); --side: calc(var(--pad) + var(--hero-x)); --cta: 3.5rem;
     position: fixed; z-index: 70; top: calc(var(--pad) + var(--hero-y)); left: 50%; translate: -50% 0;
     width: calc(min(100%, var(--max)) - 2 * var(--side)); height: var(--hdr-h); padding: 0;
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     transition: width var(--t), top var(--t), height var(--t), padding var(--t);
   }
   /* the glass is its own layer, so it can fade without switching the blur off */
@@ -37,6 +37,8 @@ const isHere = (h: string) => (h === '' ? here === link() : here.startsWith(link
   .hdr__logo { justify-self: start; display: flex; border-radius: 8px; }
   .hdr__logo :global(.logo__mark) { width: 2rem; height: 2rem; transition: width var(--t), height var(--t); }
   .hdr__logo :global(.logo__word) { font-size: 1.125rem; transition: font-size var(--t); }
+  /* centred on the bar itself, so the changing width of the logo and the button never pushes the links aside */
+  .hdr__nav { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
   .hdr__nav ul { position: relative; display: flex; align-items: center; height: 3rem; padding: 0 4px; border-radius: 999px; background: rgba(24,23,28,.26); border: 1px solid rgba(255,255,255,.18); -webkit-backdrop-filter: blur(0.875rem) saturate(1.2); backdrop-filter: blur(0.875rem) saturate(1.2); transition: background-color .5s var(--ease), border-color .5s var(--ease); }
   .hdr__nav a { position: relative; display: block; padding: 0 clamp(16px, 2vw, 48px); line-height: 3rem; font-size: 0.9375rem; font-weight: 500; white-space: nowrap; color: rgba(255,255,255,.8); border-radius: 999px; transition: color .3s var(--ease), padding var(--t); }
   .hdr__nav a:hover, .hdr__nav a[aria-current] { color: #fff; }
@@ -58,13 +60,16 @@ const isHere = (h: string) => (h === '' ? here === link() : here.startsWith(link
   .hdr.is-compact :global(.hdr__cta .cta__pill) { padding: 0 1.125rem; font-size: 0.8125rem; }
   .hdr.is-compact .hdr__burger { background-color: transparent; border-color: transparent; }
 
+  /* first visit: hidden under the loader, then faded in. No inline styles, so a quick click can never leave the bar empty */
+  :global(html.intro) .hdr :is(.hdr__logo, .hdr__nav ul, .hdr__burger), :global(html.intro) .hdr :global(.hdr__cta) { animation: hdr-in 1s .7s cubic-bezier(.37, 0, .63, 1) backwards; }
+  @keyframes hdr-in { from { opacity: 0; } }
+
   @media (max-width: 1100px) {
     .hdr { --cta: 48px; }
     .hdr__nav a { padding: 0 14px; font-size: 14px; }
     .hdr :global(.hdr__cta .cta__pill) { padding: 0 20px; }
   }
   @media (max-width: 900px) {
-    .hdr { grid-template-columns: 1fr auto; }
     .hdr__nav { display: none; }
     .hdr__burger { display: grid; }
     .hdr.is-compact { width: min(26rem, calc(100% - 2 * var(--pad))); }

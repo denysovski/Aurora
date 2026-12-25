@@ -1,12 +1,16 @@
 ---
 import type { ComponentProps } from 'astro/types';
 import Base from './Base.astro';
+import { breadcrumbs } from '../seo';
 import PageHero from '../components/PageHero.astro';
 import Contact from '../components/Contact.astro';
-interface Props { name: string; description: string; hero: ComponentProps<typeof PageHero>; plainFooter?: boolean }
-const { name, description, hero, plainFooter = false } = Astro.props;
+interface Props { name: string; description: string; hero: ComponentProps<typeof PageHero>; plainFooter?: boolean; schema?: object[]; crumbs?: { name: string; path: string }[]; noindex?: boolean }
+const { name, description, hero, plainFooter = false, schema = [], crumbs = [], noindex = false } = Astro.props;
+// Google shows about 60 characters, so long names go without a second half
+const title = name.length > 48 ? `${name} · AURORA` : /photo/i.test(name) ? `${name} · AURORA` : `${name} · AURORA photography`;
+const trail = breadcrumbs([...crumbs, { name, path: Astro.url.pathname }]);
 ---
-<Base title={`${name} · CREACY`} description={description}>
+<Base title={title} description={description} image={hero.img} imageAlt={hero.alt} schema={noindex ? [] : [trail, ...schema]} noindex={noindex}>
   <main id="main">
     <PageHero {...hero} />
     <slot />

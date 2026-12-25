@@ -1,19 +1,20 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Page from '../../layouts/Page.astro';
 import Steps from '../../components/Steps.astro';
 import Icon from '../../components/Icon.astro';
 import { categories, services } from '../../data';
 import { link } from '../../links';
-import hero from '../../assets/photos/land-2.jpg';
+import { itemList } from '../../seo';
+import hero from '../../assets/photos/lago-di-braies-boat.jpg';
 ---
-<Page name="Services" description="Landscape, wildlife, architectural, travel and portrait photography by CREACY."
+<Page schema={[itemList(categories.map((c) => ({ name: `${c.name} photography`, path: `services/${c.id}/` })))]} name="Photography services" description="Landscape, wildlife, architectural, travel and portrait photography by AURORA: what each service includes and how a shoot runs, from the first call to delivery."
   hero={{ title: 'Five ways to look at the world', text: 'Pick the one that fits your project. Many clients combine two.', img: hero, alt: 'A wooden boat on a turquoise alpine lake' }}>
   <section class="sec wrap" aria-label="Our services">
     <ul class="srv">
       {categories.map((c) => (
         <li class="rv"><a href={link(`services/${c.id}/`)}>
-          <span class="srv__img frame"><Image src={c.slides[1].img} alt="" widths={[300, 600, 900]} sizes="(min-width: 901px) 22vw, 40vw" loading="lazy" /></span>
+          <span class="srv__img frame"><Picture formats={['avif']} fallbackFormat="webp" quality={60} src={c.slides[1].img} alt="" widths={[300, 600, 900]} sizes="(min-width: 901px) 22vw, 40vw" loading="lazy" /></span>
           <span class="srv__name">{c.name}</span>
           <span class="srv__txt">{services[c.id].lead}</span>
           <span class="srv__dot"><Icon name="arrow-right" /></span>

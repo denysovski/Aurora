@@ -1,31 +1,31 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Page from '../../layouts/Page.astro';
 import Steps from '../../components/Steps.astro';
 import Cta from '../../components/Cta.astro';
 import { link } from '../../links';
 import { slug } from '../../data';
-import hero from '../../assets/photos/land-3.jpg';
-import a from '../../assets/photos/wild-3.jpg';
-import b from '../../assets/photos/travel-1.jpg';
+import hero from '../../assets/photos/icelandic-horses-dune-house.jpg';
+import a from '../../assets/photos/elephants-crossing-plains.jpg';
+import b from '../../assets/photos/dune-house-living-room.jpg';
 const values = [
   { t: 'Light first', d: 'We plan around the hour, not around the office day. If the light is wrong, we come back.' },
   { t: 'Nothing staged that should not be', d: 'Animals are left alone, places are left as we found them and people know they are being photographed.' },
   { t: 'Made to last', d: 'We edit with a light hand, so a picture still looks right years after the trend has passed.' },
 ];
 ---
-<Page name="About Us" description="CREACY is a photography studio for landscape, wildlife, architecture, travel and portraits. How we work and what we care about."
-  hero={{ title: 'We wait for the light, then we press the shutter', img: hero, alt: 'Snowy peaks above a wide forested valley' }}>
+<Page name="About our photography studio" description="AURORA is a photography studio for landscape, wildlife, architecture, travel and portraits. How we work and what we care about."
+  hero={{ title: 'We wait for the light, then we press the shutter', img: hero, alt: 'Four horses grazing in front of a timber house, with dark mountains and the sea behind' }}>
   <section class="sec wrap split">
-    <div class="body rv"><p>CREACY photographs places, animals, buildings and people. The subjects are different, the approach is the same: look for a long time, then take few pictures.</p></div>
+    <div class="body rv"><p>AURORA photographs places, animals, buildings and people. The subjects are different, the approach is the same: look for a long time, then take few pictures.</p></div>
     <div class="stack">
       <h2 class="duo rv">A good photograph makes you <b>stay a second longer</b>. That second is <b>what we work for</b></h2>
       <Cta class="rv" href={link('projects/')} label="See our work" />
     </div>
   </section>
   <section class="sec wrap pair">
-    <a class="pic frame" href={link(`projects/${slug('Giants Crossing the Plains')}/`)}><Image src={a} alt="Three elephants walking across grassland" widths={[480, 800, 1200]} sizes="(min-width: 901px) 38vw, 92vw" /></a>
-    <a class="pic frame" href={link(`projects/${slug('Evening Walk through Higashiyama')}/`)}><Image src={b} alt="A lantern-lit street with a pagoda at sunset" widths={[480, 900, 1400, 1800]} sizes="(min-width: 901px) 56vw, 92vw" /></a>
+    <a class="pic frame" href={link(`projects/${slug('Giants Crossing the Plains')}/`)}><Picture formats={['avif']} fallbackFormat="webp" quality={60} src={a} alt="Three elephants walking across grassland" widths={[480, 800, 1200]} sizes="(min-width: 901px) 38vw, 92vw" /></a>
+    <a class="pic frame" href={link(`projects/${slug('A Living Room Open to the Dunes')}/`)}><Picture formats={['avif']} fallbackFormat="webp" quality={60} src={b} alt="A living room with dark beams, a wood stove and glass walls facing the dunes" widths={[480, 900, 1400, 1800]} sizes="(min-width: 901px) 56vw, 92vw" /></a>
   </section>
   <section class="sec wrap" aria-labelledby="val-h">
     <h2 class="sec__h rv" id="val-h">What we hold on to</h2>

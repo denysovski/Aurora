@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import { awards } from '../data';
 import { link } from '../links';
@@ -26,7 +26,7 @@ import { link } from '../links';
     <figure class="awards__fig rv" id="aw-figure" aria-live="polite">
       <a class="awards__media frame" href={`${link('awards/')}#y${awards[0].year}`} aria-label="Open this award" data-aw-open>
         {awards.map((a, i) => (
-          <Image class:list={['awards__img', { 'is-on': i === 0 }]} src={a.img} alt={a.alt} widths={[400, 600, 900, 1100]} sizes="(min-width: 900px) 38vw, 92vw" loading="lazy" data-aw-img={i} />
+          <Picture formats={['avif']} fallbackFormat="webp" quality={60} class:list={['awards__img', { 'is-on': i === 0 }]} src={a.img} alt={a.alt} widths={[400, 600, 900, 1100]} sizes="(min-width: 900px) 38vw, 92vw" loading="lazy" data-aw-img={i} />
         ))}
       </a>
       <figcaption>

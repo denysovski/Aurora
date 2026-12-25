@@ -9,7 +9,7 @@ const { title, text, img, alt = '', pos, back, tall = false } = Astro.props;
   <div class:list={['ph', { 'ph--img hero': img, 'ph--tall': tall }]}>
     {img && (
       <div class="ph__media hero__media">
-        <Picture formats={['avif']} fallbackFormat="webp" quality={52} src={img} alt={alt} widths={[640, 960, 1440, 1920, 2560]} sizes="(min-width: 2560px) 2472px, 100vw" loading="eager" fetchpriority="high" style={pos ? `object-position:${pos}` : undefined} data-morph />
+        <Picture formats={['avif']} fallbackFormat="webp" quality={58} src={img} alt={alt} widths={[640, 960, 1440, 1920, 2560]} sizes="(max-width: 600px) 125vw, (min-width: 2560px) 2472px, 100vw" loading="eager" fetchpriority="high" style={pos ? `object-position:${pos}` : undefined} data-morph />
         <div class="ph__shade" aria-hidden="true"></div>
       </div>
     )}

@@ -89,6 +89,9 @@ function menu() {
 }
 
 /* ---------- expertise: category tabs + photo slider ---------- */
+/** Hidden photos would start downloading only once they are shown. This fetches and decodes them ahead of time. */
+const warm = (imgs: HTMLImageElement[]) => imgs.forEach((im) => { if (im.loading === 'eager') return; im.loading = 'eager'; im.decode().catch(() => {}); });
+
 function expertise() {
   const root = $('[data-exp]'); if (!root) return;
   const tabs = $$<HTMLButtonElement>('[role="tab"]', root);
@@ -108,6 +111,14 @@ function expertise() {
     update(panel);
     if (matchMedia('(max-width: 900px)').matches) tabs[idx].scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
   };
+  const photos = (id: string) => $$<HTMLImageElement>(`[data-panel="${id}"] .exp__slide img`, root);
+  // the first two photos of every category as the section comes near, the rest of one as soon as it is likely to be opened
+  const near = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return; near.disconnect();
+    tabs.forEach((t) => warm(photos(t.dataset.cat!).slice(0, 2)));
+  }, { rootMargin: '1200px 0px' });
+  near.observe(root); life.signal.addEventListener('abort', () => near.disconnect());
+  tabs.forEach((t) => ['pointerenter', 'focus', 'click'].forEach((n) => t.addEventListener(n, () => warm(photos(t.dataset.cat!)))));
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => select(t.dataset.cat!));
     t.addEventListener('keydown', (e) => {
@@ -245,6 +256,10 @@ function scrollbar() {
 function filter() {
   const root = $('[data-filter]'); if (!root) return;
   const btns = $$<HTMLButtonElement>('[data-f]', root), items = $$('[data-cat]', root), status = $('[data-f-status]', root)!;
+  const photos = (f: string) => items.filter((it) => it.dataset.cat === f).map((it) => $<HTMLImageElement>('img', it)!);
+  const idle = setTimeout(() => btns.forEach((b) => warm(photos(b.dataset.f!).slice(0, 3))), 1800);
+  life.signal.addEventListener('abort', () => clearTimeout(idle));
+  btns.forEach((b) => ['pointerenter', 'focus'].forEach((n) => b.addEventListener(n, () => warm(photos(b.dataset.f!)))));
   btns.forEach((b) => b.addEventListener('click', () => {
     const f = b.dataset.f!;
     btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -329,25 +344,35 @@ document.addEventListener('click', (e) => {
 const MORPH = 'photo';
 let morphing = false;
 
-document.addEventListener('astro:before-preparation', (e) => {
-  document.documentElement.classList.add('moving');
+type Prepare = Event & { sourceElement?: Element; loader: () => Promise<void> };
+document.addEventListener('astro:before-preparation', (ev) => {
+  const e = ev as unknown as Prepare;
   // a clicked photo becomes the photo at the top of the next page
-  const link = (e as unknown as { sourceElement?: Element }).sourceElement;
-  const box = link?.closest('.pc, .exp__slide, .card, .srv li, .pair .pic');
+  const box = e.sourceElement?.closest('.pc, .exp__slide, .card, .srv li, .pair .pic');
   const img = box?.querySelector<HTMLElement>('img');
-  if (img && !reduce) img.style.viewTransitionName = MORPH;
+  if (reduce) return;
+  if (img && 'startViewTransition' in document) { document.documentElement.classList.add('moving'); img.style.viewTransitionName = MORPH; return; }
+  // every other link: only the content leaves, the bar above it stays live and untouched
+  const load = e.loader;
+  const out = $$('#main, .contact-wrap').map((el) => el.animate({ opacity: [1, 0] }, { duration: 240, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {}));
+  e.loader = async () => { await Promise.all([load(), ...out]); };
 });
 document.addEventListener('astro:before-swap', (e) => {
   const next = e.newDocument;
   const from = $$<HTMLImageElement>('img').find((i) => i.style.viewTransitionName === MORPH);
   const to = next.querySelector<HTMLElement>('[data-morph]');
-  morphing = !!from && !!to && 'startViewTransition' in document;
-  if (morphing) to!.style.viewTransitionName = MORPH;
-  next.documentElement.className = `js moving${reduce ? '' : ' anim'}`;
+  morphing = !!from && !!to;
+  if (morphing) to!.style.viewTransitionName = MORPH; else if (e.viewTransition) { e.viewTransition.ready?.catch(() => {}); e.viewTransition.skipTransition(); }
+  next.documentElement.className = ['js', !reduce && 'anim', morphing ? 'moving' : !reduce && 'enter'].filter(Boolean).join(' ');
   life.abort(); stopMotion(); lenis?.destroy(); lenis = null; lockScroll(false);
-  const settle = () => document.documentElement.classList.remove('moving');
-  if (e.viewTransition) e.viewTransition.finished.finally(settle); else settle();
-  e.viewTransition?.finished.finally(() => { $('[data-morph]')?.style.removeProperty('view-transition-name'); });
+  const settle = () => {
+    document.documentElement.classList.remove('moving', 'enter');
+    $('[data-morph]')?.style.removeProperty('view-transition-name');
+    // Chrome can keep the bar's layer empty after a page change, so it is laid out afresh
+    const h = $('[data-hdr]'); if (h && morphed) { h.style.display = 'none'; void h.offsetHeight; h.style.display = ''; }
+  };
+  const morphed = morphing;
+  if (morphed) e.viewTransition.finished.then(settle, settle); else setTimeout(settle, 700);
 });
 document.addEventListener('astro:page-load', () => {
   (window as unknown as { __aurora: boolean }).__aurora = true;

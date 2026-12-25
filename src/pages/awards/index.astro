@@ -1,13 +1,13 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Page from '../../layouts/Page.astro';
 import { awards } from '../../data';
 ---
-<Page name="Awards" description="Awards for CREACY photography and the pictures behind them." hero={{ title: 'The pictures behind the awards' }}>
+<Page name="Awards" description="Awards for AURORA photography and the pictures behind them." hero={{ title: 'The pictures behind the awards' }}>
   <section class="wrap aws" aria-label="Awards">
     {awards.map((a) => (
       <article class="awx" id={`y${a.year}`}>
-        <div class="awx__img pic frame"><Image src={a.img} alt={a.alt} widths={[480, 900, 1400]} sizes="(min-width: 901px) 56vw, 92vw" /></div>
+        <div class="awx__img pic frame"><Picture formats={['avif']} fallbackFormat="webp" quality={60} src={a.img} alt={a.alt} widths={[480, 900, 1400]} sizes="(min-width: 901px) 56vw, 92vw" /></div>
         <div class="awx__txt">
           <p class="awx__year rv">{a.year}</p>
           <h2 class="sec__h rv">{a.name}</h2>

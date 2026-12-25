@@ -10,7 +10,7 @@ const { p, next, prev } = Astro.props;
 const more = projects.filter((x) => x.cat === p.cat && x.slug !== p.slug).slice(0, 3);
 const tallPic = p.img.height > p.img.width;
 ---
-<Page name={p.title} description={p.text}
+<Page crumbs={[{ name: 'Projects', path: 'projects/' }]} name={p.title} description={`${p.text} ${catName(p.cat)} photography, ${p.place}.`}
   hero={{ title: p.title, img: p.img, alt: p.alt, tall: true, pos: tallPic ? '50% 38%' : undefined, back: { href: link('projects/'), label: 'All projects' } }}>
   <section class="sec wrap split">
     <dl class="facts rv"><div><dt>Place</dt><dd>{p.place}</dd></div><div><dt>Category</dt><dd><a href={link(`services/${p.cat}/`)}>{catName(p.cat)}</a></dd></div></dl>

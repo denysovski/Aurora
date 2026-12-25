@@ -2,8 +2,9 @@
 import Page from '../../layouts/Page.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { categories, projects } from '../../data';
+import { itemList } from '../../seo';
 ---
-<Page name="Projects" description="Selected photographs by CREACY: landscape, wildlife, architecture, travel and portraits." hero={{ title: 'Photographs we would hang on our own wall' }}>
+<Page schema={[itemList(projects.map((p) => ({ name: p.title, path: `projects/${p.slug}/` })))]} name="Photography projects" description="Selected photographs by AURORA: landscape, wildlife, architecture, travel and portraits." hero={{ title: 'Photographs we would hang on our own wall' }}>
   <section class="list wrap" data-filter aria-label="Projects">
     <div class="chips rise" role="group" aria-label="Filter by category">
       <button type="button" aria-pressed="true" data-f="all">All</button>

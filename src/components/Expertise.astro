@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import { categories, slug } from '../data';
 import { link } from '../links';
@@ -29,7 +29,7 @@ import { link } from '../links';
             {c.slides.map((s, si) => (
               <li class="exp__slide" data-title={s.title} data-place={s.place} aria-label={`${si + 1} of ${c.slides.length}`}>
                 <a href={link(`projects/${slug(s.title)}/`)} aria-label={`${s.title}, open project`} class="frame" draggable="false">
-                  <Image src={s.img} alt={s.alt} widths={[480, 760, 1100, 1500]} sizes="(min-width: 900px) 52vw, 86vw" loading="lazy" draggable="false" />
+                  <Picture formats={['avif']} fallbackFormat="webp" quality={60} src={s.img} alt={s.alt} widths={[480, 760, 1100, 1500, 1800]} sizes="(min-width: 900px) 52vw, 86vw" loading="lazy" draggable="false" />
                 </a>
               </li>
             ))}

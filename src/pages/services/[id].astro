@@ -4,12 +4,13 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import Cta from '../../components/Cta.astro';
 import { categories, services, projects } from '../../data';
 import { link } from '../../links';
+import { service } from '../../seo';
 export function getStaticPaths() { return categories.map((c) => ({ params: { id: c.id }, props: { c } })); }
 const { c } = Astro.props;
 const s = services[c.id];
 const list = projects.filter((p) => p.cat === c.id);
 ---
-<Page name={`${c.name} photography`} description={`${c.name} photography by CREACY. ${s.lead}`}
+<Page schema={[service(`${c.name} photography`, `${s.lead} ${s.text}`, `services/${c.id}/`)]} crumbs={[{ name: 'Services', path: 'services/' }]} name={`${c.name} photography`} description={`${c.name} photography by AURORA. ${s.lead} ${s.includes[0]}, ${s.includes[1].toLowerCase()}.`}
   hero={{ title: `${c.name} photography`, text: s.lead, img: c.slides[0].img, alt: c.slides[0].alt, pos: c.id === 'portrait' ? '50% 30%' : undefined, back: { href: link('services/'), label: 'All services' } }}>
   <section class="sec wrap split">
     <div class="stack"><p class="body rv">{s.text}</p><Cta class="rv" href={`${link('contact/')}?type=${c.id}`} label="Ask for a date" /></div>

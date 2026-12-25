@@ -1,6 +1,6 @@
-# Aurora · CREACY photography
+# AURORA · photography studio
 
-A 1:1 build of the CREACY photography landing page designed in Figma: hero with three stories and a progress
+A 1:1 build of the AURORA photography landing page designed in Figma: hero with three stories and a progress
 bar, about, expertise (category tabs and a photo slider), portfolio cards that open wide, an interactive awards
 list and a contact footer. Responsive from 1920 px down to Galaxy Fold cover screens (280 px).
 
@@ -32,8 +32,14 @@ npm run build    # static site in dist/
 | `src/data.ts` | all copy, categories, works and awards |
 | `src/components/` | home sections, Header, Menu, Loader, PageHero, ProjectCard, Contact (footer) |
 | `src/scripts/site.ts` | hero stories, menu, tabs and slider, cards, awards, own scrollbar, reveals |
-| `src/pages/` | home, about, services (5), projects (18), awards, contact, faq, terms, privacy, 404 |
+| `src/pages/` | home, about, services (5), projects (25), awards, contact, faq, terms, privacy, 404 |
+
+## SEO
+
+Titles, descriptions, canonical and social images per page (`src/layouts`), structured data (`src/seo.ts`), and generated
+`sitemap.xml` (with photos), `robots.txt`, `llms.txt` and `site.webmanifest` (`src/pages/*.ts`).
 
 ## Photos
 
-Illustrative photographs from [Unsplash](https://unsplash.com) under the Unsplash License.
+The house in the dunes (`src/assets/photos/dune-house-*`, `icelandic-horses-*`) is the owner's own AI-generated series.
+The other photographs are illustrative, from [Unsplash](https://unsplash.com) under the Unsplash License.

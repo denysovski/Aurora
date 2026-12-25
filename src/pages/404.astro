@@ -2,8 +2,8 @@
 import Page from '../layouts/Page.astro';
 import Cta from '../components/Cta.astro';
 import { link } from '../links';
-import hero from '../assets/photos/award-3.jpg';
+import hero from '../assets/photos/deer-tall-grass.jpg';
 ---
-<Page name="Page not found" description="This page does not exist." hero={{ title: 'Nothing to see here, except a deer', text: 'The page you were looking for has moved or never existed.', img: hero, alt: 'A stag looking into the camera', pos: '50% 26%' }}>
+<Page noindex name="Page not found" description="This page does not exist." hero={{ title: 'Nothing to see here, except a deer', text: 'The page you were looking for has moved or never existed.', img: hero, alt: 'A stag looking into the camera', pos: '50% 26%' }}>
   <div class="wrap sec"><Cta href={link('projects/')} label="See all projects" /></div>
 </Page>

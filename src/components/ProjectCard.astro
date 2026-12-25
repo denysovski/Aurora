@@ -1,12 +1,12 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import { link } from '../links';
 import { catName, type projects } from '../data';
 interface Props { p: (typeof projects)[number]; eager?: boolean }
 const { p, eager = false } = Astro.props;
 ---
 <a class="pc" href={link(`projects/${p.slug}/`)}>
-  <span class="pc__media pic frame"><Image src={p.img} alt={p.alt} widths={[400, 700, 1000, 1300]} sizes="(min-width: 1101px) 32vw, (min-width: 601px) 48vw, 92vw" loading={eager ? 'eager' : 'lazy'} /></span>
+  <span class="pc__media pic frame"><Picture formats={['avif']} fallbackFormat="webp" quality={60} src={p.img} alt={p.alt} width={1120} height={1400} fit="cover" position="center" widths={[400, 560, 800, 1120]} sizes="(min-width: 1101px) 32vw, (min-width: 601px) 48vw, 92vw" loading={eager ? 'eager' : 'lazy'} /></span>
   <span class="pc__title">{p.title}</span>
   <span class="pc__meta">{catName(p.cat)}, {p.place}</span>
 </a>

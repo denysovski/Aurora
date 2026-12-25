@@ -1,8 +1,9 @@
 ---
 import Page from '../../layouts/Page.astro';
 import { faq } from '../../data';
+import { faqPage } from '../../seo';
 ---
-<Page name="Questions" description="Answers about booking, delivery, weather and usage rights at CREACY." hero={{ title: 'Good to know before you book' }}>
+<Page schema={[faqPage(faq)]} name="Questions about booking" description="Answers about booking, delivery, weather and usage rights at AURORA." hero={{ title: 'Good to know before you book' }}>
   <section class="wrap fq">
     {faq.map((f, i) => <details class="rv" name="faq" open={i === 0}><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}
   </section>

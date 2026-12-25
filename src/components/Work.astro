@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Cta from './Cta.astro';
 import Icon from './Icon.astro';
 import { works, slug } from '../data';
@@ -20,7 +20,7 @@ import { link } from '../links';
   <ul class="cards rv" data-cards>
     {works.map((w, i) => (
       <li class:list={['card frame', { 'is-on': i === 0 }]} data-card={i}>
-        <Image class="card__img" style={w.pos ? `object-position:${w.pos}` : undefined} src={w.img} alt={w.alt} widths={[400, 700, 1000, 1300]} sizes="(min-width: 901px) 46vw, 92vw" loading="lazy" />
+        <Picture formats={['avif']} fallbackFormat="webp" quality={60} class="card__img" style={w.pos ? `object-position:${w.pos}` : undefined} src={w.img} alt={w.alt} widths={[400, 700, 1000, 1300]} sizes="(min-width: 901px) 46vw, 92vw" loading="lazy" />
         <ul class="card__tags" aria-label="Tags">{w.tags.map((t) => <li>{t}</li>)}</ul>
         <div class="card__body">
           <h3 class="card__title">{w.title}</h3>

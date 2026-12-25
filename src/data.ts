@@ -1,28 +1,35 @@
-import hero from './assets/photos/hero.jpg';
-import thumbCabin from './assets/photos/thumb-cabin.jpg';
-import thumbLake from './assets/photos/thumb-lake.jpg';
-import land1 from './assets/photos/land-1.jpg';
-import land2 from './assets/photos/land-2.jpg';
-import land3 from './assets/photos/land-3.jpg';
-import wild1 from './assets/photos/wild-1.jpg';
-import wild2 from './assets/photos/wild-2.jpg';
-import wild3 from './assets/photos/wild-3.jpg';
-import arch1 from './assets/photos/arch-1.jpg';
-import arch2 from './assets/photos/arch-2.jpg';
-import arch3 from './assets/photos/arch-3.jpg';
-import travel1 from './assets/photos/travel-1.jpg';
-import travel2 from './assets/photos/travel-2.jpg';
-import travel3 from './assets/photos/travel-3.jpg';
-import portrait1 from './assets/photos/portrait-1.jpg';
-import portrait2 from './assets/photos/portrait-2.jpg';
-import portrait3 from './assets/photos/portrait-3.jpg';
-import workSavanna from './assets/photos/work-savanna.jpg';
-import workTemple from './assets/photos/work-temple.jpg';
-import workPortrait from './assets/photos/work-portrait.jpg';
-import award1 from './assets/photos/award-1.jpg';
-import award2 from './assets/photos/award-2.jpg';
-import award3 from './assets/photos/award-3.jpg';
-import award4 from './assets/photos/award-4.jpg';
+import houseGrass from './assets/photos/dune-house-tall-grass.jpg';
+import houseGrassTall from './assets/photos/dune-house-tall-grass-tall.jpg';
+import houseFar from './assets/photos/dune-house-landscape.jpg';
+import houseFarTall from './assets/photos/dune-house-landscape-tall.jpg';
+import houseWinter from './assets/photos/dune-house-winter.jpg';
+import houseWinterTall from './assets/photos/dune-house-winter-tall.jpg';
+import houseSea from './assets/photos/dune-house-sea-view.jpg';
+import houseVeranda from './assets/photos/dune-house-veranda.jpg';
+import houseRoom from './assets/photos/dune-house-living-room.jpg';
+import houseFire from './assets/photos/dune-house-fire-pit.jpg';
+import houseDoor from './assets/photos/dune-house-entrance.jpg';
+import houseAerial from './assets/photos/dune-house-aerial.jpg';
+import horses from './assets/photos/icelandic-horses-dune-house.jpg';
+import land1 from './assets/photos/pine-valley-granite-cliffs.jpg';
+import land2 from './assets/photos/lago-di-braies-boat.jpg';
+import land3 from './assets/photos/mountain-valley-forest.jpg';
+import wild1 from './assets/photos/leopard-resting.jpg';
+import wild2 from './assets/photos/red-fox-winter.jpg';
+import wild3 from './assets/photos/elephants-crossing-plains.jpg';
+import travel1 from './assets/photos/kyoto-street-pagoda.jpg';
+import travel2 from './assets/photos/mount-fuji-pagoda.jpg';
+import travel3 from './assets/photos/golden-gate-bridge.jpg';
+import portrait1 from './assets/photos/bearded-man-profile.jpg';
+import portrait2 from './assets/photos/man-dark-background.jpg';
+import portrait3 from './assets/photos/smiling-man-golden-hour.jpg';
+import workSavanna from './assets/photos/lion-savanna.jpg';
+import workTemple from './assets/photos/kyoto-pagoda-dusk.jpg';
+import workPortrait from './assets/photos/man-open-field.jpg';
+import award1 from './assets/photos/barn-at-sunset.jpg';
+import award2 from './assets/photos/mount-fuji-winter.jpg';
+import award3 from './assets/photos/deer-tall-grass.jpg';
+import award4 from './assets/photos/lago-di-braies-award.jpg';
 
 export const nav = [
   { label: 'Home', href: '' },
@@ -39,17 +46,18 @@ export const menuNav = [
   { label: 'Contact Us', href: 'contact/' },
 ];
 
-/** Hero: the three stories the progress bar counts through. */
+/** Hero: the three stories the progress bar counts through. `tall` is the crop for phones. */
 export const heroSlides = [
-  { img: hero, thumb: hero, title: 'Silent House in the Dune Grass', caption: 'Shot with Sony Alpha a7R', alt: 'A black timber house in tall dune grass under a grey sky' },
-  { img: thumbCabin, thumb: thumbCabin, title: 'Lonely Life at the Baltimore', caption: 'Shot with Fujifilm GFX 100', alt: 'A small red cabin alone on a green hill' },
-  { img: thumbLake, thumb: thumbLake, title: 'A Symphony of Serene Shores', caption: 'Shot with Canon EOS R5', alt: 'A boathouse on a still mountain lake' },
+  { img: houseGrass, tall: houseGrassTall, title: 'Silent House in the Dune Grass', caption: 'Seen from the tall grass', alt: 'A dark timber house behind tall dune grass under a grey sky' },
+  { img: houseFar, tall: houseFarTall, title: 'Lonely Life in the Dunes', caption: 'Seen from the edge of the forest', alt: 'A small timber house alone in wide green dunes with a forest and the sea behind it' },
+  { img: houseWinter, tall: houseWinterTall, title: 'A Symphony of Serene Shores', caption: 'Seen from above, in winter', alt: 'A timber house in snow beside a calm winter sea at dusk' },
 ];
 
 export const categories = [
   {
     id: 'landscape', name: 'Landscape',
     slides: [
+      { img: houseFar, title: 'Lonely Life in the Dunes', place: 'Dune coast', alt: 'A small timber house alone in wide green dunes with a forest and the sea behind it' },
       { img: land1, title: "Chasing Clouds at Mont Blanc's Pinnacle", place: 'Mont Blanc, France', alt: 'Granite cliffs and a pine valley under soft cloud' },
       { img: land2, title: 'Emerald Stillness of Lago di Braies', place: 'South Tyrol, Italy', alt: 'A wooden boat on a turquoise alpine lake' },
       { img: land3, title: 'First Light over the Southern Alps', place: 'Canterbury, New Zealand', alt: 'Snowy peaks above a wide forested valley' },
@@ -58,6 +66,7 @@ export const categories = [
   {
     id: 'wildlife', name: 'Wildlife',
     slides: [
+      { img: horses, title: 'Horses by the House in the Dunes', place: 'North coast', alt: 'Four horses grazing in front of a timber house, with dark mountains and the sea behind' },
       { img: wild1, title: 'The Quiet Gaze of the Leopard', place: 'Okavango Delta, Botswana', alt: 'A leopard resting on a mossy branch' },
       { img: wild2, title: 'A Fox at the Edge of Winter', place: 'Hokkaido, Japan', alt: 'A red fox standing against a blue background' },
       { img: wild3, title: 'Giants Crossing the Plains', place: 'Amboseli, Kenya', alt: 'Three elephants walking across grassland' },
@@ -66,9 +75,14 @@ export const categories = [
   {
     id: 'architectural', name: 'Architectural',
     slides: [
-      { img: arch1, title: 'Lines of Light after Dusk', place: 'Melbourne, Australia', alt: 'A modern house glowing at night' },
-      { img: arch2, title: 'Water, Stone and Shadow', place: 'Marbella, Spain', alt: 'A white villa above a long pool' },
-      { img: arch3, title: 'The Cantilevered Summer House', place: 'Los Angeles, USA', alt: 'A two-storey modern house with a pool' },
+      { img: houseSea, title: 'A Roof between the Dunes and the Sea', place: 'Dune coast', alt: 'A timber house with a wooden terrace in green dunes, the sea on the horizon' },
+      { img: houseRoom, title: 'A Living Room Open to the Dunes', place: 'Dune coast', alt: 'A living room with dark beams, a wood stove and glass walls facing the dunes' },
+      { img: houseWinter, title: 'A Symphony of Serene Shores', place: 'Dune coast, winter', alt: 'A timber house in snow beside a calm winter sea at dusk' },
+      { img: houseVeranda, title: 'The Veranda out of the Wind', place: 'Dune coast', alt: 'A timber house with a covered veranda and a table, seen from the side' },
+      { img: houseFire, title: 'Stones around the Fire Pit', place: 'Dune coast', alt: 'A stone fire pit and a wooden path in front of a glazed timber house' },
+      { img: houseDoor, title: 'A Door of Weathered Oak', place: 'Dune coast', alt: 'A dark wooden front door in a wall of vertical weathered boards' },
+      { img: houseAerial, title: 'The House from Above', place: 'Dune coast', alt: 'A timber house with a terrace, a boardwalk and a fire pit seen from the air' },
+      { img: houseGrass, title: 'Silent House in the Dune Grass', place: 'Dune coast', alt: 'A dark timber house behind tall dune grass under a grey sky' },
     ],
   },
   {
@@ -117,7 +131,7 @@ export const awards = [
 export const contact = {
   address: ['436 Oak Avenue,', 'Cityville, MA 55783', 'United States'],
   phone: '+1 (555) 123-4567',
-  email: 'creacy@hello.com',
+  email: 'aurora@hello.com',
 };
 
 export const footerNav = [
@@ -147,9 +161,16 @@ const stories: Record<string, string> = {
   'The Quiet Gaze of the Leopard': 'He looked up once and settled again. A long lens kept us far enough away for the moment to stay his.',
   'A Fox at the Edge of Winter': 'Low sun, thin snow and a fox that stopped to listen. The plain blue background is the shadow of the hill behind it.',
   'Giants Crossing the Plains': 'Three elephants in a line, walking at their own pace. A vertical frame gives the open sky as much weight as the animals.',
-  'Lines of Light after Dusk': 'For about ten minutes after sunset the sky and the rooms are equally bright. That is when a house explains itself.',
-  'Water, Stone and Shadow': 'Photographed straight on, so the water repeats every horizontal line of the terrace above it.',
-  'The Cantilevered Summer House': 'The upper floor hangs over the pool. We stood low, at the far corner, to let it float.',
+  'Lonely Life in the Dunes': 'From the edge of the forest the house is only a dark mark in the grass. We kept it small, because the distance is the story.',
+  'Horses by the House in the Dunes': 'Three of them kept grazing. The chestnut one looked straight at the lens, and that was the frame.',
+  'A Roof between the Dunes and the Sea': 'A little height is enough to explain the place: grass on every side, one roof, and the sea right behind it.',
+  'A Living Room Open to the Dunes': 'The dunes do most of the decorating here. We waited for a soft grey sky, so the room and the view are equally bright.',
+  'A Symphony of Serene Shores': 'Snow on the terrace, smoke from the chimney and a sea with almost no waves. The warm windows are the only colour the picture needs.',
+  'The Veranda out of the Wind': 'The roof reaches out over the table and keeps the wind away. From this side the house reads as one simple line.',
+  'Stones around the Fire Pit': 'The path, the stones and the fire pit lead the eye to the glass corner. Low clouds keep every surface soft.',
+  'A Door of Weathered Oak': 'Straight on, with nothing in the way. The boards have aged at their own pace and give the picture its rhythm.',
+  'The House from Above': 'From the air the plan becomes clear: the terrace, the boardwalk and the fire pit, each one step further into the dunes.',
+  'Silent House in the Dune Grass': 'We lay down in the grass and let it cover the ground floor. What is left is a roof, a chimney and the sky.',
   'Evening Walk through Higashiyama': 'The lanterns come on before the sky turns dark. Two people in kimono gave the street its scale.',
   'Fuji Rising above the Pagoda': 'A clear morning is never promised here. The pagoda sits at the edge of the frame and leaves the middle to the mountain.',
   'Fog Lifting off the Golden Gate': 'The bridge appears in pieces as the fog leaves. From the headland it reads as one long red line over blue water.',
@@ -164,10 +185,11 @@ const workCat = ['wildlife', 'travel', 'portrait'];
 const workPlace = ['African savanna', 'Kyoto, Japan', 'Open country'];
 
 /** Everything with its own page under /projects/. */
-export const projects = [
+const every = [
   ...works.map((w, i) => ({ slug: slug(w.title), title: w.title, img: w.img, alt: w.alt, place: workPlace[i], cat: workCat[i], text: stories[w.title] })),
   ...categories.flatMap((c) => c.slides.map((s) => ({ slug: slug(s.title), title: s.title, img: s.img, alt: s.alt, place: s.place, cat: c.id, text: stories[s.title] }))),
 ];
+export const projects = every.filter((p, i) => every.findIndex((x) => x.slug === p.slug) === i);
 export const catName = (id: string) => categories.find((c) => c.id === id)!.name;
 
 export const services: Record<string, { lead: string; text: string; includes: string[] }> = {
