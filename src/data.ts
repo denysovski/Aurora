@@ -1,3 +1,8 @@
+import houseSofa from './assets/photos/dune-house-sofa-table.jpg';
+import houseStove from './assets/photos/dune-house-stove-chairs.jpg';
+import houseMountains from './assets/photos/house-under-mountains.jpg';
+import horseGrey from './assets/photos/grey-horse-grazing.jpg';
+import horseClose from './assets/photos/chestnut-horse-close.jpg';
 import houseGrass from './assets/photos/dune-house-tall-grass.jpg';
 import houseGrassTall from './assets/photos/dune-house-tall-grass-tall.jpg';
 import houseFar from './assets/photos/dune-house-landscape.jpg';
@@ -11,25 +16,6 @@ import houseFire from './assets/photos/dune-house-fire-pit.jpg';
 import houseDoor from './assets/photos/dune-house-entrance.jpg';
 import houseAerial from './assets/photos/dune-house-aerial.jpg';
 import horses from './assets/photos/icelandic-horses-dune-house.jpg';
-import land1 from './assets/photos/pine-valley-granite-cliffs.jpg';
-import land2 from './assets/photos/lago-di-braies-boat.jpg';
-import land3 from './assets/photos/mountain-valley-forest.jpg';
-import wild1 from './assets/photos/leopard-resting.jpg';
-import wild2 from './assets/photos/red-fox-winter.jpg';
-import wild3 from './assets/photos/elephants-crossing-plains.jpg';
-import travel1 from './assets/photos/kyoto-street-pagoda.jpg';
-import travel2 from './assets/photos/mount-fuji-pagoda.jpg';
-import travel3 from './assets/photos/golden-gate-bridge.jpg';
-import portrait1 from './assets/photos/bearded-man-profile.jpg';
-import portrait2 from './assets/photos/man-dark-background.jpg';
-import portrait3 from './assets/photos/smiling-man-golden-hour.jpg';
-import workSavanna from './assets/photos/lion-savanna.jpg';
-import workTemple from './assets/photos/kyoto-pagoda-dusk.jpg';
-import workPortrait from './assets/photos/man-open-field.jpg';
-import award1 from './assets/photos/barn-at-sunset.jpg';
-import award2 from './assets/photos/mount-fuji-winter.jpg';
-import award3 from './assets/photos/deer-tall-grass.jpg';
-import award4 from './assets/photos/lago-di-braies-award.jpg';
 
 export const nav = [
   { label: 'Home', href: '' },
@@ -42,90 +28,85 @@ export const menuNav = [
   { label: 'About Us', href: 'about/' },
   { label: 'Services', href: 'services/' },
   { label: 'Projects', href: 'projects/' },
-  { label: 'Awards', href: 'awards/' },
+  { label: 'Seasons', href: 'seasons/' },
   { label: 'Contact Us', href: 'contact/' },
 ];
 
 /** Hero: the three stories the progress bar counts through. `tall` is the crop for phones. */
 export const heroSlides = [
-  { img: houseGrass, tall: houseGrassTall, title: 'Silent House in the Dune Grass', caption: 'Seen from the tall grass', alt: 'A dark timber house behind tall dune grass under a grey sky' },
-  { img: houseFar, tall: houseFarTall, title: 'Lonely Life in the Dunes', caption: 'Seen from the edge of the forest', alt: 'A small timber house alone in wide green dunes with a forest and the sea behind it' },
-  { img: houseWinter, tall: houseWinterTall, title: 'A Symphony of Serene Shores', caption: 'Seen from above, in winter', alt: 'A timber house in snow beside a calm winter sea at dusk' },
+  { img: houseGrass, tall: houseGrassTall, title: 'Silent House in the Dune Grass', caption: 'Hidden in the tall grass', alt: 'A dark timber house behind tall dune grass under a grey sky' },
+  { img: houseFar, tall: houseFarTall, title: 'Lonely Life in the Dunes', caption: 'No neighbours, only forest', alt: 'A small timber house alone in wide green dunes with a forest and the sea behind it' },
+  { img: houseWinter, tall: houseWinterTall, title: 'A Symphony of Serene Shores', caption: 'Warm inside, all winter', alt: 'A timber house in snow beside a calm winter sea at dusk' },
 ];
 
 export const categories = [
   {
-    id: 'landscape', name: 'Landscape',
+    id: 'land', name: 'Land', service: 'Finding the land',
     slides: [
       { img: houseFar, title: 'Lonely Life in the Dunes', place: 'Dune coast', alt: 'A small timber house alone in wide green dunes with a forest and the sea behind it' },
-      { img: land1, title: "Chasing Clouds at Mont Blanc's Pinnacle", place: 'Mont Blanc, France', alt: 'Granite cliffs and a pine valley under soft cloud' },
-      { img: land2, title: 'Emerald Stillness of Lago di Braies', place: 'South Tyrol, Italy', alt: 'A wooden boat on a turquoise alpine lake' },
-      { img: land3, title: 'First Light over the Southern Alps', place: 'Canterbury, New Zealand', alt: 'Snowy peaks above a wide forested valley' },
-    ],
-  },
-  {
-    id: 'wildlife', name: 'Wildlife',
-    slides: [
-      { img: horses, title: 'Horses by the House in the Dunes', place: 'North coast', alt: 'Four horses grazing in front of a timber house, with dark mountains and the sea behind' },
-      { img: wild1, title: 'The Quiet Gaze of the Leopard', place: 'Okavango Delta, Botswana', alt: 'A leopard resting on a mossy branch' },
-      { img: wild2, title: 'A Fox at the Edge of Winter', place: 'Hokkaido, Japan', alt: 'A red fox standing against a blue background' },
-      { img: wild3, title: 'Giants Crossing the Plains', place: 'Amboseli, Kenya', alt: 'Three elephants walking across grassland' },
-    ],
-  },
-  {
-    id: 'architectural', name: 'Architectural',
-    slides: [
       { img: houseSea, title: 'A Roof between the Dunes and the Sea', place: 'Dune coast', alt: 'A timber house with a wooden terrace in green dunes, the sea on the horizon' },
-      { img: houseRoom, title: 'A Living Room Open to the Dunes', place: 'Dune coast', alt: 'A living room with dark beams, a wood stove and glass walls facing the dunes' },
-      { img: houseWinter, title: 'A Symphony of Serene Shores', place: 'Dune coast, winter', alt: 'A timber house in snow beside a calm winter sea at dusk' },
-      { img: houseVeranda, title: 'The Veranda out of the Wind', place: 'Dune coast', alt: 'A timber house with a covered veranda and a table, seen from the side' },
-      { img: houseFire, title: 'Stones around the Fire Pit', place: 'Dune coast', alt: 'A stone fire pit and a wooden path in front of a glazed timber house' },
-      { img: houseDoor, title: 'A Door of Weathered Oak', place: 'Dune coast', alt: 'A dark wooden front door in a wall of vertical weathered boards' },
-      { img: houseAerial, title: 'The House from Above', place: 'Dune coast', alt: 'A timber house with a terrace, a boardwalk and a fire pit seen from the air' },
       { img: houseGrass, title: 'Silent House in the Dune Grass', place: 'Dune coast', alt: 'A dark timber house behind tall dune grass under a grey sky' },
     ],
   },
   {
-    id: 'travel', name: 'Travel',
+    id: 'nature', name: 'Nature', service: 'Living with nature',
     slides: [
-      { img: travel1, title: 'Evening Walk through Higashiyama', place: 'Kyoto, Japan', alt: 'A lantern-lit street with a pagoda at sunset' },
-      { img: travel2, title: 'Fuji Rising above the Pagoda', place: 'Fujiyoshida, Japan', alt: 'Mount Fuji behind a red pagoda' },
-      { img: travel3, title: 'Fog Lifting off the Golden Gate', place: 'San Francisco, USA', alt: 'The Golden Gate Bridge over blue water' },
+      { img: horses, title: 'Horses by the House in the Dunes', place: 'North coast', alt: 'Four horses grazing in front of a timber house, with dark mountains and the sea behind' },
+      { img: horseClose, title: 'Majestic Neighbours of the North', place: 'North coast', alt: 'A chestnut horse with a pale mane looking into the camera' },
+      { img: horseGrey, title: 'The Quietest Neighbours', place: 'North coast', alt: 'A grey-brown horse grazing in the grass beside mossy rocks' },
     ],
   },
   {
-    id: 'portrait', name: 'Portrait',
+    id: 'houses', name: 'Houses', service: 'House building',
     slides: [
-      { img: portrait1, title: 'Stories Written in a Face', place: 'Lisbon, Portugal', alt: 'Black and white profile portrait of a bearded man' },
-      { img: portrait2, title: 'Stillness in Natural Light', place: 'Berlin, Germany', alt: 'Portrait of a man on a black background' },
-      { img: portrait3, title: 'An Easy Smile at Golden Hour', place: 'Austin, USA', alt: 'A smiling man in a field at golden hour' },
+      { img: houseVeranda, title: 'The Veranda out of the Wind', place: 'Dune coast', alt: 'A timber house with a covered veranda and a table, seen from the side' },
+      { img: houseAerial, title: 'The House from Above', place: 'Dune coast', alt: 'A timber house with a terrace, a boardwalk and a fire pit seen from the air' },
+      { img: houseDoor, title: 'A Door of Weathered Wood', place: 'Dune coast', alt: 'A dark wooden front door in a wall of vertical weathered boards' },
+    ],
+  },
+  {
+    id: 'off-grid', name: 'Off-grid', service: 'Off-grid living',
+    slides: [
+      { img: houseWinter, title: 'A Symphony of Serene Shores', place: 'Dune coast, winter', alt: 'A timber house in snow beside a calm winter sea at dusk' },
+      { img: houseMountains, title: 'A Serene Silhouette under the Mountains', place: 'North coast', alt: 'A timber house by the sea below a dark mountain covered in cloud' },
+      { img: houseFire, title: 'Stones around the Fire Pit', place: 'Dune coast', alt: 'A stone fire pit and a wooden path in front of a glazed timber house' },
+    ],
+  },
+  {
+    id: 'interiors', name: 'Interiors', service: 'Interiors',
+    slides: [
+      { img: houseRoom, title: 'A Living Room Open to the Dunes', place: 'Dune coast', alt: 'A living room with dark beams, a wood stove and glass walls facing the dunes' },
+      { img: houseStove, title: 'Moments Framed by Glass Walls', place: 'Dune coast', alt: 'Two woven chairs, a wooden table and a black stove in front of glass walls' },
+      { img: houseSofa, title: 'A Sofa with a View', place: 'Dune coast', alt: 'A grey linen sofa facing the dunes through tall windows' },
     ],
   },
 ];
 
+/** The three cards on the home page. Titles match the photos above, so each opens its own project. */
 export const works = [
   {
-    img: workSavanna, title: 'Majestic Creatures of the African Savanna', short: 'African Savanna',
-    text: "Capturing the Exquisite Majesty and Untamed Beauty of Africa's Most Iconic Big Cat",
-    tags: ['Wildlife Portraits', 'Nature', 'Mammals', '#2023'], alt: 'A lion walking through tall savanna grass', pos: '50% 50%',
+    img: horseClose, title: 'Majestic Neighbours of the North', short: 'Neighbours of the North',
+    text: 'The Only Ones Who Pass By the Window, and They Never Stay for Long',
+    tags: ['Nature', 'Open land', 'Wild horses', 'North coast'], alt: 'A chestnut horse with a pale mane looking into the camera', pos: '72% 50%',
   },
   {
-    img: workTemple, title: "A Temple's Serene Silhouette", short: "A Temple's Silhouette",
-    text: 'The Five-Storey Pagoda of Kyoto Standing Quietly Against a Soft Evening Sky',
-    tags: ['Travel', 'Architecture', 'Japan', '#2023'], alt: 'A five-storey pagoda above Kyoto at dusk', pos: '88% 50%',
+    img: houseMountains, title: 'A Serene Silhouette under the Mountains', short: 'Under the Mountains',
+    text: 'A Timber House between a Dark Mountain and the Ocean, with No Other Roof in Sight',
+    tags: ['Off-grid', 'Timber', 'Ocean', 'Mountains'], alt: 'A timber house by the sea below a dark mountain covered in cloud', pos: '34% 50%',
   },
   {
-    img: workPortrait, title: 'Moments Framed in Portraits', short: 'Framed Portraits',
-    text: 'A Wanderer Pausing in Open Fields, Where the Landscape Becomes Part of the Story',
-    tags: ['Portraits', 'Outdoor', 'People', '#2022'], alt: 'A man seen from behind standing in a field', pos: '50% 50%',
+    img: houseStove, title: 'Moments Framed by Glass Walls', short: 'Framed by Glass',
+    text: 'A Wood Stove, Two Woven Chairs and the Ocean, Where the Landscape Becomes Part of the Room',
+    tags: ['Interiors', 'Wood stove', 'Glass walls', 'Dunes'], alt: 'Two woven chairs, a wooden table and a black stove in front of glass walls', pos: '58% 50%',
   },
 ];
 
-export const awards = [
-  { year: '2015', name: 'Sony World Photography Awards', img: award1, title: 'A Quiet Afternoon in the Countryside', text: 'As the sun gently descends in the western sky, casting a warm golden glow upon the rolling hills and meadows, the countryside settles into a tranquil serenity.', alt: 'An old barn and silo in a field at sunset' },
-  { year: '2017', name: 'Travel Photographer Of The Year', img: award2, title: 'Where the Mountain Meets the Temple', text: 'A clear winter morning above Fujiyoshida, when the pagoda and the snow-capped summit share one frame for a few quiet minutes.', alt: 'Mount Fuji behind a red pagoda' },
-  { year: '2022', name: 'Magnum Photography Awards', img: award3, title: 'The Watchful Stag at Dawn', text: 'Low light through the long grass, one patient hour and a single glance back before the stag disappeared into the trees.', alt: 'A young deer standing in tall grass' },
-  { year: '2023', name: 'International Photography Awards', img: award4, title: 'Emerald Stillness of Lago di Braies', text: 'Before the first visitors arrive, the alpine lake turns into a mirror and a lone rowing boat drifts across the reflection.', alt: 'A wooden boat on a turquoise alpine lake' },
+/** One year in a remote house, told in four rows. */
+export const seasons = [
+  { id: 'spring', year: 'Spring', name: 'The first walk across your land', img: horses, title: 'Horses by the House in the Dunes', text: 'Snow is still on the mountains when the grass comes back. The herd passes the house on its way down to the coast, and that is all the traffic there is.', alt: 'Four horses grazing in front of a timber house, with dark mountains and the sea behind' },
+  { id: 'summer', year: 'Summer', name: 'Long evenings on the terrace', img: houseSea, title: 'A Roof between the Dunes and the Sea', text: 'Doors stay open until late. You hear the ocean from every room and see nobody on the path.', alt: 'A timber house with a wooden terrace in green dunes, the sea on the horizon' },
+  { id: 'autumn', year: 'Autumn', name: 'Storms you can watch from the sofa', img: houseGrass, title: 'Silent House in the Dune Grass', text: 'The wind moves the grass and the clouds hang low. Inside, the stove is lit and the thick timber walls keep the noise out.', alt: 'A dark timber house behind tall dune grass under a grey sky' },
+  { id: 'winter', year: 'Winter', name: 'Snow, smoke and a calm sea', img: houseWinter, title: 'A Symphony of Serene Shores', text: 'Snow covers the terrace and the road goes quiet. The house keeps its own warmth, light and water until spring.', alt: 'A timber house in snow beside a calm winter sea at dusk' },
 ];
 
 export const contact = {
@@ -143,7 +124,7 @@ export const footerNav = [
 
 /** Footer directory above the bottom bar. */
 export const footerCols = [
-  { title: 'Studio', links: [{ label: 'Home', href: '' }, { label: 'About Us', href: 'about/' }, { label: 'Awards', href: 'awards/' }, { label: 'Contact Us', href: 'contact/' }] },
+  { title: 'Company', links: [{ label: 'Home', href: '' }, { label: 'About Us', href: 'about/' }, { label: 'Seasons', href: 'seasons/' }, { label: 'Contact Us', href: 'contact/' }] },
   { title: 'Services', links: [{ label: 'All services', href: 'services/' }, ...categories.map((c) => ({ label: c.name, href: `services/${c.id}/` }))] },
   { title: 'Projects', links: [{ label: 'All projects', href: 'projects/' }, ...works.map((w) => ({ label: w.short, href: `projects/${slug(w.title)}/` }))] },
   { title: 'Help', links: [{ label: 'Questions', href: 'faq/' }, { label: 'Book a call', href: 'contact/' }, { label: 'Terms & Condition', href: 'terms/' }, { label: 'Privacy', href: 'privacy/' }] },
@@ -153,65 +134,51 @@ export function slug(t: string) {
   return t.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
-/** One sentence or two per photograph, shown on its own page. */
+/** One sentence or two per project, shown on its own page. */
 const stories: Record<string, string> = {
-  "Chasing Clouds at Mont Blanc's Pinnacle": 'The valley was still in shade when the cloud began to lift. We kept the river in the foreground so the eye walks slowly towards the peaks.',
-  'Emerald Stillness of Lago di Braies': 'A lake this green looks unreal at noon. We waited for the wind to drop, until one wooden boat was the only thing moving.',
-  'First Light over the Southern Alps': 'The first minutes of sun touch only the summits. The forest stays cold and blue, and that contrast carries the whole frame.',
-  'The Quiet Gaze of the Leopard': 'He looked up once and settled again. A long lens kept us far enough away for the moment to stay his.',
-  'A Fox at the Edge of Winter': 'Low sun, thin snow and a fox that stopped to listen. The plain blue background is the shadow of the hill behind it.',
-  'Giants Crossing the Plains': 'Three elephants in a line, walking at their own pace. A vertical frame gives the open sky as much weight as the animals.',
-  'Lonely Life in the Dunes': 'From the edge of the forest the house is only a dark mark in the grass. We kept it small, because the distance is the story.',
-  'Horses by the House in the Dunes': 'Three of them kept grazing. The chestnut one looked straight at the lens, and that was the frame.',
-  'A Roof between the Dunes and the Sea': 'A little height is enough to explain the place: grass on every side, one roof, and the sea right behind it.',
-  'A Living Room Open to the Dunes': 'The dunes do most of the decorating here. We waited for a soft grey sky, so the room and the view are equally bright.',
-  'A Symphony of Serene Shores': 'Snow on the terrace, smoke from the chimney and a sea with almost no waves. The warm windows are the only colour the picture needs.',
-  'The Veranda out of the Wind': 'The roof reaches out over the table and keeps the wind away. From this side the house reads as one simple line.',
-  'Stones around the Fire Pit': 'The path, the stones and the fire pit lead the eye to the glass corner. Low clouds keep every surface soft.',
-  'A Door of Weathered Oak': 'Straight on, with nothing in the way. The boards have aged at their own pace and give the picture its rhythm.',
-  'The House from Above': 'From the air the plan becomes clear: the terrace, the boardwalk and the fire pit, each one step further into the dunes.',
-  'Silent House in the Dune Grass': 'We lay down in the grass and let it cover the ground floor. What is left is a roof, a chimney and the sky.',
-  'Evening Walk through Higashiyama': 'The lanterns come on before the sky turns dark. Two people in kimono gave the street its scale.',
-  'Fuji Rising above the Pagoda': 'A clear morning is never promised here. The pagoda sits at the edge of the frame and leaves the middle to the mountain.',
-  'Fog Lifting off the Golden Gate': 'The bridge appears in pieces as the fog leaves. From the headland it reads as one long red line over blue water.',
-  'Stories Written in a Face': 'One window, one plain wall and a profile. Without colour, only the light and the lines of the face are left.',
-  'Stillness in Natural Light': 'A dark background and a single soft light from the side. We talked for a while and took the picture in a pause.',
-  'An Easy Smile at Golden Hour': 'Late sun behind the grass and a joke just out of frame. The best portraits rarely come from posing.',
-  'Majestic Creatures of the African Savanna': 'He crossed in front of us without a glance. We kept the shutter fast and the frame wide enough to show where he was going.',
-  "A Temple's Serene Silhouette": 'After sunset the pagoda turns into a shape and the city behind it into small lights. The red leaves hold the last of the colour.',
-  'Moments Framed in Portraits': 'A portrait does not need a face. The jacket, the grass and the distance say enough about the person standing there.',
+  'Lonely Life in the Dunes': 'Forest on one side, ocean on the other and open dunes all around. The house takes up only a small corner of the land, and the rest stays as wild as it was.',
+  'A Roof between the Dunes and the Sea': 'The terrace runs along the side that is sheltered from the wind. From the table you look straight over the dunes to the water.',
+  'Silent House in the Dune Grass': 'From the path you see a roof, a chimney and the sky. The grass hides the rest, so the house keeps its privacy without a single fence.',
+  'Horses by the House in the Dunes': 'The land around the house has no fence, so the horses come and go. Mountains behind, ocean in front and nobody in between.',
+  'Majestic Neighbours of the North': 'He is the closest neighbour for a long way around. We build so that animals can keep using the paths they have always used.',
+  'The Quietest Neighbours': 'Moss, rock and short grass start a few steps from the door. During the build we stay on one track, so the ground around the house is left untouched.',
+  'The Veranda out of the Wind': 'The roof reaches out over the table and keeps out the rain and the sea wind. You can eat outside on days when others stay in.',
+  'The House from Above': 'From the air the plan becomes clear: one simple house, a terrace, a boardwalk and a fire pit. Everything else is left to the dunes.',
+  'A Door of Weathered Wood': 'The timber is left untreated and turns silver grey in the salt air. In a few years the house looks as if it has always been here.',
+  'A Symphony of Serene Shores': 'Snow on the terrace, smoke from the chimney and a calm sea. Thick insulation and one stove keep the rooms warm when the road is closed.',
+  'A Serene Silhouette under the Mountains': 'The slope of the roof repeats the line of the mountain. The house makes its own power and collects its own water, because the last cable ends far away.',
+  'Stones around the Fire Pit': 'The stones come from the plot itself. A wooden path leads from the kitchen door to the fire, and on a clear night it is the best seat in the house.',
+  'A Living Room Open to the Dunes': 'Glass from the floor to the beams on two sides. The room is built around the view, with the stove in the middle and the ocean on the horizon.',
+  'Moments Framed by Glass Walls': 'Dark frames divide the dunes into separate pictures. Deep glass and thick walls keep the storm outside while you watch it.',
+  'A Sofa with a View': 'Linen, wood and stone, and nothing that asks for attention. The room stays quiet, so the grass outside can move.',
 };
-const workCat = ['wildlife', 'travel', 'portrait'];
-const workPlace = ['African savanna', 'Kyoto, Japan', 'Open country'];
-
 /** Everything with its own page under /projects/. */
 const every = [
-  ...works.map((w, i) => ({ slug: slug(w.title), title: w.title, img: w.img, alt: w.alt, place: workPlace[i], cat: workCat[i], text: stories[w.title] })),
   ...categories.flatMap((c) => c.slides.map((s) => ({ slug: slug(s.title), title: s.title, img: s.img, alt: s.alt, place: s.place, cat: c.id, text: stories[s.title] }))),
 ];
 export const projects = every.filter((p, i) => every.findIndex((x) => x.slug === p.slug) === i);
 export const catName = (id: string) => categories.find((c) => c.id === id)!.name;
 
 export const services: Record<string, { lead: string; text: string; includes: string[] }> = {
-  landscape: { lead: 'Wide places, photographed at the hour they look most like themselves.', text: 'For hotels, regions, publishers and walls that need more than a stock view. We scout the place first, then come back when the light is right.', includes: ['Location scouting and a light plan', 'Sunrise and sunset sessions', 'Colour-managed files ready for large prints'] },
-  wildlife: { lead: 'Patience, distance and respect for the animal in the frame.', text: 'For conservation projects, magazines and lodges. We work with long lenses and local guides, and never bait or disturb the animals.', includes: ['Planning with local guides', 'Long-lens work from a safe distance', 'Captions with species and place'] },
-  architectural: { lead: 'Buildings shown the way their architect drew them.', text: 'For architects, developers and hotels. Straight lines, true proportions and the short window when inside and outside light meet.', includes: ['A shot list agreed with the architect', 'Day, dusk and interior views', 'Corrected perspective and clean retouching'] },
-  travel: { lead: 'Streets, people and weather, told as one story.', text: 'For travel brands and editors who need a full set, from the wide opening picture to the small detail that makes it real.', includes: ['A story outline before departure', 'A balanced set of wide, middle and close views', 'Permissions for recognisable people'] },
-  portrait: { lead: 'Natural light, no stiff poses and time to talk first.', text: 'For people, teams and artists. Outdoors or by a window, at a pace that lets you forget about the camera.', includes: ['A short call before the session', 'One or two locations', 'A private gallery to choose from'] },
+  land: { lead: 'Plots by the ocean, far from the next house.', text: 'We look for land where you hear the sea and nobody else. Before you decide, we walk it with you and check the access, the ground, the wind and what may be built there.', includes: ['A search for plots that match your idea of distance', 'A visit to the land together with you', 'A check of access, ground and building rules'] },
+  nature: { lead: 'A house that leaves the land the way it found it.', text: 'Remote places stay special only if they stay wild. We keep the building small on its plot, protect the ground during the work and leave the paths of animals open.', includes: ['One track for machines, the rest left untouched', 'Native grass and stone instead of a garden', 'No fences unless you need them'] },
+  houses: { lead: 'Timber houses made for salt, wind and silence.', text: 'Simple shapes, thick walls and large windows towards the water. We design the house for its exact spot, prepare it in parts and put it together on site.', includes: ['A design drawn for your plot and its views', 'Weathered timber that needs little care', 'One contact person from the drawing to the keys'] },
+  'off-grid': { lead: 'Power, water and heat, even where the road ends.', text: 'Living far away should not mean living without comfort. We plan energy, water and heating so the house can look after itself for weeks.', includes: ['Solar power with battery storage', 'Your own water source and treatment', 'A wood stove and insulation for hard winters'] },
+  interiors: { lead: 'Warm, quiet rooms that look out to the sea.', text: 'Wood, linen, stone and as little else as possible. We plan the rooms around the view and the stove, and can furnish the house so you arrive with one bag.', includes: ['Rooms planned around the view', 'Natural materials that age well', 'Furniture and lighting, if you want them'] },
 };
 
 export const steps = [
-  { title: 'Talk', text: 'A short call about the place, the purpose and the date.' },
-  { title: 'Plan', text: 'A quote with a shot list. The date is confirmed with a 30 % deposit.' },
-  { title: 'Shoot', text: 'We come early, wait for the light and stay until the set is complete.' },
-  { title: 'Deliver', text: 'Edited photographs in a private online gallery within 21 days.' },
+  { title: 'Talk', text: 'A short call about how you want to live and how far away.' },
+  { title: 'Walk', text: 'We visit the land together and listen to it for a while.' },
+  { title: 'Build', text: 'The house is prepared in parts and put together on site.' },
+  { title: 'Arrive', text: 'You get the keys, a warm stove and a view with nobody in it.' },
 ];
 
 export const faq = [
-  { q: 'How do I book a session?', a: 'Write to us through the contact page with the place, the date and what the pictures are for. We reply with a quote, and the date is yours once it is accepted and the 30 % deposit is paid.' },
-  { q: 'When will I get the photographs?', a: 'Within 21 days of the shoot, in a private online gallery with full resolution and web sizes.' },
-  { q: 'What if the weather turns?', a: 'You can move the date once, free of charge, up to 14 days before the shoot. For outdoor work we also agree on a backup day in the quote.' },
-  { q: 'How may I use the pictures?', a: 'The licence covers the use agreed in your quote. If you need more later, for example an advertising campaign, we extend it.' },
-  { q: 'Do you travel?', a: 'Yes. Travel costs are part of the quote, so the price you accept is the final one.' },
-  { q: 'Can I ask for a different edit?', a: 'Yes. Tell us which pictures and what you would change, and we will adjust them before the final delivery.' },
+  { q: 'How remote are the places?', a: 'You choose. Some people want a village within a short drive, others want no light on the horizon. We look for land that fits your idea of distance.' },
+  { q: 'Can I bring my own land?', a: 'Yes. We visit it, check the access, the ground and the building rules, and tell you honestly whether a house there makes sense.' },
+  { q: 'How does a house work without the grid?', a: 'Solar panels and batteries cover the power, water comes from your own source and the stove helps with the heat. We size everything for the place and the way you live.' },
+  { q: 'What about storms and salt air?', a: 'The houses are built for them. The shape is low and simple, the timber may weather, and the details are chosen for wind and salt.' },
+  { q: 'How do people reach the house in winter?', a: 'We look at the access before you buy the land. If the road can close, we plan storage, fuel and water so you can stay in comfort until it opens.' },
+  { q: 'How do we start?', a: 'With a call. Write to us through the contact page, tell us which coast you dream about, and we will suggest a time to talk.' },
 ];

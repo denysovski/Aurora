@@ -6,9 +6,9 @@ const org = { '@id': `${abs()}#studio` };
 
 /** Who publishes the site. Address and phone stay out until they are real. */
 export const studio = {
-  '@type': 'Organization', ...org, name: NAME, alternateName: 'AURORA photography studio', url: abs(), logo: abs('icon-512.png'),
-  description: 'Photography studio for landscape, wildlife, architectural, travel and portrait photography.',
-  knowsAbout: ['Landscape photography', 'Wildlife photography', 'Architectural photography', 'Travel photography', 'Portrait photography'],
+  '@type': 'Organization', ...org, name: NAME, alternateName: 'AURORA remote houses', url: abs(), logo: abs('icon-512.png'),
+  description: 'AURORA finds land and builds timber houses in remote places near the ocean.',
+  knowsAbout: ['Remote houses', 'Coastal real estate', 'Off-grid homes', 'Timber houses', 'Land by the ocean'],
 };
 export const website = { '@type': 'WebSite', '@id': `${abs()}#website`, name: NAME, url: abs(), inLanguage: 'en', publisher: org };
 

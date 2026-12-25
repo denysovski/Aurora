@@ -1,45 +1,45 @@
-# AURORA · photography studio
+<div align="center">
 
-A 1:1 build of the AURORA photography landing page designed in Figma: hero with three stories and a progress
-bar, about, expertise (category tabs and a photo slider), portfolio cards that open wide, an interactive awards
-list and a contact footer. Responsive from 1920 px down to Galaxy Fold cover screens (280 px).
+<img src="public/icon-180.png" width="72" alt="AURORA logo" />
 
-**Live:** https://denysovski.github.io/Aurora/
+# AURORA
 
-## Stack
+**Real estate for people who want to be left alone: timber houses in remote places, close to the ocean.**
 
-- [Astro](https://astro.build) 7, static output, zero client framework
-- Plain CSS with tokens measured from the design (`src/styles/global.css`)
-- TypeScript modules for interaction (`src/scripts/site.ts`) and motion (`src/scripts/motion.ts`)
-- GSAP (ScrollTrigger, SplitText) with Lenis smooth scrolling; both off for reduced motion
-- Manrope Variable, self-hosted through Fontsource
-- Images optimised at build time to responsive AVIF and WebP (`astro:assets`)
-- Pages change without a reload (Astro `ClientRouter`); a clicked photo grows into the next page
-- Deployed with GitHub Actions to GitHub Pages
+[**See it live →**](https://denysovski.github.io/Aurora/)
 
-## Develop
+<br />
 
-```bash
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # static site in dist/
-```
+<a href="https://denysovski.github.io/Aurora/"><img src="docs/home.jpg" alt="AURORA home page: a dark timber house in dune grass under the headline Houses by the ocean, far away from everyone else" /></a>
 
-## Structure
+</div>
 
-| Path | What |
+<br />
+
+| | |
 | --- | --- |
-| `src/data.ts` | all copy, categories, works and awards |
-| `src/components/` | home sections, Header, Menu, Loader, PageHero, ProjectCard, Contact (footer) |
-| `src/scripts/site.ts` | hero stories, menu, tabs and slider, cards, awards, own scrollbar, reveals |
-| `src/pages/` | home, about, services (5), projects (25), awards, contact, faq, terms, privacy, 404 |
+| <img src="docs/projects.jpg" alt="Projects page with photographs of the house, the horses and the interior" /> | <img src="docs/project.jpg" alt="A project page with a living room open to the dunes" /> |
 
-## SEO
+## What it does
 
-Titles, descriptions, canonical and social images per page (`src/layouts`), structured data (`src/seo.ts`), and generated
-`sitemap.xml` (with photos), `robots.txt`, `llms.txt` and `site.webmanifest` (`src/pages/*.ts`).
+- **A loader that tells the truth.** The four shapes of the logo fill as the code, the font and the photo really arrive. Then the photo opens out of the logo.
+- **Pages without reloads.** The navigation stays on screen the whole time, and a clicked photo grows into the top of the next page.
+- **A bar that travels with you.** Wide at the top, compact as soon as you scroll.
+- **Every place has its own page**, with a story, related photos and the next project.
+- **A year in the house.** Four seasons to walk through, from horses in spring to snow by the sea.
+- **Works everywhere.** From wide desktops down to the cover screen of a Galaxy Fold, by touch, mouse and keyboard. Visitors who prefer less motion get a calm version.
+
+## Fast and easy to find
+
+- Photos in AVIF and WebP, in several sizes, with a separate tall crop for phones
+- Hidden galleries load ahead of time, so switching a category shows the photos at once
+- Own title, description and social image on every page, structured data, a sitemap with photos and `llms.txt`
+- No cookies, no trackers
+
+## Built with
+
+[Astro](https://astro.build) · TypeScript · [GSAP](https://gsap.com) · [Lenis](https://lenis.darkroom.engineering) · Manrope · GitHub Pages
 
 ## Photos
 
-The house in the dunes (`src/assets/photos/dune-house-*`, `icelandic-horses-*`) is the owner's own AI-generated series.
-The other photographs are illustrative, from [Unsplash](https://unsplash.com) under the Unsplash License.
+All photographs were generated with **Google Nano Banana 3**, Google's newest image model. The house, the horses and the rooms do not exist, and neither does the company: AURORA is a design project and its contact details are sample content.

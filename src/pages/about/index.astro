@@ -6,25 +6,25 @@ import Cta from '../../components/Cta.astro';
 import { link } from '../../links';
 import { slug } from '../../data';
 import hero from '../../assets/photos/icelandic-horses-dune-house.jpg';
-import a from '../../assets/photos/elephants-crossing-plains.jpg';
+import a from '../../assets/photos/grey-horse-grazing.jpg';
 import b from '../../assets/photos/dune-house-living-room.jpg';
 const values = [
-  { t: 'Light first', d: 'We plan around the hour, not around the office day. If the light is wrong, we come back.' },
-  { t: 'Nothing staged that should not be', d: 'Animals are left alone, places are left as we found them and people know they are being photographed.' },
-  { t: 'Made to last', d: 'We edit with a light hand, so a picture still looks right years after the trend has passed.' },
+  { t: 'Distance first', d: 'We start with the land, not with the drawing. If you can hear a road, we keep looking.' },
+  { t: 'Leave the land alone', d: 'Animals keep their paths, the grass keeps growing and the house takes only the space it needs.' },
+  { t: 'Made to last', d: 'Simple shapes and honest timber, built for wind and salt, so the house gets better with age.' },
 ];
 ---
-<Page name="About our photography studio" description="AURORA is a photography studio for landscape, wildlife, architecture, travel and portraits. How we work and what we care about."
-  hero={{ title: 'We wait for the light, then we press the shutter', img: hero, alt: 'Four horses grazing in front of a timber house, with dark mountains and the sea behind' }}>
+<Page name="About our remote houses" description="AURORA builds timber houses in remote places near the ocean, for people who want silence and open land. How we work and what we care about."
+  hero={{ title: 'We go where the road ends, then we build', img: hero, alt: 'Four horses grazing in front of a timber house, with dark mountains and the sea behind' }}>
   <section class="sec wrap split">
-    <div class="body rv"><p>AURORA photographs places, animals, buildings and people. The subjects are different, the approach is the same: look for a long time, then take few pictures.</p></div>
+    <div class="body rv"><p>AURORA finds land by the ocean and builds houses on it. The places are different, the idea is the same: a warm home, a wide horizon and no neighbours in the window.</p></div>
     <div class="stack">
-      <h2 class="duo rv">A good photograph makes you <b>stay a second longer</b>. That second is <b>what we work for</b></h2>
-      <Cta class="rv" href={link('projects/')} label="See our work" />
+      <h2 class="duo rv">A good place makes you <b>stop looking at your phone</b>. That silence is <b>what we build for</b></h2>
+      <Cta class="rv" href={link('projects/')} label="See our houses" />
     </div>
   </section>
   <section class="sec wrap pair">
-    <a class="pic frame" href={link(`projects/${slug('Giants Crossing the Plains')}/`)}><Picture formats={['avif']} fallbackFormat="webp" quality={60} src={a} alt="Three elephants walking across grassland" widths={[480, 800, 1200]} sizes="(min-width: 901px) 38vw, 92vw" /></a>
+    <a class="pic frame" href={link(`projects/${slug('The Quietest Neighbours')}/`)}><Picture formats={['avif']} fallbackFormat="webp" quality={60} src={a} alt="A grey-brown horse grazing in the grass beside mossy rocks" widths={[480, 800, 1200]} sizes="(min-width: 901px) 38vw, 92vw" /></a>
     <a class="pic frame" href={link(`projects/${slug('A Living Room Open to the Dunes')}/`)}><Picture formats={['avif']} fallbackFormat="webp" quality={60} src={b} alt="A living room with dark beams, a wood stove and glass walls facing the dunes" widths={[480, 900, 1400, 1800]} sizes="(min-width: 901px) 56vw, 92vw" /></a>
   </section>
   <section class="sec wrap" aria-labelledby="val-h">

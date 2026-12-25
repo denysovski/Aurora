@@ -14,8 +14,8 @@ import { NAME, studio, website } from '../seo';
 
 interface Props { title?: string; description?: string; image?: ImageMetadata; imageAlt?: string; schema?: object[]; noindex?: boolean }
 const {
-  title = 'AURORA · Photography studio for places, animals and people',
-  description = 'AURORA is a photography studio for landscape, wildlife, architectural, travel and portrait photography. See selected work and book a session.',
+  title = 'AURORA · Remote houses by the ocean, built for silence',
+  description = 'AURORA finds land and builds timber houses in remote places near the ocean. Off-grid homes with open land, wide views and no neighbours. Book a call.',
   image = heroImg, imageAlt = 'A dark timber house behind tall dune grass under a grey sky', schema = [], noindex = false,
 } = Astro.props;
 const og = await getImage({ src: image, width: 1200, height: 630, format: 'jpg', fit: 'cover', quality: 80 });
@@ -51,14 +51,23 @@ const graph = JSON.stringify({ '@context': 'https://schema.org', '@graph': [stud
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" is:inline set:html={graph} />
-    <ClientRouter />
     <script is:inline>(function (c) {
+        var nav = performance.getEntriesByType('navigation')[0], type = nav ? nav.type : 'navigate';
+        // a reload starts again at the top; dropping the saved state stops the router from restoring the old position
+        history.scrollRestoration = 'manual';
+        if (type === 'reload') history.replaceState(null, '', location.pathname + location.search);
         c.replace('no-js', 'js');
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        c.add('anim', 'load');
+        c.add('anim');
+        // the loader belongs to the top of a page, not to a link into the middle of one or to the way back
+        if (!location.hash && type !== 'back_forward') c.add('load');
+        // browsers put the old position back at different moments, so the page is held at the top until the loader is done
+        var top = function () { if (c.contains('load')) { if (window.scrollY) window.scrollTo(0, 0); } else window.removeEventListener('scroll', top); };
+        window.addEventListener('scroll', top); document.addEventListener('DOMContentLoaded', top); window.addEventListener('load', top);
         // if the script never arrives, show everything
         setTimeout(function () { if (!window.__aurora) c.remove('anim', 'load'); }, 4000);
       })(document.documentElement.classList);</script>
+    <ClientRouter />
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>

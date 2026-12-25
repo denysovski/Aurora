@@ -41,8 +41,8 @@
 @media (min-width: 1441px) { html { font-size: calc(50% + 0.5556vw); } }
 @media (min-width: 2560px) { html { font-size: 22.2px; } }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 6rem; }
-html.has-own-scroll { scrollbar-width: none; }
-html.has-own-scroll::-webkit-scrollbar { display: none; }
+/* the native bar never appears, not even for a moment, so locking the scroll cannot shift the page */
+@media (hover: hover) { html.js { scrollbar-width: none; } html.js::-webkit-scrollbar { display: none; } }
 body {
   margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font);
   font-size: var(--t-body); line-height: 1.6; font-optical-sizing: auto;
@@ -93,7 +93,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* start state for the load and scroll motion (src/scripts/motion.ts); .anim is only set when motion is allowed */
 html.anim :is(.rv, .rise, .pic, .hero__title, .hero__tags a, .hero__progress, .hero__thumbs .thumb) { opacity: 0; }
 html.anim .hero { clip-path: inset(7% 5% 7% 5% round 28px); }
-html.load { overflow: hidden; }
+html.load { overflow: hidden; overscroll-behavior: none; }
+/* drawn but invisible, so the photo is already decoded and painted when it opens */
+html.load .hero__media { visibility: visible; opacity: .001; }
 html.load body > :not(.ld) { visibility: hidden; }
 .hdr-space { grid-column: 1 / -1; height: var(--hdr-h); }
 
@@ -127,7 +129,7 @@ html.moving .hdr { view-transition-name: hdr; }
 .scrollbar.on .scrollbar__thumb, .scrollbar__thumb:hover, .scrollbar.drag .scrollbar__thumb { opacity: 1; }
 .scrollbar__thumb:hover, .scrollbar.drag .scrollbar__thumb { width: 8px; background: rgba(255, 255, 255, 0.55); }
 .scrollbar.drag .scrollbar__thumb { cursor: grabbing; }
-@media (hover: none) { .scrollbar { display: none; } html.has-own-scroll { scrollbar-width: auto; } }
+@media (hover: none) { .scrollbar { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }

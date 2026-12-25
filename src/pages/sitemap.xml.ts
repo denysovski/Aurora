@@ -6,7 +6,7 @@ import { abs } from '../seo';
 /** Every page, and for projects also the photograph, so image search can find it. */
 export const GET: APIRoute = async () => {
   const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const plain = ['', 'about/', 'services/', ...categories.map((c) => `services/${c.id}/`), 'projects/', 'awards/', 'contact/', 'faq/', 'terms/', 'privacy/'];
+  const plain = ['', 'about/', 'services/', ...categories.map((c) => `services/${c.id}/`), 'projects/', 'seasons/', 'contact/', 'faq/', 'terms/', 'privacy/'];
   const rows = plain.map((p) => `<url><loc>${abs(p)}</loc></url>`);
   for (const p of projects) {
     const img = await getImage({ src: p.img, width: 1440, format: 'webp', quality: 74 });

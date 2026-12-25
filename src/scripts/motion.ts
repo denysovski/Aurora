@@ -51,13 +51,23 @@ async function preload(prepare: () => void) {
   };
   const limit = wait(8000);
   const gates = [Promise.resolve(), document.fonts.ready, photo(), wait(0).then(prepare)];
+  const open = [false, false, false, false];
+  gates.forEach((g, i) => g.then(() => { open[i] = true; }));
+  await wait(60);
   for (let i = 0; i < gates.length; i++) {
-    move(i, 35, 6000, 'cubic-bezier(.1, .7, .3, 1)');
-    await Promise.race([gates[i], limit]);
-    move(i, 0, 420, 'cubic-bezier(.4, 0, .3, 1)');
-    await wait(i < 3 ? 190 : 330);
+    if (!open[i]) { move(i, 35, 6000, 'cubic-bezier(.1, .7, .3, 1)'); await Promise.race([gates[i], limit]); }
+    move(i, 0, 460, 'cubic-bezier(.45, 0, .4, 1)');
+    // the next shape starts while this one is still rising, so the four read as one movement
+    await wait(i < 3 ? 170 : 420);
   }
 }
+
+/** Plays in the browser's own animation engine, which does not wait for scripts. */
+let running: Animation[] = [];
+const play = (el: Element | null, frames: Keyframe[], duration: number, easing: string, delay = 0) => {
+  if (!el) return;
+  const a = el.animate(frames, { duration, easing, delay, fill: 'backwards' }); running.push(a); return a;
+};
 
 function load(morph: boolean, first: boolean) {
   const hero = one('.hero'), title = one('.hero__title');
@@ -72,11 +82,14 @@ function load(morph: boolean, first: boolean) {
       const h = hero.getBoundingClientRect(), l = ld.getBoundingClientRect();
       from = `inset(${l.top - h.top}px ${h.right - l.right}px ${h.bottom - l.bottom}px ${l.left - h.left}px round 10px)`;
     }
-    tl.fromTo(hero, { clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 16px)', duration: first ? 1.35 : 1.2, ease: first ? 'open' : 'expo.inOut', clearProps: 'clipPath' }, 0)
-      .fromTo('.hero__media', { scale: 1.14 }, { scale: 1, duration: 1.6, ease: 'power3.out', force3D: true }, 0);
+    hero.style.clipPath = '';
+    play(hero, [{ clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 16px)' }], first ? 1300 : 1200, first ? 'cubic-bezier(.6, .02, .1, 1)' : 'cubic-bezier(.77, 0, .1, 1)');
+    play(one('.hero__media'), [{ transform: 'scale(1.12)' }, { transform: 'scale(1)' }], 1600, 'cubic-bezier(.2, .7, .2, 1)');
   }
-  if (first) tl.to('.ld i', { x: (i) => (i % 2 ? 46 : -46), y: (i) => (i > 1 ? 46 : -46), opacity: 0, duration: 0.6, ease: 'power1.inOut' }, 0)
-    .add(() => one('.ld')?.remove(), 0.65);
+  if (first) {
+    all('.ld i').forEach((el, i) => play(el, [{ transform: 'none', opacity: 1 }, { transform: `translate(${i % 2 ? 40 : -40}px, ${i > 1 ? 40 : -40}px)`, opacity: 0 }], 520, 'cubic-bezier(.5, 0, .6, 1)')
+      ?.finished.then(() => { el.style.opacity = '0'; if (i === 3) one('.ld')?.remove(); }).catch(() => {}));
+  }
   // Glass only fades, each piece by itself. Moving it makes the browser blur a new area every frame, which shimmers,
   // and a half-transparent parent would switch the blur off until the end.
   const glass = { opacity: 1, duration: 1.3, ease: 'sine.inOut', clearProps: 'opacity' };
@@ -99,7 +112,8 @@ function scroll() {
 
   const track = one('.exp__panel:not([hidden]) .exp__track');
   if (track) {
-    gsap.from(all('.exp__slide', track), { x: 160, opacity: 0, duration: 1.4, stagger: 0.12, clearProps: 'transform,opacity', scrollTrigger: enter(track) });
+    // only a fade: moving photos inside a row that snaps makes it jump and cuts their edges
+    gsap.from(all('.exp__slide', track), { opacity: 0, duration: 1.2, ease: 'sine.inOut', stagger: 0.15, clearProps: 'opacity', scrollTrigger: enter(track) });
     gsap.from('.exp__panel:not([hidden]) :is(.exp__caption, .exp__ctrl)', { y: 30, opacity: 0, delay: 0.35, stagger: 0.1, clearProps: 'transform,opacity', scrollTrigger: enter(track) });
   }
 
@@ -132,10 +146,10 @@ function scroll() {
     gsap.from('.awards__fig figcaption', { y: 24, opacity: 0, delay: 0.7, clearProps: 'transform,opacity', scrollTrigger: enter(fig) });
   }
 
-  // tied to the scroll: the hero photo drifts, the two panels settle into place
+  // tied to the scroll: the hero photo drifts, the two panels rise into place
   if (one('.hero__media')) gsap.to('.hero__media', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   all('.exp, .contact').forEach((p) => gsap.from(p, {
-    scale: 0.94, y: 50, transformOrigin: '50% 0%', ease: 'none',
+    y: 50, ease: 'none',
     scrollTrigger: { trigger: p.parentElement, start: 'top bottom', end: 'top 45%', scrub: true },
   }));
 }
@@ -162,7 +176,9 @@ export function motion(lenis: Lenis, morph = false) {
   const ready = first ? preload(prepare) : Promise.race([Promise.all([document.fonts.ready, photo()]), wait(1200)]).then(() => {});
   ready.then(() => requestAnimationFrame(() => {
     if (ctx !== c) return;
-    if (first) { one('.ld')?.classList.add('is-out'); root.classList.replace('load', 'intro'); }
+    if (first) { window.scrollTo(0, 0); one('.ld')?.classList.add('is-out'); root.classList.replace('load', 'intro');
+      // the fade of the bar plays once and is then gone, so nothing can ever replay it and hide the links
+      setTimeout(() => root.classList.remove('intro'), 1900); }
     c.add(() => { load(morph, first); });
     if (!first) prepare();
     lenis.start();
@@ -183,5 +199,6 @@ export function motion(lenis: Lenis, morph = false) {
 
 export function stopMotion() {
   if (tick) gsap.ticker.remove(tick);
+  running.forEach((a) => a.cancel()); running = [];
   ctx?.revert(); ctx = null; tick = null;
 }

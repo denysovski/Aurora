@@ -3,10 +3,10 @@ import Page from '../../layouts/Page.astro';
 import Icon from '../../components/Icon.astro';
 import { categories, contact } from '../../data';
 ---
-<Page name="Book a photo session" description="Book a call or a photo session with AURORA. Tell us about the place, the date and what the pictures are for, and we will reply with a quote." plainFooter hero={{ title: 'Tell us what you want to remember' }}>
+<Page name="Book a call" description="Book a call with AURORA. Tell us which coast you dream about, how far away you want to live and when you would like to move in." plainFooter hero={{ title: 'Tell us how far away you want to live' }}>
   <section class="wrap split ct">
     <div class="ct__info">
-      <p class="body rv">Write a few lines about the place, the date and what the pictures are for. If you would rather talk, ask for a call and leave your number.</p>
+      <p class="body rv">Write a few lines about the coast you dream about, who will live there and when. If you would rather talk, ask for a call and leave your number.</p>
       <address class="rv">
         <a href={`mailto:${contact.email}`}>{contact.email}</a>
         <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a>

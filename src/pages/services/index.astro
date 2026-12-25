@@ -6,10 +6,10 @@ import Icon from '../../components/Icon.astro';
 import { categories, services } from '../../data';
 import { link } from '../../links';
 import { itemList } from '../../seo';
-import hero from '../../assets/photos/lago-di-braies-boat.jpg';
+import hero from '../../assets/photos/dune-house-sea-view.jpg';
 ---
-<Page schema={[itemList(categories.map((c) => ({ name: `${c.name} photography`, path: `services/${c.id}/` })))]} name="Photography services" description="Landscape, wildlife, architectural, travel and portrait photography by AURORA: what each service includes and how a shoot runs, from the first call to delivery."
-  hero={{ title: 'Five ways to look at the world', text: 'Pick the one that fits your project. Many clients combine two.', img: hero, alt: 'A wooden boat on a turquoise alpine lake' }}>
+<Page schema={[itemList(categories.map((c) => ({ name: c.service, path: `services/${c.id}/` })))]} name="Land, houses and off-grid living" description="Land by the ocean, timber houses, off-grid power and water, and interiors. What AURORA does and how a remote home is built, from the first call to the keys."
+  hero={{ title: 'Everything a house needs at the end of the road', text: 'Start with the land or bring your own. We take care of the rest.', img: hero, alt: 'A timber house with a wooden terrace in green dunes, the sea on the horizon' }}>
   <section class="sec wrap" aria-label="Our services">
     <ul class="srv">
       {categories.map((c) => (

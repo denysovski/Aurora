@@ -1,20 +1,20 @@
 ---
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
-import { awards } from '../data';
+import { seasons } from '../data';
 import { link } from '../links';
 ---
-<section class="awards wrap" id="awards" aria-labelledby="aw-h">
+<section class="awards wrap" id="seasons" aria-labelledby="aw-h">
   <div class="awards__head">
-    <p class="label rv"><span>(04)</span><span>Awards</span></p>
-    <h2 class="duo rv" id="aw-h"><b>Award</b> is a pixel that <b>reflecting</b> our ongoing <b>dedication</b> to innovation and excellence</h2>
+    <p class="label rv"><span>(04)</span><span>Seasons</span></p>
+    <h2 class="duo rv" id="aw-h"><b>Four seasons</b> in a house that <b>stands alone</b>, and a good reason to <b>stay</b> for each of them</h2>
   </div>
 
   <div class="awards__body" data-awards>
     <ul class="awards__list rv" role="list">
-      {awards.map((a, i) => (
+      {seasons.map((a, i) => (
         <li>
-          <a class:list={['aw', { 'is-on': i === 0 }]} href={`${link('awards/')}#y${a.year}`} data-aw={i}>
+          <a class:list={['aw', { 'is-on': i === 0 }]} href={`${link('seasons/')}#${a.id}`} data-aw={i}>
             <span class="aw__year">{a.year}</span>
             <span class="aw__name">{a.name}</span>
             <span class="aw__dot"><Icon class="aw__ic-on" name="arrow-up-right" /><Icon class="aw__ic-off" name="arrow-right" /></span>
@@ -24,18 +24,18 @@ import { link } from '../links';
     </ul>
 
     <figure class="awards__fig rv" id="aw-figure" aria-live="polite">
-      <a class="awards__media frame" href={`${link('awards/')}#y${awards[0].year}`} aria-label="Open this award" data-aw-open>
-        {awards.map((a, i) => (
+      <a class="awards__media frame" href={`${link('seasons/')}#${seasons[0].id}`} aria-label="Open this season" data-aw-open>
+        {seasons.map((a, i) => (
           <Picture formats={['avif']} fallbackFormat="webp" quality={60} class:list={['awards__img', { 'is-on': i === 0 }]} src={a.img} alt={a.alt} widths={[400, 600, 900, 1100]} sizes="(min-width: 900px) 38vw, 92vw" loading="lazy" data-aw-img={i} />
         ))}
       </a>
       <figcaption>
-        <strong data-aw-title>{awards[0].title}</strong>
-        <span data-aw-text>{awards[0].text}</span>
+        <strong data-aw-title>{seasons[0].title}</strong>
+        <span data-aw-text>{seasons[0].text}</span>
       </figcaption>
     </figure>
   </div>
-  <script type="application/json" data-aw-json set:html={JSON.stringify(awards.map(({ title, text }) => ({ title, text })))} />
+  <script type="application/json" data-aw-json set:html={JSON.stringify(seasons.map(({ title, text }) => ({ title, text })))} />
 </section>
 
 <style>

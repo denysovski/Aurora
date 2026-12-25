@@ -10,14 +10,14 @@ const { p, next, prev } = Astro.props;
 const more = projects.filter((x) => x.cat === p.cat && x.slug !== p.slug).slice(0, 3);
 const tallPic = p.img.height > p.img.width;
 ---
-<Page crumbs={[{ name: 'Projects', path: 'projects/' }]} name={p.title} description={`${p.text} ${catName(p.cat)} photography, ${p.place}.`}
+<Page crumbs={[{ name: 'Projects', path: 'projects/' }]} name={p.title} description={`${p.text} Remote house by the ocean, ${p.place}.`}
   hero={{ title: p.title, img: p.img, alt: p.alt, tall: true, pos: tallPic ? '50% 38%' : undefined, back: { href: link('projects/'), label: 'All projects' } }}>
   <section class="sec wrap split">
     <dl class="facts rv"><div><dt>Place</dt><dd>{p.place}</dd></div><div><dt>Category</dt><dd><a href={link(`services/${p.cat}/`)}>{catName(p.cat)}</a></dd></div></dl>
     <div class="stack"><p class="lead rv">{p.text}</p><Cta class="rv" href={`${link('contact/')}?type=${p.cat}`} label="Plan something similar" /></div>
   </section>
   <section class="sec wrap" aria-labelledby="m-h">
-    <h2 class="sec__h rv" id="m-h">More {catName(p.cat).toLowerCase()} work</h2>
+    <h2 class="sec__h rv" id="m-h">More from {catName(p.cat).toLowerCase()}</h2>
     <div class="grid3">{more.map((x) => <ProjectCard p={x} />)}</div>
   </section>
   <nav class="sec wrap pn" aria-label="More projects">

@@ -34,6 +34,8 @@ const isHere = (h: string) => (h === '' ? here === link() : here.startsWith(link
   }
   /* the glass is its own layer, so it can fade without switching the blur off */
   .hdr::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: rgba(24,23,28,.66); border: 1px solid rgba(255,255,255,.14); -webkit-backdrop-filter: blur(1.25rem) saturate(1.4); backdrop-filter: blur(1.25rem) saturate(1.4); box-shadow: 0 18px 50px -18px rgba(0,0,0,.6); opacity: 0; transition: opacity .5s var(--ease); }
+  /* nothing of the bar shows before its links do */
+  :global(html.load) .hdr { visibility: hidden; }
   .hdr__logo { justify-self: start; display: flex; border-radius: 8px; }
   .hdr__logo :global(.logo__mark) { width: 2rem; height: 2rem; transition: width var(--t), height var(--t); }
   .hdr__logo :global(.logo__word) { font-size: 1.125rem; transition: font-size var(--t); }
@@ -61,7 +63,7 @@ const isHere = (h: string) => (h === '' ? here === link() : here.startsWith(link
   .hdr.is-compact .hdr__burger { background-color: transparent; border-color: transparent; }
 
   /* first visit: hidden under the loader, then faded in. No inline styles, so a quick click can never leave the bar empty */
-  :global(html.intro) .hdr :is(.hdr__logo, .hdr__nav ul, .hdr__burger), :global(html.intro) .hdr :global(.hdr__cta) { animation: hdr-in 1s .7s cubic-bezier(.37, 0, .63, 1) backwards; }
+  :global(html.intro) .hdr::before, :global(html.intro) .hdr :is(.hdr__logo, .hdr__nav ul, .hdr__burger), :global(html.intro) .hdr :global(.hdr__cta) { animation: hdr-in 1s .7s cubic-bezier(.37, 0, .63, 1) backwards; }
   @keyframes hdr-in { from { opacity: 0; } }
 
   @media (max-width: 1100px) {

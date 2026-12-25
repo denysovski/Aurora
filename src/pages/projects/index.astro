@@ -4,7 +4,7 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import { categories, projects } from '../../data';
 import { itemList } from '../../seo';
 ---
-<Page schema={[itemList(projects.map((p) => ({ name: p.title, path: `projects/${p.slug}/` })))]} name="Photography projects" description="Selected photographs by AURORA: landscape, wildlife, architecture, travel and portraits." hero={{ title: 'Photographs we would hang on our own wall' }}>
+<Page schema={[itemList(projects.map((p) => ({ name: p.title, path: `projects/${p.slug}/` })))]} name="Remote houses and land" description="Remote timber houses by the ocean: the land, the nature around, the building, off-grid living and the interiors." hero={{ title: 'Places where nobody rings the bell' }}>
   <section class="list wrap" data-filter aria-label="Projects">
     <div class="chips rise" role="group" aria-label="Filter by category">
       <button type="button" aria-pressed="true" data-f="all">All</button>

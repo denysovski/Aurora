@@ -223,7 +223,7 @@ function awards() {
 function scrollbar() {
   const bar = $('.scrollbar'); const thumb = $('.scrollbar__thumb'); if (!bar || !thumb) return;
   if (!finePointer.matches) return;
-  const html = document.documentElement; html.classList.add('has-own-scroll');
+  const html = document.documentElement;
   let hideT = 0, dragging = false, startY = 0, startScroll = 0;
   const layout = () => {
     const vh = innerHeight, sh = html.scrollHeight, track = bar.clientHeight;

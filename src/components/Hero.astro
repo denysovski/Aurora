@@ -16,7 +16,7 @@ const tags = categories.map((c) => ({ id: c.id, name: c.name }));
 
     <div class="hdr-space" aria-hidden="true"></div>
 
-    <h1 class="hero__title">Capturing beautiful moment inside lens and shutterspeed</h1>
+    <h1 class="hero__title">Houses by the ocean, far away from everyone else</h1>
 
     <ul class="hero__tags" aria-label="Categories">
       {tags.map((t) => <li><a href={link(`services/${t.id}/`)}>{t.name}</a></li>)}
@@ -26,9 +26,9 @@ const tags = categories.map((c) => ({ id: c.id, name: c.name }));
       <div class="hero__progress" aria-hidden="true">
         <span>01</span><i><b data-hero-bar></b></i><span>{String(heroSlides.length).padStart(2, '0')}</span>
       </div>
-      <div class="hero__thumbs" data-hero-thumbs role="group" aria-label="Featured stories">
+      <div class="hero__thumbs" data-hero-thumbs role="group" aria-label="Featured houses">
         {heroSlides.map((s, i) => (
-          <button class="thumb" type="button" data-hero-go={i} hidden={i === 0} aria-label={`Show story: ${s.title}`}>
+          <button class="thumb" type="button" data-hero-go={i} hidden={i === 0} aria-label={`Show house: ${s.title}`}>
             <Image class="thumb__img" src={s.img} alt="" width={420} height={420} fit="cover" position="center" format="avif" quality={60} widths={[140, 280, 420]} sizes="(max-width: 600px) 88px, 8rem" loading="eager" fetchpriority="low" />
             <span class="thumb__txt">
               <span class="thumb__title">{s.title}</span>
