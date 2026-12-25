@@ -1,43 +1,33 @@
 # AURORA
 
-> Photography studio for landscape, wildlife, architectural, travel and portrait photography.
+> AURORA finds land and builds timber houses in remote places near the ocean.
 
 ## Services
-- [Landscape photography](https://denysovski.github.io/Aurora/services/landscape/): Wide places, photographed at the hour they look most like themselves.
-- [Wildlife photography](https://denysovski.github.io/Aurora/services/wildlife/): Patience, distance and respect for the animal in the frame.
-- [Architectural photography](https://denysovski.github.io/Aurora/services/architectural/): Buildings shown the way their architect drew them.
-- [Travel photography](https://denysovski.github.io/Aurora/services/travel/): Streets, people and weather, told as one story.
-- [Portrait photography](https://denysovski.github.io/Aurora/services/portrait/): Natural light, no stiff poses and time to talk first.
+- [Finding the land](https://denysovski.github.io/Aurora/services/land/): Plots by the ocean, far from the next house.
+- [Living with nature](https://denysovski.github.io/Aurora/services/nature/): A house that leaves the land the way it found it.
+- [House building](https://denysovski.github.io/Aurora/services/houses/): Timber houses made for salt, wind and silence.
+- [Off-grid living](https://denysovski.github.io/Aurora/services/off-grid/): Power, water and heat, even where the road ends.
+- [Interiors](https://denysovski.github.io/Aurora/services/interiors/): Warm, quiet rooms that look out to the sea.
 
 ## Projects
-- [Majestic Creatures of the African Savanna](https://denysovski.github.io/Aurora/projects/majestic-creatures-of-the-african-savanna/): Wildlife, African savanna
-- [A Temple's Serene Silhouette](https://denysovski.github.io/Aurora/projects/a-temples-serene-silhouette/): Travel, Kyoto, Japan
-- [Moments Framed in Portraits](https://denysovski.github.io/Aurora/projects/moments-framed-in-portraits/): Portrait, Open country
-- [Lonely Life in the Dunes](https://denysovski.github.io/Aurora/projects/lonely-life-in-the-dunes/): Landscape, Dune coast
-- [Chasing Clouds at Mont Blanc's Pinnacle](https://denysovski.github.io/Aurora/projects/chasing-clouds-at-mont-blancs-pinnacle/): Landscape, Mont Blanc, France
-- [Emerald Stillness of Lago di Braies](https://denysovski.github.io/Aurora/projects/emerald-stillness-of-lago-di-braies/): Landscape, South Tyrol, Italy
-- [First Light over the Southern Alps](https://denysovski.github.io/Aurora/projects/first-light-over-the-southern-alps/): Landscape, Canterbury, New Zealand
-- [Horses by the House in the Dunes](https://denysovski.github.io/Aurora/projects/horses-by-the-house-in-the-dunes/): Wildlife, North coast
-- [The Quiet Gaze of the Leopard](https://denysovski.github.io/Aurora/projects/the-quiet-gaze-of-the-leopard/): Wildlife, Okavango Delta, Botswana
-- [A Fox at the Edge of Winter](https://denysovski.github.io/Aurora/projects/a-fox-at-the-edge-of-winter/): Wildlife, Hokkaido, Japan
-- [Giants Crossing the Plains](https://denysovski.github.io/Aurora/projects/giants-crossing-the-plains/): Wildlife, Amboseli, Kenya
-- [A Roof between the Dunes and the Sea](https://denysovski.github.io/Aurora/projects/a-roof-between-the-dunes-and-the-sea/): Architectural, Dune coast
-- [A Living Room Open to the Dunes](https://denysovski.github.io/Aurora/projects/a-living-room-open-to-the-dunes/): Architectural, Dune coast
-- [A Symphony of Serene Shores](https://denysovski.github.io/Aurora/projects/a-symphony-of-serene-shores/): Architectural, Dune coast, winter
-- [The Veranda out of the Wind](https://denysovski.github.io/Aurora/projects/the-veranda-out-of-the-wind/): Architectural, Dune coast
-- [Stones around the Fire Pit](https://denysovski.github.io/Aurora/projects/stones-around-the-fire-pit/): Architectural, Dune coast
-- [A Door of Weathered Oak](https://denysovski.github.io/Aurora/projects/a-door-of-weathered-oak/): Architectural, Dune coast
-- [The House from Above](https://denysovski.github.io/Aurora/projects/the-house-from-above/): Architectural, Dune coast
-- [Silent House in the Dune Grass](https://denysovski.github.io/Aurora/projects/silent-house-in-the-dune-grass/): Architectural, Dune coast
-- [Evening Walk through Higashiyama](https://denysovski.github.io/Aurora/projects/evening-walk-through-higashiyama/): Travel, Kyoto, Japan
-- [Fuji Rising above the Pagoda](https://denysovski.github.io/Aurora/projects/fuji-rising-above-the-pagoda/): Travel, Fujiyoshida, Japan
-- [Fog Lifting off the Golden Gate](https://denysovski.github.io/Aurora/projects/fog-lifting-off-the-golden-gate/): Travel, San Francisco, USA
-- [Stories Written in a Face](https://denysovski.github.io/Aurora/projects/stories-written-in-a-face/): Portrait, Lisbon, Portugal
-- [Stillness in Natural Light](https://denysovski.github.io/Aurora/projects/stillness-in-natural-light/): Portrait, Berlin, Germany
-- [An Easy Smile at Golden Hour](https://denysovski.github.io/Aurora/projects/an-easy-smile-at-golden-hour/): Portrait, Austin, USA
+- [Lonely Life in the Dunes](https://denysovski.github.io/Aurora/projects/lonely-life-in-the-dunes/): Land, Dune coast
+- [A Roof between the Dunes and the Sea](https://denysovski.github.io/Aurora/projects/a-roof-between-the-dunes-and-the-sea/): Land, Dune coast
+- [Silent House in the Dune Grass](https://denysovski.github.io/Aurora/projects/silent-house-in-the-dune-grass/): Land, Dune coast
+- [Horses by the House in the Dunes](https://denysovski.github.io/Aurora/projects/horses-by-the-house-in-the-dunes/): Nature, North coast
+- [Majestic Neighbours of the North](https://denysovski.github.io/Aurora/projects/majestic-neighbours-of-the-north/): Nature, North coast
+- [The Quietest Neighbours](https://denysovski.github.io/Aurora/projects/the-quietest-neighbours/): Nature, North coast
+- [The Veranda out of the Wind](https://denysovski.github.io/Aurora/projects/the-veranda-out-of-the-wind/): Houses, Dune coast
+- [The House from Above](https://denysovski.github.io/Aurora/projects/the-house-from-above/): Houses, Dune coast
+- [A Door of Weathered Wood](https://denysovski.github.io/Aurora/projects/a-door-of-weathered-wood/): Houses, Dune coast
+- [A Symphony of Serene Shores](https://denysovski.github.io/Aurora/projects/a-symphony-of-serene-shores/): Off-grid, Dune coast, winter
+- [A Serene Silhouette under the Mountains](https://denysovski.github.io/Aurora/projects/a-serene-silhouette-under-the-mountains/): Off-grid, North coast
+- [Stones around the Fire Pit](https://denysovski.github.io/Aurora/projects/stones-around-the-fire-pit/): Off-grid, Dune coast
+- [A Living Room Open to the Dunes](https://denysovski.github.io/Aurora/projects/a-living-room-open-to-the-dunes/): Interiors, Dune coast
+- [Moments Framed by Glass Walls](https://denysovski.github.io/Aurora/projects/moments-framed-by-glass-walls/): Interiors, Dune coast
+- [A Sofa with a View](https://denysovski.github.io/Aurora/projects/a-sofa-with-a-view/): Interiors, Dune coast
 
-## Studio
+## Company
 - [About](https://denysovski.github.io/Aurora/about/)
-- [Questions about booking](https://denysovski.github.io/Aurora/faq/)
+- [Questions about remote living](https://denysovski.github.io/Aurora/faq/)
 - [Contact](https://denysovski.github.io/Aurora/contact/)
 - [Terms](https://denysovski.github.io/Aurora/terms/)
