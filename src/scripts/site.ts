@@ -1,6 +1,7 @@
 // Aurora · all interaction in one small module, no framework.
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
+import { motion } from './motion';
 
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
@@ -8,27 +9,11 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
 /* ---------- smooth scrolling (Lenis); native when reduced motion is asked for ---------- */
-const lenis = reduce ? null : new Lenis({ autoRaf: true, lerp: 0.1, anchors: true });
+const lenis = reduce ? null : new Lenis({ lerp: 0.1, anchors: true });
 const lockScroll = (on: boolean) => {
   document.documentElement.style.overflow = on ? 'hidden' : '';
   if (on) lenis?.stop(); else lenis?.start();
 };
-
-/* ---------- reveal once on scroll ---------- */
-function reveal() {
-  const els = $$('.rv');
-  if (reduce || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  // siblings inside one block get a small stagger
-  els.forEach((e) => {
-    const sib = e.parentElement ? $$(':scope > .rv', e.parentElement) : [];
-    const i = sib.indexOf(e);
-    if (i > 0) e.style.setProperty('--d', `${Math.min(i, 4) * 0.08}s`);
-    io.observe(e);
-  });
-}
 
 /* ---------- hero: three stories with a progress bar ---------- */
 function hero() {
@@ -264,4 +249,5 @@ function scrollbar() {
   layout();
 }
 
-reveal(); hero(); menu(); expertise(); cards(); awards(); scrollbar();
+hero(); menu(); expertise(); cards(); awards(); scrollbar();
+if (lenis) motion(lenis);

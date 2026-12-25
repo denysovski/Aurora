@@ -86,10 +86,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .cta:hover .cta__dot svg { transform: rotate(45deg); }
 .cta:active .cta__pill, .cta:active .cta__dot { transform: scale(0.98); }
 
-/* reveal on scroll: one rise, once */
-.rv { opacity: 0; transform: translateY(1.75rem); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
-.rv.in { opacity: 1; transform: none; }
-.no-js .rv { opacity: 1; transform: none; }
+/* start state for the load and scroll motion (src/scripts/motion.ts); .anim is only set when motion is allowed */
+html.anim :is(.rv, .hdr > *, .hero__title, .hero__tags li, .hero__progress, .hero__thumbs) { opacity: 0; }
+html.anim .hero { clip-path: inset(7% 5% 7% 5% round 28px); }
+/* room for descenders inside the line masks */
+.ln-mask { padding-bottom: 0.16em; margin-bottom: -0.16em; }
 
 /* own scrollbar (IX-33): drawn over the page, takes no width */
 .scrollbar { position: fixed; top: 4px; right: 3px; bottom: 4px; width: 8px; z-index: 90; pointer-events: none; }
@@ -104,5 +105,4 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-  .rv { opacity: 1; transform: none; }
 }

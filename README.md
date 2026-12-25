@@ -10,7 +10,8 @@ list and a contact footer. Responsive from 1920 px down to Galaxy Fold cover scr
 
 - [Astro](https://astro.build) 7, static output, zero client framework
 - Plain CSS with tokens measured from the design (`src/styles/global.css`)
-- One small TypeScript module for all interaction (`src/scripts/site.ts`)
+- TypeScript modules for interaction (`src/scripts/site.ts`) and motion (`src/scripts/motion.ts`)
+- GSAP (ScrollTrigger, SplitText) with Lenis smooth scrolling; both off for reduced motion
 - Manrope Variable, self-hosted through Fontsource
 - Images optimised at build time to responsive WebP (`astro:assets`)
 - Deployed with GitHub Actions to GitHub Pages
