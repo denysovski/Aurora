@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://denysovski.github.io/Aurora/sitemap.xml
