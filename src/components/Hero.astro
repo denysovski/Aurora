@@ -1,39 +1,27 @@
 ---
-import { Image } from 'astro:assets';
-import Logo from './Logo.astro';
-import Icon from './Icon.astro';
-import Cta from './Cta.astro';
-import { nav, heroSlides, categories } from '../data';
+import { Image, Picture } from 'astro:assets';
+import Header from './Header.astro';
+import { link } from '../links';
+import { heroSlides, categories } from '../data';
 const tags = categories.map((c) => ({ id: c.id, name: c.name }));
 ---
 <section class="hero-wrap wrap" aria-label="Introduction">
   <div class="hero" data-hero>
     <div class="hero__media">
       {heroSlides.map((s, i) => (
-        <Image class:list={['hero__img', { 'is-on': i === 0 }]} src={s.img} alt={i === 0 ? s.alt : ''}
+        <Picture formats={['avif']} fallbackFormat="webp" quality={50} class:list={['hero__img', { 'is-on': i === 0 }]} src={s.img} alt={i === 0 ? s.alt : ''}
           widths={[640, 960, 1440, 1920, 2560]} sizes="(min-width: 2560px) 2472px, 100vw"
-          loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} data-hero-img={i} data-alt={s.alt} />
+          loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} data-hero-img={i} data-alt={s.alt} />
       ))}
       <div class="hero__shade" aria-hidden="true"></div>
     </div>
 
-    <header class="hdr">
-      <a href="#top" class="hdr__logo" aria-label="CREACY, back to top"><Logo /></a>
-      <nav class="hdr__nav" aria-label="Main">
-        <ul>
-          {nav.map((n, i) => <li><a href={n.href} aria-current={i === 0 ? 'page' : undefined}>{n.label}</a></li>)}
-        </ul>
-      </nav>
-      <Cta class="hdr__cta" href="#contact" label="Book a call" solid />
-      <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
-        <span class="sr-only">Open menu</span><Icon name="menu" />
-      </button>
-    </header>
+    <Header />
 
     <h1 class="hero__title">Capturing beautiful moment inside lens and shutterspeed</h1>
 
     <ul class="hero__tags" aria-label="Categories">
-      {tags.map((t) => <li><a href="#expertise" data-goto-cat={t.id}>{t.name}</a></li>)}
+      {tags.map((t) => <li><a href={link(`services/${t.id}/`)}>{t.name}</a></li>)}
     </ul>
 
     <div class="hero__deck">
@@ -55,17 +43,6 @@ const tags = categories.map((c) => ({ id: c.id, name: c.name }));
   </div>
 </section>
 
-<!-- mobile menu, drawn by hand -->
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu>
-  <div class="menu__top">
-    <Logo />
-    <button class="menu__close" type="button" data-menu-close><span class="sr-only">Close menu</span><Icon name="close" /></button>
-  </div>
-  <ul class="menu__list">
-    {nav.map((n, i) => <li style={`--i:${i}`}><a href={n.href} data-menu-link>{n.label}</a></li>)}
-  </ul>
-  <div class="menu__foot"><Cta href="#contact" label="Book a call" solid /></div>
-</div>
 
 <style>
   .hero-wrap { padding-top: var(--pad); }
@@ -79,25 +56,12 @@ const tags = categories.map((c) => ({ id: c.id, name: c.name }));
   }
   .hero__media, .hero__shade { position: absolute; inset: 0; z-index: -1; }
   .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 1.1s var(--ease), transform 6s var(--ease); }
+  .hero__media picture { display: contents; }
+  /* the other stories start downloading only after the first photo is in */
+  .hero:not(.is-ready) .hero__img:not(.is-on) { display: none; }
   .hero__img.is-on { opacity: 1; transform: scale(1); }
   .hero__shade { background: linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 62%, rgba(0,0,0,.28) 100%); }
 
-  /* header */
-  .hdr { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; }
-  .hdr__nav { margin-inline: auto; }
-  .hdr__logo :global(.logo__mark) { width: 3rem; height: 3rem; }
-  .hdr__logo :global(.logo__word) { font-size: 1.125rem; }
-  .hdr__logo { justify-self: start; border-radius: 10px; }
-  .hdr__nav ul { display: flex; align-items: center; height: 3rem; padding: 0 6px; border-radius: 999px; background: var(--glass); border: 1px solid rgba(255,255,255,.22); -webkit-backdrop-filter: blur(0.875rem) saturate(1.2); backdrop-filter: blur(0.875rem) saturate(1.2); }
-  .hdr__nav li + li { position: relative; }
-  .hdr__nav li + li::before { content: ''; position: absolute; left: 0; top: 50%; width: 1px; height: 1.125rem; translate: 0 -50%; background: rgba(255,255,255,.3); }
-  .hdr__nav a { display: block; padding: 0 clamp(16px, 2.36vw, 60.416px); line-height: 3rem; font-size: 0.9375rem; font-weight: 500; color: rgba(255,255,255,.92); border-radius: 999px; transition: color .25s var(--ease), background .25s var(--ease); }
-  .hdr__nav a:hover { background: rgba(255,255,255,.14); color: #fff; }
-  :global(.hdr__cta) { justify-self: end; }
-  :global(.hdr__cta .cta__pill) { height: 3.5rem; padding: 0 2rem; }
-  :global(.hdr__cta .cta__dot) { width: 3.5rem; height: 3.5rem; }
-  .hdr__burger { display: none; margin-left: auto; width: 3rem; height: 3rem; border-radius: 50%; background: var(--glass); border: 1px solid rgba(255,255,255,.22); -webkit-backdrop-filter: blur(0.875rem); backdrop-filter: blur(0.875rem); place-items: center; }
-  .hdr__burger :global(svg) { width: 1.375rem; height: 1.375rem; }
 
   .hero__title {
     grid-column: 1 / -1; align-self: start; margin-top: clamp(36px, min(5.4vw, 8.7svh), 138px);
@@ -131,26 +95,13 @@ const tags = categories.map((c) => ({ id: c.id, name: c.name }));
   .thumb__title { font-size: 1.125rem; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; }
   .thumb__cap { font-size: 0.75rem; color: rgba(255,255,255,.7); }
 
-  /* tablet */
-  @media (max-width: 1100px) {
-    .hdr__nav a { padding: 0 14px; font-size: 13px; }
-    :global(.hdr__cta .cta__pill) { height: 48px; padding: 0 20px; }
-    :global(.hdr__cta .cta__dot) { width: 48px; height: 48px; }
-  }
   @media (max-width: 900px) {
     .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto auto; height: auto; min-height: min(100svh - 2 * var(--pad), 860px); row-gap: 24px; }
-    :global(.hdr__cta) { margin-left: auto; }
-    .hdr__burger { margin-left: 8px; }
-    .hdr__nav { display: none; }
-    .hdr__burger { display: grid; }
     .hero__title { max-width: 12em; }
     .hero__tags { grid-column: 1; grid-row: 3; max-width: none; }
     .hero__deck { grid-column: 1; grid-row: 4; margin-right: calc(-1 * clamp(20px, 3.34vw, 48px)); }
   }
   @media (max-width: 600px) {
-    :global(.hdr__cta) { display: none; }
-    .hdr__burger { margin-left: auto; }
-    .hdr__logo :global(.logo__mark) { width: 40px; height: 40px; }
     .hero__title { letter-spacing: -0.03em; margin-top: 40px; }
     .hero__tags { gap: 6px; }
     .hero__tags a { height: 38px; padding: 0 14px; font-size: 13px; }
@@ -160,22 +111,9 @@ const tags = categories.map((c) => ({ id: c.id, name: c.name }));
   }
   @media (max-width: 360px) {
     .hero__title { font-size: 31px; }
-    .hdr__logo :global(.logo__word) { font-size: 14px; }
     .thumb { flex-basis: 92%; }
     .thumb__img { width: 72px; height: 72px; }
     .thumb__title { font-size: 15px; }
   }
 
-  /* menu */
-  .menu { position: fixed; inset: 0; z-index: 80; background: var(--bg); padding: 1.25rem var(--pad) calc(1.5rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; opacity: 0; transition: opacity .35s var(--ease); }
-  .menu[hidden] { display: none; }
-  .menu.open { opacity: 1; }
-  .menu__top { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; }
-  .menu__close { width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--glass-line); }
-  .menu__close :global(svg) { width: 1.375rem; height: 1.375rem; }
-  .menu__list { margin-top: 12vh; display: grid; gap: 6px; }
-  .menu__list a { display: block; padding: 6px 0; font-size: clamp(34px, 11vw, 281.6px); line-height: 1.1; font-weight: 500; letter-spacing: -0.03em; }
-  .menu__list li { opacity: 0; transform: translateY(1.125rem); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i) * 60ms + 80ms); }
-  .menu.open .menu__list li { opacity: 1; transform: none; }
-  .menu__foot { margin-top: auto; }
 </style>

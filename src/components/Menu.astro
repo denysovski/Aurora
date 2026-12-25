@@ -1,0 +1,33 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Cta from './Cta.astro';
+import { menuNav } from '../data';
+import { link } from '../links';
+---
+<!-- mobile menu, drawn by hand -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu>
+  <div class="menu__top">
+    <Logo />
+    <button class="menu__close" type="button" data-menu-close><span class="sr-only">Close menu</span><Icon name="close" /></button>
+  </div>
+  <ul class="menu__list">
+    {menuNav.map((n, i) => <li style={`--i:${i}`}><a href={link(n.href)} data-menu-link>{n.label}</a></li>)}
+  </ul>
+  <div class="menu__foot"><Cta href={link('contact/')} label="Book a call" solid /></div>
+</div>
+
+<style>
+  /* menu */
+  .menu { position: fixed; inset: 0; z-index: 80; background: var(--bg); padding: 1.25rem var(--pad) calc(1.5rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; opacity: 0; transition: opacity .35s var(--ease); }
+  .menu[hidden] { display: none; }
+  .menu.open { opacity: 1; }
+  .menu__top { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; }
+  .menu__close { width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--glass-line); }
+  .menu__close :global(svg) { width: 1.375rem; height: 1.375rem; }
+  .menu__list { margin-top: clamp(24px, 7vh, 72px); display: grid; gap: 6px; }
+  .menu__list a { display: block; padding: 6px 0; font-size: clamp(32px, 10vw, 56px); line-height: 1.1; font-weight: 500; letter-spacing: -0.03em; }
+  .menu__list li { opacity: 0; transform: translateY(1.125rem); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i) * 60ms + 80ms); }
+  .menu.open .menu__list li { opacity: 1; transform: none; }
+  .menu__foot { margin-top: auto; }
+</style>

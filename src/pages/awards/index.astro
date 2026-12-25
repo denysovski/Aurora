@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import { awards } from '../../data';
+---
+<Page name="Awards" description="Awards for CREACY photography and the pictures behind them." hero={{ title: 'The pictures behind the awards' }}>
+  <section class="wrap aws" aria-label="Awards">
+    {awards.map((a) => (
+      <article class="awx" id={`y${a.year}`}>
+        <div class="awx__img pic"><Image src={a.img} alt={a.alt} widths={[480, 900, 1400]} sizes="(min-width: 901px) 56vw, 92vw" /></div>
+        <div class="awx__txt">
+          <p class="awx__year rv">{a.year}</p>
+          <h2 class="sec__h rv">{a.name}</h2>
+          <div class="rv"><h3>{a.title}</h3><p>{a.text}</p></div>
+        </div>
+      </article>
+    ))}
+  </section>
+</Page>
+<style>
+  .aws { display: grid; gap: clamp(64px, 7.5vw, 190px); padding-top: clamp(40px, 4.6vw, 118px); }
+  .awx { display: grid; grid-template-columns: 58.4% minmax(0, 1fr); gap: clamp(24px, 3.6vw, 92px); align-items: end; scroll-margin-top: 24px; }
+  .awx:nth-child(even) { grid-template-columns: minmax(0, 1fr) 58.4%; }
+  .awx:nth-child(even) .awx__img { order: 2; }
+  .awx__img { aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r-lg); }
+  .awx__img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+  .awx__txt { display: grid; gap: clamp(14px, 1.4vw, 32px); }
+  .awx__txt .sec__h + * { margin-top: 0; }
+  .awx__year { font-size: var(--t-row); color: var(--ink-2); }
+  .awx h3 { font-size: 1.0625rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .awx h3 + p { color: var(--ink-2); font-size: 1rem; max-width: 34em; }
+  @media (max-width: 900px) { .awx, .awx:nth-child(even) { grid-template-columns: 1fr; } .awx:nth-child(even) .awx__img { order: 0; } }
+</style>

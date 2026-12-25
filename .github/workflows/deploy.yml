@@ -23,6 +23,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.astro
+          key: images-${{ hashFiles('src/assets/**', 'src/**/*.astro') }}
+          restore-keys: images-
       - run: npm run build
         env:
           SITE_URL: https://denysovski.github.io

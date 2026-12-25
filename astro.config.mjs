@@ -5,6 +5,7 @@ import { defineConfig } from 'astro/config';
 const base = process.env.BASE_PATH || '/';
 
 export default defineConfig({
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   site: process.env.SITE_URL || 'https://denysovski.github.io',
   base,
   trailingSlash: 'ignore',

@@ -1,0 +1,32 @@
+---
+import Page from '../../layouts/Page.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Cta from '../../components/Cta.astro';
+import { categories, services, projects } from '../../data';
+import { link } from '../../links';
+export function getStaticPaths() { return categories.map((c) => ({ params: { id: c.id }, props: { c } })); }
+const { c } = Astro.props;
+const s = services[c.id];
+const list = projects.filter((p) => p.cat === c.id);
+---
+<Page name={`${c.name} photography`} description={`${c.name} photography by CREACY. ${s.lead}`}
+  hero={{ title: `${c.name} photography`, text: s.lead, img: c.slides[0].img, alt: c.slides[0].alt, pos: c.id === 'portrait' ? '50% 30%' : undefined, back: { href: link('services/'), label: 'All services' } }}>
+  <section class="sec wrap split">
+    <div class="stack"><p class="body rv">{s.text}</p><Cta class="rv" href={`${link('contact/')}?type=${c.id}`} label="Ask for a date" /></div>
+    <div class="stack"><h2 class="sec__h rv">What is included</h2><ul class="ticks">{s.includes.map((i) => <li class="rv">{i}</li>)}</ul></div>
+  </section>
+  <section class="sec wrap" aria-labelledby="g-h">
+    <h2 class="sec__h rv" id="g-h">Selected work</h2>
+    <div class="grid3">{list.map((p) => <ProjectCard p={p} />)}</div>
+  </section>
+  <section class="sec wrap" aria-labelledby="o-h">
+    <h2 class="sec__h rv" id="o-h">Other services</h2>
+    <ul class="others rv">{categories.filter((x) => x.id !== c.id).map((x) => <li><a href={link(`services/${x.id}/`)}>{x.name}</a></li>)}</ul>
+  </section>
+</Page>
+<style>
+  .stack .sec__h + :global(*) { margin-top: 0; }
+  .others { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+  .others a { display: inline-flex; align-items: center; height: 3rem; padding: 0 1.5rem; border-radius: 999px; border: 1px solid var(--glass-line); font-weight: 500; transition: background .3s var(--ease), color .3s var(--ease); }
+  .others a:hover { background: #fff; color: var(--bg); }
+</style>

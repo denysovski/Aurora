@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets';
 import Cta from './Cta.astro';
 import Icon from './Icon.astro';
-import { works } from '../data';
+import { works, slug } from '../data';
+import { link } from '../links';
 ---
 <section class="work wrap" id="work" aria-labelledby="work-h">
   <div class="work__head">
@@ -12,7 +13,7 @@ import { works } from '../data';
     </div>
     <div class="work__right">
       <p class="work__text rv">Embark On A Visual Journey Through Our Cherished Moments Captured With Creativity And Precision. Each Image In Our Portfolio Reflects Our Dedication To Preserving Life's Beauty And Significance.</p>
-      <Cta class="rv" href="#awards" label="Explore more" />
+      <Cta class="rv" href={link('projects/')} label="Explore more" />
     </div>
   </div>
 
@@ -24,30 +25,15 @@ import { works } from '../data';
         <div class="card__body">
           <h3 class="card__title">{w.title}</h3>
           <p class="card__text">{w.text}</p>
-          <button class="card__btn" type="button" data-open-work={i}>
+          <a class="card__btn" href={link(`projects/${slug(w.title)}/`)} aria-label={`More details: ${w.title}`}>
             <span>More details</span><Icon name="chevron-right" />
-          </button>
+          </a>
         </div>
       </li>
     ))}
   </ul>
 </section>
 
-<dialog class="lightbox" data-lightbox aria-labelledby="lb-title">
-  <div class="lightbox__inner" data-lenis-prevent>
-    <button class="lightbox__close" type="button" data-lightbox-close><span class="sr-only">Close</span><Icon name="close" /></button>
-    {works.map((w, i) => (
-      <article class="lightbox__item" data-lb-item={i} hidden>
-        <Image src={w.img} alt={w.alt} widths={[700, 1100, 1600]} sizes="(min-width: 1100px) 1000px, 92vw" loading="lazy" />
-        <div class="lightbox__txt">
-          <ul class="card__tags lightbox__tags">{w.tags.map((t) => <li>{t}</li>)}</ul>
-          <h3 id={i === 0 ? 'lb-title' : undefined}>{w.title}</h3>
-          <p>{w.text}</p>
-        </div>
-      </article>
-    ))}
-  </div>
-</dialog>
 
 <style>
   .work { padding-top: clamp(80px, 12.15vw, 311.04px); }
@@ -92,19 +78,4 @@ import { works } from '../data';
     .card__btn { height: 50px; padding: 0 20px 0 24px; }
   }
 
-  /* lightbox, our own dialog */
-  .lightbox { width: min(1100px, calc(100vw - 2 * var(--pad))); max-height: calc(100dvh - 2 * var(--pad)); padding: 0; border: 0; border-radius: var(--r-lg); background: var(--surface); color: #fff; overflow: hidden; opacity: 0; transform: translateY(1rem) scale(.985); transition: opacity .4s var(--ease), transform .4s var(--ease), overlay .4s allow-discrete, display .4s allow-discrete; }
-  .lightbox[open] { opacity: 1; transform: none; }
-  @starting-style { .lightbox[open] { opacity: 0; transform: translateY(1rem) scale(.985); } }
-  .lightbox::backdrop { background: rgba(10,10,12,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  .lightbox__inner { position: relative; max-height: calc(100dvh - 2 * var(--pad)); overflow: auto; scrollbar-width: none; }
-  .lightbox__inner::-webkit-scrollbar { display: none; }
-  .lightbox__item[hidden] { display: none; }
-  .lightbox__item img { width: 100%; max-height: 68dvh; object-fit: cover; }
-  .lightbox__txt { padding: clamp(20px, 3vw, 76.8px); display: grid; gap: 0.75rem; }
-  .lightbox__txt h3 { font-size: clamp(22px, 2.4vw, 61.44px); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
-  .lightbox__txt p { color: var(--ink-2); max-width: 60ch; }
-  .lightbox__tags { position: static; opacity: 1; transform: none; justify-content: flex-start; max-width: none; }
-  .lightbox__close { position: absolute; top: 1rem; right: 1rem; z-index: 2; width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; background: rgba(27,26,31,.6); border: 1px solid rgba(255,255,255,.3); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-  .lightbox__close :global(svg) { width: 1.25rem; height: 1.25rem; }
 </style>

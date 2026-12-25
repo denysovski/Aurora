@@ -13,7 +13,8 @@ list and a contact footer. Responsive from 1920 px down to Galaxy Fold cover scr
 - TypeScript modules for interaction (`src/scripts/site.ts`) and motion (`src/scripts/motion.ts`)
 - GSAP (ScrollTrigger, SplitText) with Lenis smooth scrolling; both off for reduced motion
 - Manrope Variable, self-hosted through Fontsource
-- Images optimised at build time to responsive WebP (`astro:assets`)
+- Images optimised at build time to responsive AVIF and WebP (`astro:assets`)
+- Pages change without a reload (Astro `ClientRouter`); a clicked photo grows into the next page
 - Deployed with GitHub Actions to GitHub Pages
 
 ## Develop
@@ -29,9 +30,9 @@ npm run build    # static site in dist/
 | Path | What |
 | --- | --- |
 | `src/data.ts` | all copy, categories, works and awards |
-| `src/components/` | Hero (header, menu), About, Expertise, Work (cards, lightbox), Awards, Contact (footer) |
+| `src/components/` | home sections, Header, Menu, Loader, PageHero, ProjectCard, Contact (footer) |
 | `src/scripts/site.ts` | hero stories, menu, tabs and slider, cards, awards, own scrollbar, reveals |
-| `src/pages/terms/` | Terms & Condition page |
+| `src/pages/` | home, about, services (5), projects (18), awards, contact, faq, terms, privacy, 404 |
 
 ## Photos
 

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { awards } from '../data';
+import { link } from '../links';
 ---
 <section class="awards wrap" id="awards" aria-labelledby="aw-h">
   <div class="awards__head">
@@ -13,11 +14,11 @@ import { awards } from '../data';
     <ul class="awards__list rv" role="list">
       {awards.map((a, i) => (
         <li>
-          <button class:list={['aw', { 'is-on': i === 0 }]} type="button" data-aw={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="aw-figure">
+          <a class:list={['aw', { 'is-on': i === 0 }]} href={`${link('awards/')}#y${a.year}`} data-aw={i}>
             <span class="aw__year">{a.year}</span>
             <span class="aw__name">{a.name}</span>
             <span class="aw__dot"><Icon class="aw__ic-on" name="arrow-up-right" /><Icon class="aw__ic-off" name="arrow-right" /></span>
-          </button>
+          </a>
         </li>
       ))}
     </ul>

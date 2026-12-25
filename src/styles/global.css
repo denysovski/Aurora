@@ -87,8 +87,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .cta:active .cta__pill, .cta:active .cta__dot { transform: scale(0.98); }
 
 /* start state for the load and scroll motion (src/scripts/motion.ts); .anim is only set when motion is allowed */
-html.anim :is(.rv, .hdr > *, .hero__title, .hero__tags li, .hero__progress, .hero__thumbs) { opacity: 0; }
+html.anim :is(.rv, .rise, .pic, .hdr > *, .hero__title, .hero__tags li, .hero__progress, .hero__thumbs) { opacity: 0; }
 html.anim .hero { clip-path: inset(7% 5% 7% 5% round 28px); }
+html.load { overflow: hidden; }
+html.load body > :not(.ld) { visibility: hidden; }
+/* moving between pages: the old page lifts away, a clicked photo grows into the next one */
+@keyframes page-out { to { opacity: 0; transform: translateY(-24px); } }
+@keyframes page-in { from { opacity: 0; } }
+::view-transition-old(root) { animation: page-out .38s cubic-bezier(.5, 0, .75, 0) both !important; }
+::view-transition-new(root) { animation: page-in .45s .24s var(--ease) both !important; }
+::view-transition-group(photo) { animation-duration: .85s; animation-timing-function: cubic-bezier(.77, 0, .175, 1); z-index: 1; }
+::view-transition-old(photo), ::view-transition-new(photo) { height: 100%; width: 100%; object-fit: cover; overflow: clip; border-radius: 16px; }
 /* room for descenders inside the line masks */
 .ln-mask { padding-bottom: 0.16em; margin-bottom: -0.16em; }
 

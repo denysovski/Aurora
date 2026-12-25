@@ -5,6 +5,7 @@ import { SplitText } from 'gsap/SplitText';
 import type Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.config({ nullTargetWarn: false });
 gsap.defaults({ ease: 'expo.out', duration: 1.1 });
 
 const all = (s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<HTMLElement>(s));
@@ -28,16 +29,49 @@ function lines(el: HTMLElement, vars: gsap.TweenVars = {}) {
 
 const enter = (trigger: Element, start = 'top 84%') => ({ trigger, start, once: true });
 
-function load() {
-  const hero = one('.hero'); if (!hero) return;
+/** Resolves when the photo at the top of the page can be painted without a hitch. */
+const photo = () => {
+  const img = document.querySelector<HTMLImageElement>('.hero__media img');
+  return img ? img.decode().catch(() => {}) : Promise.resolve();
+};
+const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+/** Fills the logo from what has really arrived, and creeps a little in between so it never looks stuck. */
+async function preload() {
+  const fills = all('.ld b'), p = { v: 0 };
+  const draw = () => fills.forEach((b, i) => { b.style.transform = `translateY(${101 * (1 - gsap.utils.clamp(0, 1, p.v * 4 - i))}%)`; });
+  let got = 0.2;
+  const to = (v: number, d: number, ease: string) => gsap.to(p, { v, duration: d, ease, onUpdate: draw, overwrite: true });
+  const step = (v: number) => { got += v; to(got, 0.5, 'power2.out').then(() => { if (got < 0.99) to(Math.min(got + 0.15, 0.95), 5, 'power1.out'); }); };
+  step(0);
+  await Promise.race([Promise.all([document.fonts.ready.then(() => step(0.3)), photo().then(() => step(0.35)), wait(650)]), wait(8000)]);
+  await to(1, 0.35, 'power2.inOut');
+}
+
+function load(morph: boolean, first: boolean) {
+  const hero = one('.hero'), title = one('.hero__title');
   const tl = gsap.timeline({ defaults: { duration: 1.2 } });
-  tl.fromTo(hero, { clipPath: 'inset(7% 5% 7% 5% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 16px)', duration: 1.5, ease: 'expo.inOut', clearProps: 'clipPath' }, 0)
-    .fromTo('.hero__media', { scale: 1.18 }, { scale: 1, duration: 2.1, ease: 'expo.out' }, 0.1)
-    .fromTo('.hdr > *', { y: -28, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, clearProps: 'transform,opacity' }, 0.75)
-    .add(() => lines(one('.hero__title')!, { duration: 1.35, stagger: 0.11 }), 0.65)
-    .fromTo('.hero__tags li', { y: 26, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06, clearProps: 'transform,opacity' }, 1.05)
-    .fromTo('.hero__progress', { opacity: 0 }, { opacity: 1, clearProps: 'opacity' }, 1.15)
-    .fromTo('.hero__thumbs', { x: 90, opacity: 0 }, { x: 0, opacity: 1, clearProps: 'transform,opacity' }, 1.1);
+  // on a photo page the opening card grows first; after a photo has flown in, or on a text page, the words come at once
+  const t = hero && !morph ? (first ? 0.85 : 0.6) : first ? 0.55 : 0.12;
+  if (hero && !morph) {
+    // after the loader the photo opens out of the logo, otherwise from a slightly smaller card
+    let from = 'inset(7% 5% 7% 5% round 28px)';
+    const ld = one('.ld');
+    if (first && ld) {
+      const h = hero.getBoundingClientRect(), l = ld.getBoundingClientRect();
+      from = `inset(${l.top - h.top}px ${h.right - l.right}px ${h.bottom - l.bottom}px ${l.left - h.left}px round 10px)`;
+    }
+    tl.fromTo(hero, { clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 16px)', duration: first ? 1.4 : 1.2, ease: 'expo.inOut', clearProps: 'clipPath' }, 0)
+      .fromTo('.hero__media', { scale: 1.14 }, { scale: 1, duration: 1.9, ease: 'power3.out', force3D: true }, 0);
+  }
+  if (first) tl.to('.ld i', { x: (i) => (i % 2 ? 46 : -46), y: (i) => (i > 1 ? 46 : -46), opacity: 0, duration: 0.7, ease: 'power3.in' }, 0)
+    .add(() => document.documentElement.classList.remove('load'), 0.72);
+  tl.fromTo('.hdr > *', { y: -28, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, clearProps: 'transform,opacity' }, t + 0.1)
+    .add(() => { if (title) lines(title, { duration: 1.35, stagger: 0.11 }); }, t)
+    .fromTo('.rise', { y: 26, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, clearProps: 'transform,opacity' }, t + 0.3)
+    .fromTo('.hero__tags li', { y: 26, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06, clearProps: 'transform,opacity' }, t + 0.4)
+    .fromTo('.hero__progress', { opacity: 0 }, { opacity: 1, clearProps: 'opacity' }, t + 0.5)
+    .fromTo('.hero__thumbs', { x: 90, opacity: 0 }, { x: 0, opacity: 1, clearProps: 'transform,opacity' }, t + 0.45);
 }
 
 function scroll() {
@@ -58,11 +92,19 @@ function scroll() {
 
   // portfolio cards open from the bottom edge
   const cards = all('.card');
-  gsap.set('.cards', { opacity: 1 });
+  if (cards.length) gsap.set('.cards', { opacity: 1 });
   gsap.set(cards, { clipPath: 'inset(100% 0% 0% 0% round 16px)', y: 60 });
   ScrollTrigger.batch(cards, {
     start: 'top 92%', once: true,
     onEnter: (b) => gsap.to(b, { clipPath: 'inset(0% 0% 0% 0% round 16px)', y: 0, duration: 1.4, stagger: 0.14, clearProps: 'clipPath,transform' }),
+  });
+
+  // photos on the subpages open the same way
+  const pics = all('.pic');
+  gsap.set(pics, { opacity: 1, clipPath: 'inset(100% 0% 0% 0% round 12px)' });
+  ScrollTrigger.batch(pics, {
+    start: 'top 94%', once: true,
+    onEnter: (b) => gsap.to(b, { clipPath: 'inset(0% 0% 0% 0% round 12px)', duration: 1.3, stagger: 0.1, clearProps: 'clipPath,opacity' }),
   });
 
   const list = one('.awards__list');
@@ -78,22 +120,50 @@ function scroll() {
   }
 
   // tied to the scroll: the hero photo drifts, the two panels settle into place
-  if (one('.hero')) gsap.to('.hero__media', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  if (one('.hero__media')) gsap.to('.hero__media', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   all('.exp, .contact').forEach((p) => gsap.from(p, {
     scale: 0.94, y: 50, transformOrigin: '50% 0%', ease: 'none',
     scrollTrigger: { trigger: p.parentElement, start: 'top bottom', end: 'top 45%', scrub: true },
   }));
 }
 
-export function motion(lenis: Lenis) {
+let ctx: gsap.Context | null = null;
+let tick: ((t: number) => void) | null = null;
+
+export function motion(lenis: Lenis, morph = false) {
   lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
+  tick = (t) => lenis.raf(t * 1000);
+  gsap.ticker.add(tick);
 
   // take over the hidden start state from the stylesheet, then play once the font is in
-  gsap.set('.rv, .hdr > *, .hero__title, .hero__tags li, .hero__progress, .hero__thumbs', { opacity: 0 });
-  if (one('.hero')) gsap.set('.hero', { clipPath: 'inset(7% 5% 7% 5% round 28px)' });
+  const c = (ctx = gsap.context(() => {
+    gsap.set('.rv, .rise, .pic, .hdr > *, .hero__title, .hero__tags li, .hero__progress, .hero__thumbs', { opacity: 0 });
+    if (one('.hero') && !morph) gsap.set('.hero', { clipPath: 'inset(7% 5% 7% 5% round 28px)' });
+  }));
   document.documentElement.classList.remove('anim');
-  const font = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]);
-  font.then(() => { load(); scroll(); ScrollTrigger.refresh(); });
+  const first = document.documentElement.classList.contains('load');
+  if (first) lenis.stop();
+  const ready = first ? preload() : Promise.race([Promise.all([document.fonts.ready, photo()]), wait(1200)]);
+  ready.then(() => requestAnimationFrame(() => {
+    if (ctx !== c) return;
+    c.add(() => { if (first) gsap.set('.hero', { visibility: 'visible' }); load(morph, first); scroll(); ScrollTrigger.refresh(); });
+    lenis.start();
+  }));
+
+  // the project filter shows a new set of photos
+  c.add(() => {
+    const onList = (e: Event) => {
+      const items = (e as CustomEvent<HTMLElement[]>).detail;
+      gsap.set(items.flatMap((i) => all('.pic', i)), { clipPath: 'none', opacity: 1 });
+      gsap.fromTo(items, { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.05, overwrite: true, clearProps: 'transform,opacity' });
+      ScrollTrigger.refresh();
+    };
+    document.addEventListener('aurora:list', onList);
+    return () => document.removeEventListener('aurora:list', onList);
+  });
+}
+
+export function stopMotion() {
+  if (tick) gsap.ticker.remove(tick);
+  ctx?.revert(); ctx = null; tick = null;
 }

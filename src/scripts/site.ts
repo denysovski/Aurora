@@ -1,7 +1,7 @@
 // Aurora · all interaction in one small module, no framework.
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
-import { motion } from './motion';
+import { motion, stopMotion } from './motion';
 
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
@@ -9,7 +9,9 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
 /* ---------- smooth scrolling (Lenis); native when reduced motion is asked for ---------- */
-const lenis = reduce ? null : new Lenis({ lerp: 0.1, anchors: true });
+let lenis: Lenis | null = null;
+/** Aborted when the router leaves the page, so nothing keeps listening on window or document. */
+let life = new AbortController();
 const lockScroll = (on: boolean) => {
   document.documentElement.style.overflow = on ? 'hidden' : '';
   if (on) lenis?.stop(); else lenis?.start();
@@ -22,6 +24,7 @@ function hero() {
   const thumbs = $$<HTMLButtonElement>('[data-hero-go]', root);
   const bar = $('[data-hero-bar]', root)!;
   const n = imgs.length, DUR = 7000;
+  imgs[0].decode().catch(() => {}).finally(() => setTimeout(() => root.classList.add('is-ready'), 1500));
   let cur = 0, start = performance.now(), raf = 0, paused = false, pausedAt = 0;
 
   const go = (i: number) => {
@@ -50,10 +53,10 @@ function hero() {
   root.addEventListener('pointerleave', () => pause(false));
   root.addEventListener('focusin', () => pause(true));
   root.addEventListener('focusout', () => pause(false));
-  document.addEventListener('visibilitychange', () => pause(document.hidden));
+  document.addEventListener('visibilitychange', () => pause(document.hidden), { signal: life.signal });
   new IntersectionObserver(([e]) => pause(!e.isIntersecting)).observe(root);
   raf = requestAnimationFrame(tick);
-  void raf;
+  life.signal.addEventListener('abort', () => cancelAnimationFrame(raf));
 }
 
 /* ---------- mobile menu (own dialog, focus kept inside) ---------- */
@@ -82,7 +85,7 @@ function menu() {
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches && !m.hidden) hide(false); });
+  matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches && !m.hidden) hide(false); }, { signal: life.signal });
 }
 
 /* ---------- expertise: category tabs + photo slider ---------- */
@@ -146,8 +149,6 @@ function expertise() {
     update(panel);
   });
 
-  // hero tags jump here with the category selected
-  $$<HTMLAnchorElement>('[data-goto-cat]').forEach((a) => a.addEventListener('click', () => select(a.dataset.gotoCat!)));
 }
 
 /* drag to scroll with a mouse (touch already scrolls natively) */
@@ -159,7 +160,7 @@ function dragScroll(el: HTMLElement) {
   });
   window.addEventListener('pointermove', (e) => {
     if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; el.scrollLeft = sl - dx;
-  });
+  }, { signal: life.signal });
   window.addEventListener('pointerup', () => {
     if (!down) return; down = false;
     const keep = el.scrollLeft; el.style.scrollSnapType = ''; el.scrollLeft = keep;
@@ -167,7 +168,7 @@ function dragScroll(el: HTMLElement) {
     let best = 0, d = Infinity;
     slides.forEach((s, i) => { const dd = Math.abs(s.offsetLeft - slides[0].offsetLeft - keep); if (dd < d) { d = dd; best = i; } });
     el.scrollTo({ left: slides[best].offsetLeft - slides[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
-  });
+  }, { signal: life.signal });
   el.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
 }
 
@@ -181,37 +182,25 @@ function cards() {
     c.addEventListener('focusin', () => on(c));
   });
 
-  const dlg = $<HTMLDialogElement>('[data-lightbox]');
-  if (!dlg) return;
-  let opener: HTMLElement | null = null;
-  $$<HTMLButtonElement>('[data-open-work]').forEach((b) => b.addEventListener('click', () => {
-    const i = b.dataset.openWork;
-    $$('[data-lb-item]', dlg).forEach((it) => { it.hidden = it.dataset.lbItem !== i; });
-    const h = $(`[data-lb-item="${i}"] h3`, dlg); if (h) { $$('h3', dlg).forEach((x) => x.removeAttribute('id')); h.id = 'lb-title'; }
-    opener = b; dlg.showModal(); lockScroll(true);
-  }));
-  const shut = () => dlg.close();
-  $('[data-lightbox-close]', dlg)!.addEventListener('click', shut);
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) shut(); });
-  dlg.addEventListener('close', () => { lockScroll(false); opener?.focus(); });
 }
 
 /* ---------- awards: choose a year, the photo follows ---------- */
 function awards() {
   const root = $('[data-awards]'); if (!root) return;
   const json = $('[data-aw-json]'); const data: { title: string; text: string }[] = json ? JSON.parse(json.textContent || '[]') : [];
-  const rows = $$<HTMLButtonElement>('[data-aw]', root);
+  const rows = $$<HTMLAnchorElement>('[data-aw]', root);
   const imgs = $$('[data-aw-img]', root);
   const title = $('[data-aw-title]', root)!, text = $('[data-aw-text]', root)!;
-  let cur = 0;
+  let cur = 0, picked = 0;
   const set = (i: number) => {
     if (i === cur) return; cur = i;
-    rows.forEach((r, k) => { r.classList.toggle('is-on', k === i); r.setAttribute('aria-pressed', String(k === i)); });
+    rows.forEach((r, k) => { r.classList.toggle('is-on', k === i); });
     imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
     title.textContent = data[i]?.title ?? ''; text.textContent = data[i]?.text ?? '';
   };
   rows.forEach((r, i) => {
-    r.addEventListener('click', () => set(i));
+    // touch: the first tap shows the photo, the second opens the award
+    r.addEventListener('click', (e) => { if (!finePointer.matches && e.detail > 0 && picked !== i) { e.preventDefault(); picked = i; set(i); } });
     r.addEventListener('pointerenter', () => { if (finePointer.matches) set(i); });
     r.addEventListener('focus', () => set(i));
   });
@@ -232,9 +221,10 @@ function scrollbar() {
     thumb.style.height = `${h}px`; thumb.style.transform = `translateY(${y}px)`;
   };
   const wake = () => { bar.classList.add('on'); clearTimeout(hideT); hideT = window.setTimeout(() => { if (!dragging) bar.classList.remove('on'); }, 1100); };
-  addEventListener('scroll', () => { layout(); wake(); }, { passive: true });
-  addEventListener('resize', layout);
-  new ResizeObserver(layout).observe(document.body);
+  addEventListener('scroll', () => { layout(); wake(); }, { passive: true, signal: life.signal });
+  addEventListener('resize', layout, { signal: life.signal });
+  const ro = new ResizeObserver(layout); ro.observe(document.body);
+  life.signal.addEventListener('abort', () => ro.disconnect());
   thumb.addEventListener('pointerdown', (e) => {
     dragging = true; startY = e.clientY; startScroll = scrollY; bar.classList.add('drag'); thumb.setPointerCapture(e.pointerId); e.preventDefault();
   });
@@ -245,9 +235,86 @@ function scrollbar() {
   });
   const end = () => { dragging = false; bar.classList.remove('drag'); wake(); };
   thumb.addEventListener('pointerup', end); thumb.addEventListener('pointercancel', end);
-  addEventListener('mousemove', (e) => { if (innerWidth - e.clientX < 24) wake(); }, { passive: true });
+  addEventListener('mousemove', (e) => { if (innerWidth - e.clientX < 24) wake(); }, { passive: true, signal: life.signal });
   layout();
 }
 
-hero(); menu(); expertise(); cards(); awards(); scrollbar();
-if (lenis) motion(lenis);
+/* ---------- projects: filter without leaving the page ---------- */
+function filter() {
+  const root = $('[data-filter]'); if (!root) return;
+  const btns = $$<HTMLButtonElement>('[data-f]', root), items = $$('[data-cat]', root), status = $('[data-f-status]', root)!;
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.f!;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    items.forEach((it) => { it.hidden = f !== 'all' && it.dataset.cat !== f; });
+    const shown = items.filter((it) => !it.hidden);
+    status.textContent = `${shown.length} projects shown`;
+    document.dispatchEvent(new CustomEvent('aurora:list', { detail: shown }));
+  }));
+}
+
+/* ---------- contact: checks the fields, then hands the text to the visitor's e-mail app ---------- */
+function form() {
+  const f = $<HTMLFormElement>('[data-form]'); if (!f) return;
+  const type = new URLSearchParams(location.search).get('type');
+  if (type) { const r = $$<HTMLInputElement>('[name="type"]', f).find((x) => x.dataset.id === type); if (r) r.checked = true; }
+  const fields = $$<HTMLInputElement>('[required]', f);
+  const check = (el: HTMLInputElement) => {
+    const bad = !el.value.trim() || !el.validity.valid;
+    const err = $(`#e-${el.name}`, f)!;
+    err.hidden = !bad; err.textContent = bad ? el.dataset.msg! : '';
+    if (bad) { el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', err.id); } else { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
+    return !bad;
+  };
+  fields.forEach((el) => el.addEventListener('input', () => { if (el.getAttribute('aria-invalid')) check(el); }));
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = fields.filter((el) => !check(el));
+    if (bad.length) { bad[0].focus(); return; }
+    const d = new FormData(f); const v = (k: string) => String(d.get(k) ?? '').trim();
+    const body = [v('message'), '', v('name'), v('email'), v('phone')].filter((l, i) => l || i === 1).join('\n');
+    location.href = `mailto:${f.dataset.to}?subject=${encodeURIComponent(`${v('type')}: ${v('name')}`)}&body=${encodeURIComponent(body)}`;
+    $('[data-form-note]', f)!.textContent = `Your e-mail app should be open now. If nothing happened, write to ${f.dataset.to}.`;
+  });
+}
+
+/* ---------- links within the page glide instead of jumping (runs before the router) ---------- */
+document.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !lenis) return;
+  const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[href]'); if (!a || a.target) return;
+  const u = new URL(a.href); if (u.origin !== location.origin || u.pathname !== location.pathname || u.search !== location.search) return;
+  const to = u.hash ? document.getElementById(u.hash.slice(1)) : document.body; if (!to) return;
+  e.preventDefault(); const menuOpen = !!a.closest('[data-menu]');
+  requestAnimationFrame(() => lenis?.scrollTo(u.hash ? to : 0, { offset: u.hash ? -24 : 0, force: menuOpen }));
+  if (u.hash) { to.tabIndex = -1; to.focus({ preventScroll: true }); }
+}, true);
+
+/* ---------- pages: the router swaps the document, these start and stop everything on it ---------- */
+const MORPH = 'photo';
+let morphing = false;
+
+document.addEventListener('astro:before-preparation', (e) => {
+  // a clicked photo becomes the photo at the top of the next page
+  const link = (e as unknown as { sourceElement?: Element }).sourceElement;
+  const box = link?.closest('.pc, .exp__slide, .card, .srv li');
+  const img = box?.querySelector<HTMLElement>('img');
+  if (img && !reduce) img.style.viewTransitionName = MORPH;
+});
+document.addEventListener('astro:before-swap', (e) => {
+  const next = e.newDocument;
+  const from = $$<HTMLImageElement>('img').find((i) => i.style.viewTransitionName === MORPH);
+  const to = next.querySelector<HTMLElement>('[data-morph]');
+  morphing = !!from && !!to && 'startViewTransition' in document;
+  if (morphing) to!.style.viewTransitionName = MORPH;
+  next.documentElement.className = reduce ? 'js' : 'js anim';
+  life.abort(); stopMotion(); lenis?.destroy(); lenis = null; lockScroll(false);
+  e.viewTransition?.finished.finally(() => { $('[data-morph]')?.style.removeProperty('view-transition-name'); });
+});
+document.addEventListener('astro:page-load', () => {
+  (window as unknown as { __aurora: boolean }).__aurora = true;
+  life = new AbortController();
+  if (!reduce) lenis = new Lenis({ lerp: 0.1 });
+  hero(); menu(); expertise(); cards(); awards(); filter(); form(); scrollbar();
+  if (lenis) motion(lenis, morphing);
+  morphing = false;
+});

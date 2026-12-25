@@ -1,0 +1,15 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Contact from '../components/Contact.astro';
+interface Props { name: string; description: string; hero: ComponentProps<typeof PageHero>; plainFooter?: boolean }
+const { name, description, hero, plainFooter = false } = Astro.props;
+---
+<Base title={`${name} · CREACY`} description={description}>
+  <main id="main">
+    <PageHero {...hero} />
+    <slot />
+  </main>
+  <Contact plain={plainFooter} />
+</Base>

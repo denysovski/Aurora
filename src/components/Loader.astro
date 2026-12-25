@@ -1,0 +1,14 @@
+---
+/* First visit only: the four shapes of the logo fill one after another as the font and the first photo arrive. */
+---
+<div class="ld" data-loader aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<style>
+  .ld { display: none; position: fixed; left: 50%; top: 50%; z-index: 90; width: 64px; height: 64px; margin: -32px 0 0 -32px; grid-template-columns: 1fr 1fr; gap: 8px; pointer-events: none; }
+  :global(html.load) .ld { display: grid; }
+  i { overflow: hidden; background: rgba(255,255,255,.14); will-change: transform, opacity; }
+  i:nth-child(1) { border-radius: 0 0 50% 0; }
+  i:nth-child(2) { border-radius: 0 0 0 50%; }
+  i:nth-child(3) { border-radius: 0 50% 0 0; }
+  i:nth-child(4) { border-radius: 50%; }
+  b { display: block; height: 100%; background: #fff; transform: translateY(101%); will-change: transform; }
+</style>

@@ -1,0 +1,7 @@
+---
+import { steps } from '../data';
+---
+<section class="sec wrap" aria-labelledby="st-h">
+  <h2 class="sec__h rv" id="st-h">From the first call to the last file</h2>
+  <ol class="steps">{steps.map((s) => <li class="rv"><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+</section>

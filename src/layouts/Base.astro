@@ -1,6 +1,10 @@
 ---
 import '@fontsource-variable/manrope';
 import '../styles/global.css';
+import '../styles/pages.css';
+import { ClientRouter } from 'astro:transitions';
+import Loader from '../components/Loader.astro';
+import Menu from '../components/Menu.astro';
 import heroImg from '../assets/photos/hero.jpg';
 import { getImage } from 'astro:assets';
 
@@ -30,17 +34,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:image" content={new URL(og.src, Astro.site)} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
+    <ClientRouter />
     <script is:inline>(function (c) {
         c.replace('no-js', 'js');
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        c.add('anim');
+        c.add('anim', 'load');
         // if the script never arrives, show everything
-        setTimeout(function () { c.remove('anim'); }, 4000);
+        setTimeout(function () { if (!window.__aurora) c.remove('anim', 'load'); }, 4000);
       })(document.documentElement.classList);</script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
+    <Loader />
     <slot />
+    <Menu />
     <div class="scrollbar" aria-hidden="true"><div class="scrollbar__thumb"></div></div>
     <script>
       import '../scripts/site.ts';

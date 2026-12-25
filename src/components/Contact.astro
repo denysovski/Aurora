@@ -1,19 +1,20 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { contact, footerNav } from '../data';
-const base = import.meta.env.BASE_URL;
-const href = (h: string) => `${base}${h}`;
+import { contact, footerNav, footerCols } from '../data';
+import { link } from '../links';
+interface Props { plain?: boolean; label?: string }
+const { plain = false, label } = Astro.props;
 ---
-<footer class="contact-wrap wrap" id="contact" aria-labelledby="ct-h">
+<footer class="contact-wrap wrap" id="contact" aria-label="Contact and links">
   <div class="contact">
-    <div class="contact__top">
+    {!plain && <div class="contact__top">
       <div class="contact__main">
-        <p class="label rv"><span>(05)</span><span>Contact Us</span></p>
+        <p class="label rv">{label && <span>{label}</span>}<span>Contact Us</span></p>
         <h2 class="contact__title rv" id="ct-h">
           <span class="lt">Let's</span> <b>discuss</b> <span class="lt">your</span> <br class="br-d" />
           <span class="lt">vision</span>
-          <a class="talk" href={`mailto:${contact.email}`}><span class="talk__pill">Let's talk</span><span class="talk__dot"><Icon name="arrow-up-right" /></span></a>
+          <a class="talk" href={link('contact/')}><span class="talk__pill">Let's talk</span><span class="talk__dot"><Icon name="arrow-up-right" /></span></a>
           <b>with us</b>
         </h2>
       </div>
@@ -22,11 +23,19 @@ const href = (h: string) => `${base}${h}`;
         <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a>
         <a href={`mailto:${contact.email}`}>{contact.email}</a>
       </address>
-    </div>
+    </div>}
+    <nav class:list={["dir", { "dir--first": plain }]} aria-label="All pages">
+      {footerCols.map((c) => (
+        <div class="dir__col">
+          <h3>{c.title}</h3>
+          <ul>{c.links.map((l) => <li><a href={link(l.href)}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+    </nav>
     <div class="contact__bar">
-      <a href="#top" aria-label="CREACY, back to top" class="contact__logo"><Logo /></a>
+      <a href={link()} aria-label="CREACY home" class="contact__logo"><Logo /></a>
       <nav aria-label="Footer">
-        <ul>{footerNav.map((n) => <li><a href={href(n.href)}>{n.label}</a></li>)}</ul>
+        <ul>{footerNav.map((n) => <li><a href={link(n.href)}>{n.label}</a></li>)}</ul>
       </nav>
       <p class="contact__copy">©Creacy 2023. All Rights Reserved</p>
     </div>
@@ -50,6 +59,13 @@ const href = (h: string) => `${base}${h}`;
   .contact__addr { display: grid; justify-items: end; text-align: right; font-style: normal; font-size: 1rem; line-height: 1.65; color: rgba(255,255,255,.85); }
   .contact__addr a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 
+  .dir { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.5rem; margin-top: clamp(40px, 4.7vw, 120.32px); padding-top: clamp(28px, 3.06vw, 78.336px); border-top: 1px solid rgba(255,255,255,.14); }
+  .dir--first { margin-top: 0; padding-top: 0; border-top: 0; }
+  .dir h3 { font-size: 0.875rem; font-weight: 500; color: rgba(255,255,255,.62); margin-bottom: 0.75rem; }
+  .dir ul { display: grid; justify-items: start; }
+  .dir a { display: inline-block; padding: 0.3rem 0; font-size: 1rem; font-weight: 500; color: rgba(255,255,255,.9); background: linear-gradient(#fff, #fff) 0 calc(100% - 0.3rem) / 0 1px no-repeat; transition: background-size .45s var(--ease), color .25s; border-radius: 0; }
+  .dir a:hover { color: #fff; background-size: 100% 1px; }
+
   .contact__bar { display: grid; grid-template-columns: clamp(140px, 23.2vw, 593.92px) auto 1fr; align-items: center; gap: 1.5rem; margin-top: clamp(40px, 4.7vw, 120.32px); padding-top: clamp(28px, 3.06vw, 78.336px); border-top: 1px solid rgba(255,255,255,.14); }
   .contact__logo :global(.logo__mark) { width: 3rem; height: 3rem; }
   .contact__logo :global(.logo__word) { font-size: 1.125rem; }
@@ -61,6 +77,8 @@ const href = (h: string) => `${base}${h}`;
 
   @media (max-width: 900px) {
     .contact__top { grid-template-columns: 1fr; }
+    .dir { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dir a { padding: 0.5rem 0; }
     .contact__addr { justify-items: start; text-align: left; }
     .contact__bar { grid-template-columns: 1fr; justify-items: start; }
     .contact__copy { justify-self: start; }

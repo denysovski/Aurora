@@ -1,0 +1,23 @@
+---
+import Page from '../../layouts/Page.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { categories, projects } from '../../data';
+---
+<Page name="Projects" description="Selected photographs by CREACY: landscape, wildlife, architecture, travel and portraits." hero={{ title: 'Photographs we would hang on our own wall' }}>
+  <section class="list wrap" data-filter aria-label="Projects">
+    <div class="chips rise" role="group" aria-label="Filter by category">
+      <button type="button" aria-pressed="true" data-f="all">All</button>
+      {categories.map((c) => <button type="button" aria-pressed="false" data-f={c.id}>{c.name}</button>)}
+    </div>
+    <p class="sr-only" role="status" data-f-status></p>
+    <div class="grid3">{projects.map((p, i) => <div data-cat={p.cat}><ProjectCard p={p} eager={i < 3} /></div>)}</div>
+  </section>
+</Page>
+<style>
+  .list { padding-top: clamp(32px, 3.6vw, 90px); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: clamp(28px, 2.8vw, 72px); }
+  .chips button { height: 2.875rem; padding: 0 1.4rem; border-radius: 999px; font-size: 0.9375rem; font-weight: 500; border: 1px solid var(--glass-line); color: rgba(255,255,255,.88); transition: background .3s var(--ease), color .3s var(--ease); }
+  .chips button:hover { border-color: #fff; color: #fff; }
+  .chips button[aria-pressed='true'] { background: #fff; color: var(--bg); border-color: #fff; }
+  [data-cat][hidden] { display: none; }
+</style>

@@ -1,5 +1,6 @@
 ---
 import Cta from './Cta.astro';
+import { link } from '../links';
 ---
 <section class="about wrap" id="about" aria-labelledby="about-h">
   <div class="about__left">
@@ -8,7 +9,7 @@ import Cta from './Cta.astro';
   </div>
   <div class="about__right">
     <h2 class="duo rv" id="about-h"><b>Photography</b> is driven by a deep passion for <b>capturing life's</b> most <b>precious moments</b> with artistry and a touch of magic</h2>
-    <Cta class="rv" href="#expertise" label="Learn more" />
+    <Cta class="rv" href={link('about/')} label="Learn more" />
   </div>
 </section>
 <style>

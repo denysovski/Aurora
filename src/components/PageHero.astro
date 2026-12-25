@@ -1,0 +1,43 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Header from './Header.astro';
+import Icon from './Icon.astro';
+interface Props { title: string; text?: string; img?: ImageMetadata; alt?: string; pos?: string; back?: { href: string; label: string }; tall?: boolean }
+const { title, text, img, alt = '', pos, back, tall = false } = Astro.props;
+---
+<section class="ph-wrap wrap">
+  <div class:list={['ph', { 'ph--img hero': img, 'ph--tall': tall }]}>
+    {img && (
+      <div class="ph__media hero__media">
+        <Picture formats={['avif']} fallbackFormat="webp" quality={52} src={img} alt={alt} widths={[640, 960, 1440, 1920, 2560]} sizes="(min-width: 2560px) 2472px, 100vw" loading="eager" fetchpriority="high" style={pos ? `object-position:${pos}` : undefined} data-morph />
+        <div class="ph__shade" aria-hidden="true"></div>
+      </div>
+    )}
+    <Header />
+    <div class="ph__txt">
+      {back && <a class="ph__back rise" href={back.href}><Icon name="chevron-left" />{back.label}</a>}
+      <h1 class="ph__title hero__title">{title}</h1>
+      {text && <p class="ph__text rise">{text}</p>}
+    </div>
+  </div>
+</section>
+<style>
+  .ph-wrap { padding-top: var(--pad); }
+  .ph { position: relative; isolation: isolate; display: grid; grid-template-rows: auto 1fr; gap: clamp(56px, 7vw, 150px); padding: clamp(20px, 3.9vw, 100px) clamp(20px, 3.34vw, 86px) 0; }
+  .ph--img { overflow: hidden; border-radius: var(--r-lg); background: #3b3c37; min-height: clamp(520px, min(46vw, 78svh), 1200px); padding-bottom: clamp(24px, 3.34vw, 86px); }
+  .ph--tall { min-height: clamp(560px, min(56vw, 100svh - 2 * var(--pad)), 1434px); }
+  .ph__media { position: absolute; inset: 0; z-index: -1; }
+  .ph__media :global(picture) { display: contents; }
+  .ph__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .ph__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,12,.42) 0%, rgba(10,10,12,.12) 34%, rgba(10,10,12,.7) 100%); }
+  .ph__txt { align-self: end; display: grid; justify-items: start; gap: clamp(16px, 1.8vw, 40px); }
+  .ph__title { max-width: 13em; font-size: clamp(36px, min(5vw, 9.4svh), 128px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
+  .ph__text { max-width: 36em; font-size: clamp(16px, 1.25vw, 26px); line-height: 1.55; color: rgba(255,255,255,.82); }
+  .ph__back { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; font-size: 0.9375rem; font-weight: 500; color: rgba(255,255,255,.88); }
+  .ph__back :global(svg) { width: 1rem; height: 1rem; transition: transform .35s var(--ease); }
+  .ph__back:hover :global(svg) { transform: translateX(-4px); }
+  /* text pages: the title lines up with the content below */
+  .ph:not(.ph--img) .ph__txt { margin-inline: calc(-1 * clamp(20px, 3.34vw, 86px)); }
+  @media (max-width: 360px) { .ph__title { font-size: 31px; } }
+</style>

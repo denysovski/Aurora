@@ -1,0 +1,52 @@
+---
+import Page from '../../layouts/Page.astro';
+import Icon from '../../components/Icon.astro';
+import { categories, contact } from '../../data';
+---
+<Page name="Contact Us" description="Book a call or a photo session with CREACY." plainFooter hero={{ title: 'Tell us what you want to remember' }}>
+  <section class="wrap split ct">
+    <div class="ct__info">
+      <p class="body rv">Write a few lines about the place, the date and what the pictures are for. If you would rather talk, ask for a call and leave your number.</p>
+      <address class="rv">
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a>
+        <span>{contact.address.join(' ')}</span>
+      </address>
+    </div>
+    <form class="form rv" novalidate data-form data-to={contact.email}>
+      <fieldset><legend>What is it about?</legend>
+        <div class="form__chips">
+          {[{ id: 'call', name: 'Book a call' }, ...categories].map((c, i) => <label><input type="radio" name="type" value={c.name} data-id={c.id} checked={i === 0} /><span>{c.name}</span></label>)}
+        </div>
+      </fieldset>
+      <div class="fld"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required data-msg="Please add your name." /><p class="fld__err" id="e-name" hidden></p></div>
+      <div class="fld"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" required data-msg="Please add an e-mail like name@company.com." /><p class="fld__err" id="e-email" hidden></p></div>
+      <div class="fld"><label for="f-tel">Phone (optional)</label><input id="f-tel" name="phone" type="tel" autocomplete="tel" /></div>
+      <div class="fld"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="5" required data-msg="Please write a sentence or two."></textarea><p class="fld__err" id="e-message" hidden></p></div>
+      <button class="cta cta--solid" type="submit"><span class="cta__pill">Write the e-mail</span><span class="cta__dot"><Icon name="arrow-up-right" /></span></button>
+      <p class="form__note" role="status" data-form-note>Opens your e-mail app with everything filled in, ready to send.</p>
+    </form>
+  </section>
+</Page>
+<style>
+  .ct { padding-top: clamp(40px, 4.6vw, 118px); }
+  .ct__info { display: grid; gap: 2rem; }
+  address { display: grid; justify-items: start; gap: 0.4rem; font-style: normal; font-size: clamp(17px, 1.4vw, 28px); font-weight: 500; }
+  address a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; padding: 0.25rem 0; }
+  address span { color: var(--ink-2); font-weight: 400; font-size: 1rem; }
+  .form { display: grid; gap: 1.5rem; justify-items: start; padding: clamp(20px, 2.8vw, 72px); border-radius: var(--r-lg); background: var(--surface); }
+  fieldset { border: 0; padding: 0; margin: 0; } legend, .fld label { padding: 0; font-size: 0.9375rem; font-weight: 500; margin-bottom: 0.6rem; display: block; }
+  .form__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .form__chips label { position: relative; cursor: pointer; }
+  .form__chips input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .form__chips span { display: inline-flex; align-items: center; height: 2.75rem; padding: 0 1.2rem; border-radius: 999px; border: 1px solid var(--glass-line); font-size: 0.9375rem; font-weight: 500; transition: background .3s var(--ease), color .3s var(--ease); }
+  .form__chips input:checked + span { background: #fff; color: var(--bg); border-color: #fff; }
+  .form__chips input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
+  .fld { width: 100%; }
+  .fld input, .fld textarea { width: 100%; font: inherit; font-size: 1.0625rem; color: #fff; background: rgba(0,0,0,.2); border: 1px solid rgba(255,255,255,.45); border-radius: var(--r-md); padding: 0.85rem 1rem; outline: none; resize: none; field-sizing: content; transition: border-color .25s, background .25s; }
+  .fld textarea { min-height: 9rem; }
+  .fld input:focus, .fld textarea:focus { border-color: #fff; background: rgba(0,0,0,.32); box-shadow: 0 0 0 1px #fff; }
+  .fld [aria-invalid='true'] { border-color: #ffb4a3; }
+  .fld__err { margin-top: 0.4rem; font-size: 0.9375rem; color: #ffb4a3; }
+  .form__note { font-size: 0.9375rem; color: rgba(255,255,255,.72); }
+</style>

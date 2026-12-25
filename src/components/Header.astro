@@ -1,0 +1,60 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Cta from './Cta.astro';
+import { nav } from '../data';
+import { link } from '../links';
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const isHere = (h: string) => (h === '' ? here === link() : here.startsWith(link(h)));
+---
+<header class="hdr">
+  <a href={link()} class="hdr__logo" aria-label="CREACY home"><Logo /></a>
+  <nav class="hdr__nav" aria-label="Main">
+    <ul>
+      {nav.map((n) => <li><a href={link(n.href)} aria-current={isHere(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+    </ul>
+  </nav>
+  <Cta class="hdr__cta" href={link('contact/')} label="Book a call" solid />
+  <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
+    <span class="sr-only">Open menu</span><Icon name="menu" />
+  </button>
+</header>
+
+<style>
+  /* header */
+  .hdr { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; }
+  .hdr__nav { margin-inline: auto; }
+  .hdr__logo :global(.logo__mark) { width: 3rem; height: 3rem; }
+  .hdr__logo :global(.logo__word) { font-size: 1.125rem; }
+  .hdr__logo { justify-self: start; border-radius: 10px; }
+  .hdr__nav ul { display: flex; align-items: center; height: 3rem; padding: 0 6px; border-radius: 999px; background: var(--glass); border: 1px solid rgba(255,255,255,.22); -webkit-backdrop-filter: blur(0.875rem) saturate(1.2); backdrop-filter: blur(0.875rem) saturate(1.2); }
+  .hdr__nav li + li { position: relative; }
+  .hdr__nav li + li::before { content: ''; position: absolute; left: 0; top: 50%; width: 1px; height: 1.125rem; translate: 0 -50%; background: rgba(255,255,255,.3); }
+  .hdr__nav a { display: block; padding: 0 clamp(16px, 2.36vw, 60.416px); line-height: 3rem; font-size: 0.9375rem; font-weight: 500; color: rgba(255,255,255,.92); border-radius: 999px; transition: color .25s var(--ease), background .25s var(--ease); }
+  .hdr__nav a[aria-current] { color: #fff; font-weight: 600; }
+  .hdr__nav a:hover { background: rgba(255,255,255,.14); color: #fff; }
+  :global(.hdr__cta) { justify-self: end; }
+  :global(.hdr__cta .cta__pill) { height: 3.5rem; padding: 0 2rem; }
+  :global(.hdr__cta .cta__dot) { width: 3.5rem; height: 3.5rem; }
+  .hdr__burger { display: none; margin-left: auto; width: 3rem; height: 3rem; border-radius: 50%; background: var(--glass); border: 1px solid rgba(255,255,255,.22); -webkit-backdrop-filter: blur(0.875rem); backdrop-filter: blur(0.875rem); place-items: center; }
+  .hdr__burger :global(svg) { width: 1.375rem; height: 1.375rem; }
+  @media (max-width: 1100px) {
+    .hdr__nav a { padding: 0 14px; font-size: 13px; }
+    :global(.hdr__cta .cta__pill) { height: 48px; padding: 0 20px; }
+    :global(.hdr__cta .cta__dot) { width: 48px; height: 48px; }
+  }
+  @media (max-width: 900px) {
+    :global(.hdr__cta) { margin-left: auto; }
+    .hdr__burger { margin-left: 8px; }
+    .hdr__nav { display: none; }
+    .hdr__burger { display: grid; }
+  }
+  @media (max-width: 600px) {
+    :global(.hdr__cta) { display: none; }
+    .hdr__burger { margin-left: auto; }
+    .hdr__logo :global(.logo__mark) { width: 40px; height: 40px; }
+  }
+  @media (max-width: 360px) {
+    .hdr__logo :global(.logo__word) { font-size: 14px; }
+  }
+</style>

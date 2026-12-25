@@ -1,28 +1,11 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Logo from '../../components/Logo.astro';
-const base = import.meta.env.BASE_URL;
+import Page from '../../layouts/Page.astro';
 ---
-<Base title="Terms & Condition · CREACY" description="Terms and conditions for photography commissions with CREACY.">
-  <main id="main" class="terms wrap">
-    <a href={base} class="terms__back" aria-label="Back to CREACY home"><Logo /></a>
-    <h1>Terms &amp; Condition</h1>
-    <p class="terms__lead">The short version of how we work together. The full agreement is sent with every quote.</p>
-    <section><h2>Bookings</h2><p>A session is confirmed once the quote is accepted and a 30 % deposit is paid. Dates can be moved once, free of charge, up to 14 days before the shoot.</p></section>
-    <section><h2>Delivery</h2><p>Edited photographs are delivered within 21 days through a private online gallery, in full resolution and web sizes.</p></section>
-    <section><h2>Usage</h2><p>Clients receive a licence for the use agreed in the quote. CREACY keeps the copyright and may show selected work in its portfolio unless agreed otherwise.</p></section>
-    <section><h2>Privacy</h2><p>We only keep the contact details needed to deliver your project and never share them with third parties.</p></section>
-    <p class="terms__contact">Questions? <a href="mailto:creacy@hello.com">creacy@hello.com</a></p>
-  </main>
-</Base>
-<style>
-  .terms { max-width: 760px; padding-top: clamp(32px, 6vw, 80px); padding-bottom: 120px; }
-  .terms__back { display: inline-block; margin-bottom: 64px; border-radius: 10px; }
-  h1 { font-size: var(--t-h2); line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
-  .terms__lead { margin-top: 16px; color: var(--ink-2); font-size: 17px; }
-  section { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
-  h2 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
-  section p { color: var(--ink-2); font-size: 16px; }
-  .terms__contact { margin-top: 56px; }
-  .terms__contact a { text-decoration: underline; text-underline-offset: 3px; }
-</style>
+<Page name="Terms & Condition" description="Terms and conditions for photography commissions with CREACY." hero={{ title: 'Terms & Condition', text: 'The short version of how we work together. The full agreement is sent with every quote.' }}>
+  <div class="wrap sec"><div class="prose">
+    <section class="rv"><h2>Bookings</h2><p>A session is confirmed once the quote is accepted and a 30 % deposit is paid. Dates can be moved once, free of charge, up to 14 days before the shoot.</p></section>
+    <section class="rv"><h2>Delivery</h2><p>Edited photographs are delivered within 21 days through a private online gallery, in full resolution and web sizes.</p></section>
+    <section class="rv"><h2>Usage</h2><p>Clients receive a licence for the use agreed in the quote. CREACY keeps the copyright and may show selected work in its portfolio unless agreed otherwise.</p></section>
+    <section class="rv"><h2>Questions</h2><p>Write to <a href="mailto:creacy@hello.com">creacy@hello.com</a>.</p></section>
+  </div></div>
+</Page>

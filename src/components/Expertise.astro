@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { categories } from '../data';
+import { categories, slug } from '../data';
+import { link } from '../links';
 ---
 <section class="exp-wrap wrap" id="expertise" aria-labelledby="exp-h">
   <div class="exp" data-exp>
@@ -27,7 +28,9 @@ import { categories } from '../data';
           <ul class="exp__track" data-track tabindex="0" aria-label={`${c.name} photographs`}>
             {c.slides.map((s, si) => (
               <li class="exp__slide" data-title={s.title} data-place={s.place} aria-label={`${si + 1} of ${c.slides.length}`}>
-                <Image src={s.img} alt={s.alt} widths={[480, 760, 1100, 1500]} sizes="(min-width: 900px) 52vw, 86vw" loading="lazy" />
+                <a href={link(`projects/${slug(s.title)}/`)} aria-label={`${s.title}, open project`} draggable="false">
+                  <Image src={s.img} alt={s.alt} widths={[480, 760, 1100, 1500]} sizes="(min-width: 900px) 52vw, 86vw" loading="lazy" draggable="false" />
+                </a>
               </li>
             ))}
           </ul>
@@ -36,7 +39,7 @@ import { categories } from '../data';
               <button class="exp__arrow" type="button" data-prev aria-label="Previous photo"><Icon name="chevron-left" /></button>
               <button class="exp__arrow" type="button" data-next aria-label="Next photo"><Icon name="chevron-right" /></button>
             </div>
-            <a class="exp__all" href="#work">See all <span aria-hidden="true"></span></a>
+            <a class="exp__all" href={link(`services/${c.id}/`)}>See all <span aria-hidden="true"></span></a>
           </div>
         </div>
       </div>
@@ -70,6 +73,7 @@ import { categories } from '../data';
   .exp__track { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding-right: var(--ep); border-radius: var(--r-md) 0 0 var(--r-md); outline-offset: 4px; }
   .exp__track::-webkit-scrollbar { display: none; }
   .exp__slide { flex: 0 0 var(--slide-w); height: var(--slide-h); scroll-snap-align: start; border-radius: var(--r-md); overflow: hidden; background: #2a2a27; }
+  .exp__slide a { display: block; height: 100%; }
   .exp__slide img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
   .exp__slide:hover img { transform: scale(1.03); }
 
