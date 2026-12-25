@@ -19,7 +19,7 @@ import { works } from '../data';
   <ul class="cards rv" data-cards>
     {works.map((w, i) => (
       <li class:list={['card', { 'is-on': i === 0 }]} data-card={i}>
-        <Image class="card__img" style={w.pos ? `object-position:${w.pos}` : undefined} src={w.img} alt={w.alt} widths={[400, 700, 1000, 1300]} sizes="(min-width: 1200px) 632px, (min-width: 768px) 50vw, 92vw" loading="lazy" />
+        <Image class="card__img" style={w.pos ? `object-position:${w.pos}` : undefined} src={w.img} alt={w.alt} widths={[400, 700, 1000, 1300]} sizes="(min-width: 901px) 46vw, 92vw" loading="lazy" />
         <ul class="card__tags" aria-label="Tags">{w.tags.map((t) => <li>{t}</li>)}</ul>
         <div class="card__body">
           <h3 class="card__title">{w.title}</h3>
@@ -34,7 +34,7 @@ import { works } from '../data';
 </section>
 
 <dialog class="lightbox" data-lightbox aria-labelledby="lb-title">
-  <div class="lightbox__inner">
+  <div class="lightbox__inner" data-lenis-prevent>
     <button class="lightbox__close" type="button" data-lightbox-close><span class="sr-only">Close</span><Icon name="close" /></button>
     {works.map((w, i) => (
       <article class="lightbox__item" data-lb-item={i} hidden>
@@ -50,28 +50,28 @@ import { works } from '../data';
 </dialog>
 
 <style>
-  .work { padding-top: clamp(80px, 12.15vw, 175px); }
-  .work__head { display: grid; grid-template-columns: minmax(0, 1fr) 30.7%; gap: 40px; align-items: end; }
-  .work__left { display: grid; gap: clamp(20px, 2.5vw, 36px); }
+  .work { padding-top: clamp(80px, 12.15vw, 311.04px); }
+  .work__head { display: grid; grid-template-columns: minmax(0, 1fr) 30.7%; gap: 2.5rem; align-items: end; }
+  .work__left { display: grid; gap: clamp(20px, 2.5vw, 64px); }
   .work .duo { max-width: 11.2em; }
-  .work__right { display: grid; justify-items: start; gap: clamp(28px, 4.2vw, 60px); padding-bottom: 0; }
-  .work__text { font-size: var(--t-body); line-height: 1.65; color: var(--ink-3); max-width: 414px; }
+  .work__right { display: grid; justify-items: start; gap: clamp(28px, 4.2vw, 107.52px); padding-bottom: 0; }
+  .work__text { font-size: var(--t-body); line-height: 1.65; color: var(--ink-3); max-width: 25.875rem; }
 
-  .cards { --g: 20px; display: flex; gap: var(--g); margin-top: clamp(40px, 4vw, 58px); height: clamp(460px, 45.6vw, 700px); }
+  .cards { --g: 1.25rem; display: flex; gap: var(--g); margin-top: clamp(40px, 4vw, 102.4px); height: clamp(460px, 45.6vw, 1167.36px); }
   .card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-lg); flex: 1 1 0; min-width: 0; transition: flex-grow .8s var(--ease); background: #2a2a27; }
   .card.is-on { flex-grow: 1.86; }
   .card__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
   .card:hover .card__img { transform: scale(1.03); }
   .card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%); }
-  .card__tags { position: absolute; top: 28px; right: 28px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 290px; opacity: 0; transform: translateY(-8px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
-  .card__tags li { height: 36px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; font-size: 13px; color: rgba(255,255,255,.92); background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.32); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); white-space: nowrap; }
+  .card__tags { position: absolute; top: 1.75rem; right: 1.75rem; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 18.125rem; opacity: 0; transform: translateY(-8px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+  .card__tags li { height: 2.25rem; display: inline-flex; align-items: center; padding: 0 1rem; border-radius: 999px; font-size: 0.8125rem; color: rgba(255,255,255,.92); background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.32); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); white-space: nowrap; }
   .card.is-on .card__tags { opacity: 1; transform: none; transition-delay: .25s; }
-  .card__body { position: absolute; left: 28px; right: 28px; bottom: 28px; display: grid; }
+  .card__body { position: absolute; left: 1.75rem; right: 1.75rem; bottom: 1.75rem; display: grid; }
   .card__title { font-size: var(--t-card); line-height: 1.3; font-weight: 600; letter-spacing: -0.015em; max-width: 19em; }
-  .card__text { max-height: 0; font-size: 13px; line-height: 1.55; color: rgba(255,255,255,.7); max-width: 34em; opacity: 0; transition: max-height .6s var(--ease), opacity .4s var(--ease), margin .6s var(--ease); margin-top: 0; overflow: hidden; }
+  .card__text { max-height: 0; font-size: 0.8125rem; line-height: 1.55; color: rgba(255,255,255,.7); max-width: 34em; opacity: 0; transition: max-height .6s var(--ease), opacity .4s var(--ease), margin .6s var(--ease); margin-top: 0; overflow: hidden; }
   .card.is-on .card__text { max-height: 6.4em; opacity: 1; margin-top: 8px; transition-delay: 0s, .2s, 0s; }
-  .card__btn { margin-top: 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px 0 32px; border-radius: 999px; font-size: clamp(13px, 1.05vw, 15px); font-weight: 600; letter-spacing: -0.005em; text-transform: uppercase; color: #fff; border: 1px solid rgba(255,255,255,.55); transition: background .4s var(--ease), color .4s var(--ease), border-color .4s; }
-  .card__btn :global(svg) { width: 18px; height: 18px; transition: transform .4s var(--ease); }
+  .card__btn { margin-top: 1.5rem; height: 3.5rem; display: flex; align-items: center; justify-content: space-between; padding: 0 1.75rem 0 2rem; border-radius: 999px; font-size: clamp(13px, 1.05vw, 26.88px); font-weight: 600; letter-spacing: -0.005em; text-transform: uppercase; color: #fff; border: 1px solid rgba(255,255,255,.55); transition: background .4s var(--ease), color .4s var(--ease), border-color .4s; }
+  .card__btn :global(svg) { width: 1.125rem; height: 1.125rem; transition: transform .4s var(--ease); }
   .card.is-on .card__btn { background: #fff; color: var(--bg); border-color: #fff; }
   .card__btn:hover :global(svg) { transform: translateX(4px); }
 
@@ -93,18 +93,18 @@ import { works } from '../data';
   }
 
   /* lightbox, our own dialog */
-  .lightbox { width: min(1100px, calc(100vw - 2 * var(--pad))); max-height: calc(100dvh - 2 * var(--pad)); padding: 0; border: 0; border-radius: var(--r-lg); background: var(--surface); color: #fff; overflow: hidden; opacity: 0; transform: translateY(16px) scale(.985); transition: opacity .4s var(--ease), transform .4s var(--ease), overlay .4s allow-discrete, display .4s allow-discrete; }
+  .lightbox { width: min(1100px, calc(100vw - 2 * var(--pad))); max-height: calc(100dvh - 2 * var(--pad)); padding: 0; border: 0; border-radius: var(--r-lg); background: var(--surface); color: #fff; overflow: hidden; opacity: 0; transform: translateY(1rem) scale(.985); transition: opacity .4s var(--ease), transform .4s var(--ease), overlay .4s allow-discrete, display .4s allow-discrete; }
   .lightbox[open] { opacity: 1; transform: none; }
-  @starting-style { .lightbox[open] { opacity: 0; transform: translateY(16px) scale(.985); } }
+  @starting-style { .lightbox[open] { opacity: 0; transform: translateY(1rem) scale(.985); } }
   .lightbox::backdrop { background: rgba(10,10,12,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   .lightbox__inner { position: relative; max-height: calc(100dvh - 2 * var(--pad)); overflow: auto; scrollbar-width: none; }
   .lightbox__inner::-webkit-scrollbar { display: none; }
   .lightbox__item[hidden] { display: none; }
   .lightbox__item img { width: 100%; max-height: 68dvh; object-fit: cover; }
-  .lightbox__txt { padding: clamp(20px, 3vw, 36px); display: grid; gap: 12px; }
-  .lightbox__txt h3 { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
+  .lightbox__txt { padding: clamp(20px, 3vw, 76.8px); display: grid; gap: 0.75rem; }
+  .lightbox__txt h3 { font-size: clamp(22px, 2.4vw, 61.44px); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
   .lightbox__txt p { color: var(--ink-2); max-width: 60ch; }
   .lightbox__tags { position: static; opacity: 1; transform: none; justify-content: flex-start; max-width: none; }
-  .lightbox__close { position: absolute; top: 16px; right: 16px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(27,26,31,.6); border: 1px solid rgba(255,255,255,.3); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-  .lightbox__close :global(svg) { width: 20px; height: 20px; }
+  .lightbox__close { position: absolute; top: 1rem; right: 1rem; z-index: 2; width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; background: rgba(27,26,31,.6); border: 1px solid rgba(255,255,255,.3); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .lightbox__close :global(svg) { width: 1.25rem; height: 1.25rem; }
 </style>

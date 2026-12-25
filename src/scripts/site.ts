@@ -1,8 +1,18 @@
 // Aurora · all interaction in one small module, no framework.
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
+
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+
+/* ---------- smooth scrolling (Lenis); native when reduced motion is asked for ---------- */
+const lenis = reduce ? null : new Lenis({ autoRaf: true, lerp: 0.1, anchors: true });
+const lockScroll = (on: boolean) => {
+  document.documentElement.style.overflow = on ? 'hidden' : '';
+  if (on) lenis?.stop(); else lenis?.start();
+};
 
 /* ---------- reveal once on scroll ---------- */
 function reveal() {
@@ -68,11 +78,11 @@ function menu() {
   const focusables = () => $$<HTMLElement>('a, button', m);
   const show = () => {
     m.hidden = false; requestAnimationFrame(() => m.classList.add('open'));
-    open.setAttribute('aria-expanded', 'true'); document.documentElement.style.overflow = 'hidden';
+    open.setAttribute('aria-expanded', 'true'); lockScroll(true);
     close.focus();
   };
   const hide = (back = true) => {
-    m.classList.remove('open'); open.setAttribute('aria-expanded', 'false'); document.documentElement.style.overflow = '';
+    m.classList.remove('open'); open.setAttribute('aria-expanded', 'false'); lockScroll(false);
     setTimeout(() => { m.hidden = true; }, reduce ? 0 : 320);
     if (back) open.focus();
   };
@@ -193,12 +203,12 @@ function cards() {
     const i = b.dataset.openWork;
     $$('[data-lb-item]', dlg).forEach((it) => { it.hidden = it.dataset.lbItem !== i; });
     const h = $(`[data-lb-item="${i}"] h3`, dlg); if (h) { $$('h3', dlg).forEach((x) => x.removeAttribute('id')); h.id = 'lb-title'; }
-    opener = b; dlg.showModal(); document.documentElement.style.overflow = 'hidden';
+    opener = b; dlg.showModal(); lockScroll(true);
   }));
   const shut = () => dlg.close();
   $('[data-lightbox-close]', dlg)!.addEventListener('click', shut);
   dlg.addEventListener('click', (e) => { if (e.target === dlg) shut(); });
-  dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; opener?.focus(); });
+  dlg.addEventListener('close', () => { lockScroll(false); opener?.focus(); });
 }
 
 /* ---------- awards: choose a year, the photo follows ---------- */
@@ -242,14 +252,13 @@ function scrollbar() {
   new ResizeObserver(layout).observe(document.body);
   thumb.addEventListener('pointerdown', (e) => {
     dragging = true; startY = e.clientY; startScroll = scrollY; bar.classList.add('drag'); thumb.setPointerCapture(e.pointerId); e.preventDefault();
-    html.style.scrollBehavior = 'auto';
   });
   thumb.addEventListener('pointermove', (e) => {
     if (!dragging) return;
     const vh = innerHeight, sh = html.scrollHeight, track = bar.clientHeight, h = thumb.offsetHeight;
     scrollTo(0, startScroll + ((e.clientY - startY) / (track - h)) * (sh - vh));
   });
-  const end = () => { dragging = false; bar.classList.remove('drag'); html.style.scrollBehavior = ''; wake(); };
+  const end = () => { dragging = false; bar.classList.remove('drag'); wake(); };
   thumb.addEventListener('pointerup', end); thumb.addEventListener('pointercancel', end);
   addEventListener('mousemove', (e) => { if (innerWidth - e.clientX < 24) wake(); }, { passive: true });
   layout();
