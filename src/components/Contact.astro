@@ -1,0 +1,73 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { contact, footerNav } from '../data';
+const base = import.meta.env.BASE_URL;
+const href = (h: string) => `${base}${h}`;
+---
+<footer class="contact-wrap wrap" id="contact" aria-labelledby="ct-h">
+  <div class="contact">
+    <div class="contact__top">
+      <div class="contact__main">
+        <p class="label rv"><span>(05)</span><span>Contact Us</span></p>
+        <h2 class="contact__title rv" id="ct-h">
+          <span class="lt">Let's</span> <b>discuss</b> <span class="lt">your</span> <br class="br-d" />
+          <span class="lt">vision</span>
+          <a class="talk" href={`mailto:${contact.email}`}><span class="talk__pill">Let's talk</span><span class="talk__dot"><Icon name="arrow-up-right" /></span></a>
+          <b>with us</b>
+        </h2>
+      </div>
+      <address class="contact__addr rv">
+        {contact.address.map((l) => <span>{l}</span>)}
+        <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a>
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      </address>
+    </div>
+    <div class="contact__bar">
+      <a href="#top" aria-label="CREACY, back to top" class="contact__logo"><Logo /></a>
+      <nav aria-label="Footer">
+        <ul>{footerNav.map((n) => <li><a href={href(n.href)}>{n.label}</a></li>)}</ul>
+      </nav>
+      <p class="contact__copy">©Creacy 2023. All Rights Reserved</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .contact-wrap { padding-top: clamp(80px, 9.3vw, 134px); padding-bottom: clamp(16px, 3.75vw, 54px); }
+  .contact { --cp: clamp(20px, 2.22vw, 32px); border-radius: var(--r-lg); background: var(--surface); padding: clamp(28px, 3.5vw, 50px) var(--cp) var(--cp); }
+  .contact__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; }
+  .contact__main { display: grid; gap: clamp(20px, 1.9vw, 28px); }
+  .contact__title { font-size: var(--t-contact); line-height: 1.2; font-weight: 600; letter-spacing: -0.035em; }
+  .contact__title .lt { font-weight: 300; color: var(--ink-2); }
+  .contact__title b { font-weight: 600; }
+  .talk { display: inline-flex; align-items: center; vertical-align: middle; margin: -0.12em 0.18em 0 0.06em; }
+  .talk__pill { height: clamp(48px, 4.73vw, 68px); padding: 0 clamp(20px, 2.1vw, 32px); display: inline-flex; align-items: center; border-radius: 999px; background: #fff; color: var(--bg); font-size: clamp(13px, 1.25vw, 18px); font-weight: 700; letter-spacing: 0; text-transform: uppercase; transition: background .3s var(--ease); }
+  .talk__dot { width: clamp(48px, 4.73vw, 68px); height: clamp(48px, 4.73vw, 68px); margin-left: -2px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--bg); }
+  .talk__dot :global(svg) { width: 40%; height: 40%; transition: transform .45s var(--ease); }
+  .talk:hover .talk__pill { background: #ececec; }
+  .talk:hover .talk__dot :global(svg) { transform: rotate(45deg); }
+  .contact__addr { display: grid; justify-items: end; text-align: right; font-style: normal; font-size: 16px; line-height: 1.65; color: rgba(255,255,255,.85); }
+  .contact__addr a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+  .contact__bar { display: grid; grid-template-columns: clamp(140px, 23.2vw, 334px) auto 1fr; align-items: center; gap: 24px; margin-top: clamp(40px, 4.7vw, 68px); padding-top: clamp(28px, 3.06vw, 44px); border-top: 1px solid rgba(255,255,255,.14); }
+  .contact__logo :global(.logo__mark) { width: 48px; height: 48px; }
+  .contact__logo :global(.logo__word) { font-size: 18px; }
+  .contact__logo { justify-self: start; border-radius: 10px; }
+  .contact__bar ul { display: flex; flex-wrap: wrap; gap: 8px clamp(20px, 2.7vw, 40px); }
+  .contact__bar ul a { font-size: 15px; color: rgba(255,255,255,.62); transition: color .25s; }
+  .contact__bar ul a:hover { color: #fff; }
+  .contact__copy { justify-self: end; font-size: 15px; color: rgba(255,255,255,.62); }
+
+  @media (max-width: 900px) {
+    .contact__top { grid-template-columns: 1fr; }
+    .contact__addr { justify-items: start; text-align: left; }
+    .contact__bar { grid-template-columns: 1fr; justify-items: start; }
+    .contact__copy { justify-self: start; }
+  }
+  @media (max-width: 600px) { .br-d { display: none; } }
+  @media (max-width: 420px) {
+    .contact__title { font-size: clamp(30px, 10vw, 40px); }
+    .contact__bar ul { gap: 8px 18px; }
+  }
+</style>

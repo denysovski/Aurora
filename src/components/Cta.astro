@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+interface Props { href: string; label: string; solid?: boolean; class?: string; external?: boolean }
+const { href, label, solid = false, class: cls, external = false } = Astro.props;
+---
+<a class:list={['cta', { 'cta--solid': solid }, cls]} href={href} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+  <span class="cta__pill">{label}</span>
+  <span class="cta__dot"><Icon name="arrow-up-right" /></span>
+</a>

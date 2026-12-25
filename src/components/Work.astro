@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import Cta from './Cta.astro';
+import Icon from './Icon.astro';
+import { works } from '../data';
+---
+<section class="work wrap" id="work" aria-labelledby="work-h">
+  <div class="work__head">
+    <div class="work__left">
+      <p class="label rv"><span>(03)</span><span>Our Work</span></p>
+      <h2 class="duo rv" id="work-h"><b>Explore</b> the artistry and precision behind <b>our portfolio</b> of timeless photography</h2>
+    </div>
+    <div class="work__right">
+      <p class="work__text rv">Embark On A Visual Journey Through Our Cherished Moments Captured With Creativity And Precision. Each Image In Our Portfolio Reflects Our Dedication To Preserving Life's Beauty And Significance.</p>
+      <Cta class="rv" href="#awards" label="Explore more" />
+    </div>
+  </div>
+
+  <ul class="cards rv" data-cards>
+    {works.map((w, i) => (
+      <li class:list={['card', { 'is-on': i === 0 }]} data-card={i}>
+        <Image class="card__img" style={w.pos ? `object-position:${w.pos}` : undefined} src={w.img} alt={w.alt} widths={[400, 700, 1000, 1300]} sizes="(min-width: 1200px) 632px, (min-width: 768px) 50vw, 92vw" loading="lazy" />
+        <ul class="card__tags" aria-label="Tags">{w.tags.map((t) => <li>{t}</li>)}</ul>
+        <div class="card__body">
+          <h3 class="card__title">{w.title}</h3>
+          <p class="card__text">{w.text}</p>
+          <button class="card__btn" type="button" data-open-work={i}>
+            <span>More details</span><Icon name="chevron-right" />
+          </button>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<dialog class="lightbox" data-lightbox aria-labelledby="lb-title">
+  <div class="lightbox__inner">
+    <button class="lightbox__close" type="button" data-lightbox-close><span class="sr-only">Close</span><Icon name="close" /></button>
+    {works.map((w, i) => (
+      <article class="lightbox__item" data-lb-item={i} hidden>
+        <Image src={w.img} alt={w.alt} widths={[700, 1100, 1600]} sizes="(min-width: 1100px) 1000px, 92vw" loading="lazy" />
+        <div class="lightbox__txt">
+          <ul class="card__tags lightbox__tags">{w.tags.map((t) => <li>{t}</li>)}</ul>
+          <h3 id={i === 0 ? 'lb-title' : undefined}>{w.title}</h3>
+          <p>{w.text}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</dialog>
+
+<style>
+  .work { padding-top: clamp(80px, 12.15vw, 175px); }
+  .work__head { display: grid; grid-template-columns: minmax(0, 1fr) 30.7%; gap: 40px; align-items: end; }
+  .work__left { display: grid; gap: clamp(20px, 2.5vw, 36px); }
+  .work .duo { max-width: 11.2em; }
+  .work__right { display: grid; justify-items: start; gap: clamp(28px, 4.2vw, 60px); padding-bottom: 0; }
+  .work__text { font-size: var(--t-body); line-height: 1.65; color: var(--ink-3); max-width: 414px; }
+
+  .cards { --g: 20px; display: flex; gap: var(--g); margin-top: clamp(40px, 4vw, 58px); height: clamp(460px, 45.6vw, 700px); }
+  .card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-lg); flex: 1 1 0; min-width: 0; transition: flex-grow .8s var(--ease); background: #2a2a27; }
+  .card.is-on { flex-grow: 1.86; }
+  .card__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .card:hover .card__img { transform: scale(1.03); }
+  .card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%); }
+  .card__tags { position: absolute; top: 28px; right: 28px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 290px; opacity: 0; transform: translateY(-8px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+  .card__tags li { height: 36px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; font-size: 13px; color: rgba(255,255,255,.92); background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.32); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); white-space: nowrap; }
+  .card.is-on .card__tags { opacity: 1; transform: none; transition-delay: .25s; }
+  .card__body { position: absolute; left: 28px; right: 28px; bottom: 28px; display: grid; }
+  .card__title { font-size: var(--t-card); line-height: 1.3; font-weight: 600; letter-spacing: -0.015em; max-width: 19em; }
+  .card__text { max-height: 0; font-size: 13px; line-height: 1.55; color: rgba(255,255,255,.7); max-width: 34em; opacity: 0; transition: max-height .6s var(--ease), opacity .4s var(--ease), margin .6s var(--ease); margin-top: 0; overflow: hidden; }
+  .card.is-on .card__text { max-height: 6.4em; opacity: 1; margin-top: 8px; transition-delay: 0s, .2s, 0s; }
+  .card__btn { margin-top: 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px 0 32px; border-radius: 999px; font-size: clamp(13px, 1.05vw, 15px); font-weight: 600; letter-spacing: -0.005em; text-transform: uppercase; color: #fff; border: 1px solid rgba(255,255,255,.55); transition: background .4s var(--ease), color .4s var(--ease), border-color .4s; }
+  .card__btn :global(svg) { width: 18px; height: 18px; transition: transform .4s var(--ease); }
+  .card.is-on .card__btn { background: #fff; color: var(--bg); border-color: #fff; }
+  .card__btn:hover :global(svg) { transform: translateX(4px); }
+
+  @media (max-width: 1100px) {
+    .work__head { grid-template-columns: 1fr; align-items: start; }
+  }
+  @media (max-width: 900px) {
+    .cards { flex-direction: column; height: auto; }
+    .card, .card.is-on { flex: none; height: clamp(420px, 110vw, 620px); }
+    .card__tags, .card__text { opacity: 1; transform: none; }
+    .card__text { max-height: none; margin-top: 8px; }
+  }
+  @media (max-width: 600px) {
+    .card, .card.is-on { height: clamp(380px, 128vw, 560px); }
+    .card__tags { top: 16px; right: 16px; left: 16px; max-width: none; }
+    .card__tags li { height: 30px; padding: 0 12px; font-size: 12px; }
+    .card__body { left: 18px; right: 18px; bottom: 18px; }
+    .card__btn { height: 50px; padding: 0 20px 0 24px; }
+  }
+
+  /* lightbox, our own dialog */
+  .lightbox { width: min(1100px, calc(100vw - 2 * var(--pad))); max-height: calc(100dvh - 2 * var(--pad)); padding: 0; border: 0; border-radius: var(--r-lg); background: var(--surface); color: #fff; overflow: hidden; opacity: 0; transform: translateY(16px) scale(.985); transition: opacity .4s var(--ease), transform .4s var(--ease), overlay .4s allow-discrete, display .4s allow-discrete; }
+  .lightbox[open] { opacity: 1; transform: none; }
+  @starting-style { .lightbox[open] { opacity: 0; transform: translateY(16px) scale(.985); } }
+  .lightbox::backdrop { background: rgba(10,10,12,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .lightbox__inner { position: relative; max-height: calc(100dvh - 2 * var(--pad)); overflow: auto; scrollbar-width: none; }
+  .lightbox__inner::-webkit-scrollbar { display: none; }
+  .lightbox__item[hidden] { display: none; }
+  .lightbox__item img { width: 100%; max-height: 68dvh; object-fit: cover; }
+  .lightbox__txt { padding: clamp(20px, 3vw, 36px); display: grid; gap: 12px; }
+  .lightbox__txt h3 { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
+  .lightbox__txt p { color: var(--ink-2); max-width: 60ch; }
+  .lightbox__tags { position: static; opacity: 1; transform: none; justify-content: flex-start; max-width: none; }
+  .lightbox__close { position: absolute; top: 16px; right: 16px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(27,26,31,.6); border: 1px solid rgba(255,255,255,.3); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .lightbox__close :global(svg) { width: 20px; height: 20px; }
+</style>

@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { awards } from '../data';
+---
+<section class="awards wrap" id="awards" aria-labelledby="aw-h">
+  <div class="awards__head">
+    <p class="label rv"><span>(04)</span><span>Awards</span></p>
+    <h2 class="duo rv" id="aw-h"><b>Award</b> is a pixel that <b>reflecting</b> our ongoing <b>dedication</b> to innovation and excellence</h2>
+  </div>
+
+  <div class="awards__body" data-awards>
+    <ul class="awards__list rv" role="list">
+      {awards.map((a, i) => (
+        <li>
+          <button class:list={['aw', { 'is-on': i === 0 }]} type="button" data-aw={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="aw-figure">
+            <span class="aw__year">{a.year}</span>
+            <span class="aw__name">{a.name}</span>
+            <span class="aw__dot"><Icon class="aw__ic-on" name="arrow-up-right" /><Icon class="aw__ic-off" name="arrow-right" /></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+
+    <figure class="awards__fig rv" id="aw-figure" aria-live="polite">
+      <div class="awards__media">
+        {awards.map((a, i) => (
+          <Image class:list={['awards__img', { 'is-on': i === 0 }]} src={a.img} alt={a.alt} widths={[400, 600, 900, 1100]} sizes="(min-width: 1200px) 510px, (min-width: 900px) 38vw, 92vw" loading="lazy" data-aw-img={i} />
+        ))}
+      </div>
+      <figcaption>
+        <strong data-aw-title>{awards[0].title}</strong>
+        <span data-aw-text>{awards[0].text}</span>
+      </figcaption>
+    </figure>
+  </div>
+  <script type="application/json" data-aw-json set:html={JSON.stringify(awards.map(({ title, text }) => ({ title, text })))} />
+</section>
+
+<style>
+  .awards { padding-top: clamp(80px, 12.15vw, 175px); }
+  .awards__head { display: grid; grid-template-columns: minmax(0, 1fr) 48%; gap: 40px; align-items: start; }
+  .awards .duo { max-width: 14.2em; }
+  .awards__body { display: grid; grid-template-columns: 58.4% minmax(0, 1fr); gap: clamp(24px, 2.9vw, 42px); margin-top: clamp(36px, 4.1vw, 59px); align-items: start; }
+  .awards__list li { border-bottom: 1px solid var(--line); }
+  .awards__list li:first-child { border-bottom-color: transparent; }
+  .aw {
+    width: 100%; min-height: 135px; display: grid; grid-template-columns: clamp(110px, 15.3vw, 216px) minmax(0, 1fr) auto; align-items: start; gap: 16px;
+    padding: 32px 20px; text-align: left; border-radius: var(--r-md); transition: background .45s var(--ease);
+  }
+  .aw:hover { background: rgba(255,255,255,.04); }
+  .aw.is-on { background: var(--surface-hi); }
+  .aw__year, .aw__name { font-size: var(--t-row); line-height: 1.5; font-weight: 400; letter-spacing: -0.02em; color: rgba(255,255,255,.72); transition: color .4s var(--ease); }
+  .aw__name { max-width: 12.4em; }
+  .aw.is-on .aw__year, .aw.is-on .aw__name { color: #fff; }
+  .aw__dot { position: relative; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.4); margin-top: -6px; transition: background .4s var(--ease), color .4s var(--ease), border-color .4s; }
+  .aw__dot :global(svg) { grid-area: 1 / 1; width: 16px; height: 16px; transition: opacity .3s, transform .4s var(--ease); }
+  .aw__dot :global(.aw__ic-on) { opacity: 0; transform: rotate(-45deg); }
+  .aw.is-on .aw__dot { background: #fff; color: var(--bg); border-color: #fff; }
+  .aw.is-on .aw__dot :global(.aw__ic-on) { opacity: 1; transform: none; }
+  .aw.is-on .aw__dot :global(.aw__ic-off) { opacity: 0; transform: rotate(45deg); }
+
+  .awards__media { position: relative; aspect-ratio: 510 / 277; border-radius: var(--r-md); overflow: hidden; background: #2a2a27; }
+  .awards__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .7s var(--ease), transform 1s var(--ease); }
+  .awards__img.is-on { opacity: 1; transform: none; }
+  .awards__fig { margin: 0; position: sticky; top: 24px; }
+  .awards__fig figcaption { display: grid; gap: 8px; margin-top: 24px; }
+  .awards__fig strong { font-size: 15px; font-weight: 600; }
+  .awards__fig span { font-size: 13px; line-height: 1.6; color: var(--ink-3); max-width: 46ch; }
+
+  @media (max-width: 900px) {
+    .awards__head { grid-template-columns: 1fr; gap: 20px; }
+    .awards__body { grid-template-columns: 1fr; }
+    .awards__fig { position: static; order: -1; }
+    .aw { min-height: 0; padding: 22px 16px; grid-template-columns: 76px minmax(0, 1fr) auto; }
+    .aw__dot { width: 44px; height: 44px; margin-top: -4px; }
+  }
+  @media (max-width: 360px) {
+    .aw { grid-template-columns: 1fr auto; row-gap: 4px; }
+    .aw__year { grid-column: 1; }
+    .aw__name { grid-column: 1; }
+    .aw__dot { grid-column: 2; grid-row: 1 / span 2; }
+  }
+</style>

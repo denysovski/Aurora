@@ -1,1 +1,37 @@
-# Aurora
+# Aurora · CREACY photography
+
+A 1:1 build of the CREACY photography landing page designed in Figma: hero with three stories and a progress
+bar, about, expertise (category tabs and a photo slider), portfolio cards that open wide, an interactive awards
+list and a contact footer. Responsive from 1920 px down to Galaxy Fold cover screens (280 px).
+
+**Live:** https://denysovski.github.io/Aurora/
+
+## Stack
+
+- [Astro](https://astro.build) 7, static output, zero client framework
+- Plain CSS with tokens measured from the design (`src/styles/global.css`)
+- One small TypeScript module for all interaction (`src/scripts/site.ts`)
+- Manrope Variable, self-hosted through Fontsource
+- Images optimised at build time to responsive WebP (`astro:assets`)
+- Deployed with GitHub Actions to GitHub Pages
+
+## Develop
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # static site in dist/
+```
+
+## Structure
+
+| Path | What |
+| --- | --- |
+| `src/data.ts` | all copy, categories, works and awards |
+| `src/components/` | Hero (header, menu), About, Expertise, Work (cards, lightbox), Awards, Contact (footer) |
+| `src/scripts/site.ts` | hero stories, menu, tabs and slider, cards, awards, own scrollbar, reveals |
+| `src/pages/terms/` | Terms & Condition page |
+
+## Photos
+
+Illustrative photographs from [Unsplash](https://unsplash.com) under the Unsplash License.

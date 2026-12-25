@@ -1,0 +1,43 @@
+---
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+import heroImg from '../assets/photos/hero.jpg';
+import { getImage } from 'astro:assets';
+
+interface Props { title?: string; description?: string }
+const {
+  title = 'CREACY · Capturing beautiful moments inside lens and shutterspeed',
+  description = 'CREACY is a photography studio for landscape, wildlife, architectural, travel and portrait photography.',
+} = Astro.props;
+const og = await getImage({ src: heroImg, width: 1200, height: 630, format: 'jpg', fit: 'cover' });
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1b1a1f" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(og.src, Astro.site)} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+    <div class="scrollbar" aria-hidden="true"><div class="scrollbar__thumb"></div></div>
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>
