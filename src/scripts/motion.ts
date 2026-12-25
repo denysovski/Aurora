@@ -32,7 +32,8 @@ const enter = (trigger: Element, start = 'top 84%') => ({ trigger, start, once: 
 /** Resolves when the photo at the top of the page can be painted without a hitch. */
 const photo = () => {
   const img = document.querySelector<HTMLImageElement>('.hero__media img');
-  return img ? img.decode().catch(() => {}) : Promise.resolve();
+  // the small pictures on the story cards too, so none of them pops in during the fade
+  return Promise.all([img, ...document.querySelectorAll<HTMLImageElement>('.thumb__img')].map((i) => i?.decode().catch(() => {})));
 };
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -64,17 +65,19 @@ function load(morph: boolean, first: boolean) {
       from = `inset(${l.top - h.top}px ${h.right - l.right}px ${h.bottom - l.bottom}px ${l.left - h.left}px round 10px)`;
     }
     tl.fromTo(hero, { clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 16px)', duration: first ? 1.4 : 1.2, ease: 'expo.inOut', clearProps: 'clipPath' }, 0)
-      .fromTo('.hero__media', { scale: 1.14 }, { scale: 1, duration: 1.9, ease: 'power3.out', force3D: true }, 0);
+      .fromTo('.hero__media', { scale: 1.14 }, { scale: 1, duration: 1.6, ease: 'power3.out', force3D: true }, 0);
   }
   if (first) tl.to('.ld i', { x: (i) => (i % 2 ? 46 : -46), y: (i) => (i > 1 ? 46 : -46), opacity: 0, duration: 0.7, ease: 'power3.in' }, 0)
     .add(() => document.documentElement.classList.remove('load'), 0.72);
-  // glass elements fade themselves, never through a parent: a half-transparent parent switches their blur off until it ends
-  if (first) tl.fromTo(BAR, { y: -28, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, clearProps: 'transform,opacity' }, t + 0.1);
+  // Glass only fades, each piece by itself. Moving it makes the browser blur a new area every frame, which shimmers,
+  // and a half-transparent parent would switch the blur off until the end.
+  const glass = { opacity: 1, duration: 1.3, ease: 'sine.inOut', clearProps: 'opacity' };
+  if (first) tl.fromTo(BAR, { opacity: 0 }, { ...glass, duration: 1, stagger: 0.07 }, t + 0.1);
   tl.add(() => { if (title) lines(title, { duration: 1.35, stagger: 0.11 }); }, t)
     .fromTo('.rise', { y: 26, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, clearProps: 'transform,opacity' }, t + 0.3)
-    .fromTo('.hero__tags a', { y: 26, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06, clearProps: 'transform,opacity' }, t + 0.4)
+    .fromTo('.hero__tags a', { opacity: 0 }, { ...glass, duration: 1, stagger: 0.06 }, t + 0.35)
     .fromTo('.hero__progress', { opacity: 0 }, { opacity: 1, clearProps: 'opacity' }, t + 0.5)
-    .fromTo('.hero__thumbs .thumb', { x: 90, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.1, clearProps: 'transform,opacity' }, t + 0.45);
+    .fromTo('.hero__thumbs .thumb:not([hidden])', { opacity: 0 }, { ...glass, stagger: 0.18 }, t + 0.6);
 }
 
 function scroll() {
@@ -140,7 +143,7 @@ export function motion(lenis: Lenis, morph = false) {
 
   // take over the hidden start state from the stylesheet, then play once the font is in
   const c = (ctx = gsap.context(() => {
-    gsap.set('.rv, .rise, .pic, .hero__title, .hero__tags a, .hero__progress, .hero__thumbs .thumb', { opacity: 0 });
+    gsap.set('.rv, .rise, .pic, .hero__title, .hero__tags a, .hero__progress, .hero__thumbs .thumb:not([hidden])', { opacity: 0 });
     if (document.documentElement.classList.contains('load')) gsap.set(BAR, { opacity: 0 });
     if (one('.hero') && !morph) gsap.set('.hero', { clipPath: 'inset(7% 5% 7% 5% round 28px)' });
   }));

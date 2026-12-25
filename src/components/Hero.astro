@@ -30,7 +30,7 @@ const tags = categories.map((c) => ({ id: c.id, name: c.name }));
       <div class="hero__thumbs" data-hero-thumbs role="group" aria-label="Featured stories">
         {heroSlides.map((s, i) => (
           <button class="thumb" type="button" data-hero-go={i} hidden={i === 0} aria-label={`Show story: ${s.title}`}>
-            <Image class="thumb__img" src={s.thumb} alt="" widths={[160, 280]} sizes="140px" loading="lazy" />
+            <Image class="thumb__img" src={s.thumb} alt="" widths={[160, 280]} sizes="140px" loading="eager" fetchpriority="low" />
             <span class="thumb__txt">
               <span class="thumb__title">{s.title}</span>
               <span class="thumb__cap">{s.caption}</span>
@@ -86,6 +86,7 @@ const tags = categories.map((c) => ({ id: c.id, name: c.name }));
     background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.26); -webkit-backdrop-filter: blur(1rem) saturate(1.2); backdrop-filter: blur(1rem) saturate(1.2);
     transition: background .35s var(--ease), border-color .45s var(--ease);
   }
+  .thumb { will-change: opacity; }
   .thumb[hidden] { display: none; }
   .thumb:hover, .thumb:focus-visible { border-color: #fff; }
   .thumb__img { width: 8rem; height: 8rem; flex: none; object-fit: cover; border-radius: 8px; }
