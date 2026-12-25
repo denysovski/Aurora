@@ -13,7 +13,7 @@ import hero from '../../assets/photos/land-2.jpg';
     <ul class="srv">
       {categories.map((c) => (
         <li class="rv"><a href={link(`services/${c.id}/`)}>
-          <span class="srv__img"><Image src={c.slides[1].img} alt="" widths={[300, 600, 900]} sizes="(min-width: 901px) 22vw, 40vw" loading="lazy" /></span>
+          <span class="srv__img frame"><Image src={c.slides[1].img} alt="" widths={[300, 600, 900]} sizes="(min-width: 901px) 22vw, 40vw" loading="lazy" /></span>
           <span class="srv__name">{c.name}</span>
           <span class="srv__txt">{services[c.id].lead}</span>
           <span class="srv__dot"><Icon name="arrow-right" /></span>
@@ -28,7 +28,7 @@ import hero from '../../assets/photos/land-2.jpg';
   .srv li:last-child { border-bottom: 1px solid var(--line); }
   .srv a { display: grid; grid-template-columns: 21.5% minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; gap: 2rem; padding: 1.25rem 1.25rem 1.25rem 0; border-radius: var(--r-md); transition: background .45s var(--ease), padding .45s var(--ease); }
   .srv__img { aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-md); }
-  .srv__img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .srv__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .srv__name { font-size: var(--t-h2); line-height: 1.1; font-weight: 500; letter-spacing: -0.03em; }
   .srv__txt { color: var(--ink-2); font-size: clamp(15px, 1.15vw, 24px); max-width: 30em; }
   .srv__dot { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); transition: background .4s var(--ease), color .4s var(--ease); }
@@ -37,7 +37,6 @@ import hero from '../../assets/photos/land-2.jpg';
     .srv a:hover { background: var(--surface); }
     .srv a:hover .srv__dot { background: #fff; color: var(--bg); }
     .srv a:hover .srv__dot :global(svg) { transform: rotate(-45deg); }
-    .srv a:hover .srv__img :global(img) { transform: scale(1.05); }
   }
   @media (max-width: 900px) {
     .srv a { grid-template-columns: 34% minmax(0, 1fr); gap: 0.4rem 1rem; padding: 1rem 0; }

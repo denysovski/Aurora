@@ -3,17 +3,16 @@ interface Props { class?: string }
 const { class: cls } = Astro.props;
 ---
 <span class:list={['logo', cls]}>
-  <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-    <rect width="32" height="32" rx="7" fill="#fff" />
-    <path d="M7 7h7v3.5A3.5 3.5 0 0 1 10.5 14H7z" fill="#1b1a1f" />
-    <path d="M25 7h-7v3.5a3.5 3.5 0 0 0 3.5 3.5H25z" fill="#1b1a1f" />
-    <path d="M7 25h7v-3.5a3.5 3.5 0 0 0-3.5-3.5H7z" fill="#1b1a1f" />
-    <circle cx="21.5" cy="21.5" r="3.5" fill="#1b1a1f" />
+  <svg class="logo__mark" viewBox="7 7 18 18" aria-hidden="true" focusable="false">
+    <path d="M7 7h7v3.5A3.5 3.5 0 0 1 10.5 14H7z" fill="#fff" />
+    <path d="M25 7h-7v3.5a3.5 3.5 0 0 0 3.5 3.5H25z" fill="#fff" />
+    <path d="M7 25h7v-3.5a3.5 3.5 0 0 0-3.5-3.5H7z" fill="#fff" />
+    <circle cx="21.5" cy="21.5" r="3.5" fill="#fff" />
   </svg>
   <span class="logo__word">CREACY</span>
 </span>
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 8px; }
-  .logo__mark { width: 2rem; height: 2rem; flex: none; }
+  .logo { display: inline-flex; align-items: center; gap: 0.7rem; }
+  .logo__mark { width: 1.5rem; height: 1.5rem; flex: none; }
   .logo__word { font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; text-transform: uppercase; }
 </style>

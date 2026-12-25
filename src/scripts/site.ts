@@ -74,7 +74,7 @@ function menu() {
     setTimeout(() => { m.hidden = true; }, reduce ? 0 : 320);
     if (back) open.focus();
   };
-  open.addEventListener('click', show);
+  open.addEventListener('click', show, { signal: life.signal });
   close.addEventListener('click', () => hide());
   $$('[data-menu-link]', m).forEach((a) => a.addEventListener('click', () => hide(false)));
   m.addEventListener('keydown', (e) => {
@@ -190,11 +190,13 @@ function awards() {
   const json = $('[data-aw-json]'); const data: { title: string; text: string }[] = json ? JSON.parse(json.textContent || '[]') : [];
   const rows = $$<HTMLAnchorElement>('[data-aw]', root);
   const imgs = $$('[data-aw-img]', root);
+  const open = $<HTMLAnchorElement>('[data-aw-open]', root)!;
   const title = $('[data-aw-title]', root)!, text = $('[data-aw-text]', root)!;
   let cur = 0, picked = 0;
   const set = (i: number) => {
     if (i === cur) return; cur = i;
     rows.forEach((r, k) => { r.classList.toggle('is-on', k === i); });
+    open.href = rows[i].href;
     imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
     title.textContent = data[i]?.title ?? ''; text.textContent = data[i]?.text ?? '';
   };
@@ -278,6 +280,40 @@ function form() {
   });
 }
 
+/* ---------- header: one element for the whole visit, so this runs once ---------- */
+let markPage = () => {};
+function header() {
+  const h = $('[data-hdr]'); if (!h || h.dataset.on) { markPage(); return; }
+  h.dataset.on = '1';
+  const ul = $('[data-hdr-nav]', h)!, ind = $('[data-hdr-ind]', h)!, links = $$<HTMLAnchorElement>('a', ul);
+  let over: HTMLElement | null = null;
+  const place = (smooth = true) => {
+    const a = over ?? links.find((x) => x.hasAttribute('aria-current'));
+    ind.style.opacity = a ? '1' : '0'; if (!a) return;
+    // first appearance and resizing follow at once, everything else glides
+    ind.style.transitionProperty = smooth && ind.offsetWidth ? '' : 'opacity';
+    const li = a.parentElement!;
+    ind.style.width = `${li.offsetWidth}px`; ind.style.transform = `translateX(${li.offsetLeft}px)`;
+  };
+  links.forEach((a) => {
+    a.addEventListener('pointerenter', () => { if (finePointer.matches) { over = a; place(); } });
+    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) { over = a; place(); } });
+    a.addEventListener('blur', () => { over = null; place(); });
+  });
+  ul.addEventListener('pointerleave', () => { over = null; place(); });
+  new ResizeObserver(() => place(false)).observe(ul);
+  // two thresholds, so the bar never flickers between its sizes
+  const size = () => { const y = window.scrollY; if (y > 90) h.classList.add('is-compact'); else if (y < 30) h.classList.remove('is-compact'); };
+  addEventListener('scroll', size, { passive: true });
+  markPage = () => {
+    const at = location.pathname.replace(/\/?$/, '/'), home = links[0].pathname;
+    links.forEach((a) => { if (a.pathname === home ? at === home : at.startsWith(a.pathname)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    over = null; size(); place();
+  };
+  markPage();
+}
+document.addEventListener('astro:after-swap', () => markPage());
+
 /* ---------- links within the page glide instead of jumping (runs before the router) ---------- */
 document.addEventListener('click', (e) => {
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !lenis) return;
@@ -285,7 +321,7 @@ document.addEventListener('click', (e) => {
   const u = new URL(a.href); if (u.origin !== location.origin || u.pathname !== location.pathname || u.search !== location.search) return;
   const to = u.hash ? document.getElementById(u.hash.slice(1)) : document.body; if (!to) return;
   e.preventDefault(); const menuOpen = !!a.closest('[data-menu]');
-  requestAnimationFrame(() => lenis?.scrollTo(u.hash ? to : 0, { offset: u.hash ? -24 : 0, force: menuOpen }));
+  requestAnimationFrame(() => lenis?.scrollTo(u.hash ? to : 0, { force: menuOpen }));
   if (u.hash) { to.tabIndex = -1; to.focus({ preventScroll: true }); }
 }, true);
 
@@ -294,9 +330,10 @@ const MORPH = 'photo';
 let morphing = false;
 
 document.addEventListener('astro:before-preparation', (e) => {
+  document.documentElement.classList.add('moving');
   // a clicked photo becomes the photo at the top of the next page
   const link = (e as unknown as { sourceElement?: Element }).sourceElement;
-  const box = link?.closest('.pc, .exp__slide, .card, .srv li');
+  const box = link?.closest('.pc, .exp__slide, .card, .srv li, .pair .pic');
   const img = box?.querySelector<HTMLElement>('img');
   if (img && !reduce) img.style.viewTransitionName = MORPH;
 });
@@ -306,15 +343,17 @@ document.addEventListener('astro:before-swap', (e) => {
   const to = next.querySelector<HTMLElement>('[data-morph]');
   morphing = !!from && !!to && 'startViewTransition' in document;
   if (morphing) to!.style.viewTransitionName = MORPH;
-  next.documentElement.className = reduce ? 'js' : 'js anim';
+  next.documentElement.className = `js moving${reduce ? '' : ' anim'}`;
   life.abort(); stopMotion(); lenis?.destroy(); lenis = null; lockScroll(false);
+  const settle = () => document.documentElement.classList.remove('moving');
+  if (e.viewTransition) e.viewTransition.finished.finally(settle); else settle();
   e.viewTransition?.finished.finally(() => { $('[data-morph]')?.style.removeProperty('view-transition-name'); });
 });
 document.addEventListener('astro:page-load', () => {
   (window as unknown as { __aurora: boolean }).__aurora = true;
   life = new AbortController();
   if (!reduce) lenis = new Lenis({ lerp: 0.1 });
-  hero(); menu(); expertise(); cards(); awards(); filter(); form(); scrollbar();
+  header(); hero(); menu(); expertise(); cards(); awards(); filter(); form(); scrollbar();
   if (lenis) motion(lenis, morphing);
   morphing = false;
 });

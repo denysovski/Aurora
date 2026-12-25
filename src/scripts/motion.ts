@@ -48,6 +48,8 @@ async function preload() {
   await to(1, 0.35, 'power2.inOut');
 }
 
+const BAR = '.hdr__logo, .hdr__nav ul, .hdr__cta, .hdr__burger';
+
 function load(morph: boolean, first: boolean) {
   const hero = one('.hero'), title = one('.hero__title');
   const tl = gsap.timeline({ defaults: { duration: 1.2 } });
@@ -66,12 +68,13 @@ function load(morph: boolean, first: boolean) {
   }
   if (first) tl.to('.ld i', { x: (i) => (i % 2 ? 46 : -46), y: (i) => (i > 1 ? 46 : -46), opacity: 0, duration: 0.7, ease: 'power3.in' }, 0)
     .add(() => document.documentElement.classList.remove('load'), 0.72);
-  tl.fromTo('.hdr > *', { y: -28, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, clearProps: 'transform,opacity' }, t + 0.1)
-    .add(() => { if (title) lines(title, { duration: 1.35, stagger: 0.11 }); }, t)
+  // glass elements fade themselves, never through a parent: a half-transparent parent switches their blur off until it ends
+  if (first) tl.fromTo(BAR, { y: -28, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, clearProps: 'transform,opacity' }, t + 0.1);
+  tl.add(() => { if (title) lines(title, { duration: 1.35, stagger: 0.11 }); }, t)
     .fromTo('.rise', { y: 26, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, clearProps: 'transform,opacity' }, t + 0.3)
-    .fromTo('.hero__tags li', { y: 26, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06, clearProps: 'transform,opacity' }, t + 0.4)
+    .fromTo('.hero__tags a', { y: 26, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06, clearProps: 'transform,opacity' }, t + 0.4)
     .fromTo('.hero__progress', { opacity: 0 }, { opacity: 1, clearProps: 'opacity' }, t + 0.5)
-    .fromTo('.hero__thumbs', { x: 90, opacity: 0 }, { x: 0, opacity: 1, clearProps: 'transform,opacity' }, t + 0.45);
+    .fromTo('.hero__thumbs .thumb', { x: 90, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.1, clearProps: 'transform,opacity' }, t + 0.45);
 }
 
 function scroll() {
@@ -137,7 +140,8 @@ export function motion(lenis: Lenis, morph = false) {
 
   // take over the hidden start state from the stylesheet, then play once the font is in
   const c = (ctx = gsap.context(() => {
-    gsap.set('.rv, .rise, .pic, .hdr > *, .hero__title, .hero__tags li, .hero__progress, .hero__thumbs', { opacity: 0 });
+    gsap.set('.rv, .rise, .pic, .hero__title, .hero__tags a, .hero__progress, .hero__thumbs .thumb', { opacity: 0 });
+    if (document.documentElement.classList.contains('load')) gsap.set(BAR, { opacity: 0 });
     if (one('.hero') && !morph) gsap.set('.hero', { clipPath: 'inset(7% 5% 7% 5% round 28px)' });
   }));
   document.documentElement.classList.remove('anim');

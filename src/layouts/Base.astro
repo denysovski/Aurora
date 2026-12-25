@@ -3,6 +3,7 @@ import '@fontsource-variable/manrope';
 import '../styles/global.css';
 import '../styles/pages.css';
 import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
 import Loader from '../components/Loader.astro';
 import Menu from '../components/Menu.astro';
 import heroImg from '../assets/photos/hero.jpg';
@@ -46,6 +47,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
     <Loader />
+    <Header />
     <slot />
     <Menu />
     <div class="scrollbar" aria-hidden="true"><div class="scrollbar__thumb"></div></div>

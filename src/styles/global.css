@@ -15,6 +15,9 @@
   /* frame */
   --pad: clamp(16px, 3.06vw, 44px);        /* 44 at 1440 */
   --max: 2560px;
+  --hero-x: clamp(20px, 3.34vw, 86px);     /* inside the photo card, shared with the bar */
+  --hero-y: clamp(20px, 3.9vw, 100px);
+  --hdr-h: 3.5rem;
   --r-lg: 1rem;
   --r-md: 0.75rem;
 
@@ -37,7 +40,7 @@
 /* above the 1440 px design the page keeps filling the screen, fixed sizes grow at half speed */
 @media (min-width: 1441px) { html { font-size: calc(50% + 0.5556vw); } }
 @media (min-width: 2560px) { html { font-size: 22.2px; } }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 6rem; }
 html.has-own-scroll { scrollbar-width: none; }
 html.has-own-scroll::-webkit-scrollbar { display: none; }
 body {
@@ -87,15 +90,27 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .cta:active .cta__pill, .cta:active .cta__dot { transform: scale(0.98); }
 
 /* start state for the load and scroll motion (src/scripts/motion.ts); .anim is only set when motion is allowed */
-html.anim :is(.rv, .rise, .pic, .hdr > *, .hero__title, .hero__tags li, .hero__progress, .hero__thumbs) { opacity: 0; }
+html.anim :is(.rv, .rise, .pic, .hero__title, .hero__tags a, .hero__progress, .hero__thumbs .thumb) { opacity: 0; }
 html.anim .hero { clip-path: inset(7% 5% 7% 5% round 28px); }
 html.load { overflow: hidden; }
 html.load body > :not(.ld) { visibility: hidden; }
+.hdr-space { grid-column: 1 / -1; height: var(--hdr-h); }
+
+/* photos answer the pointer with a white frame, in and out */
+.frame { position: relative; }
+.frame::before { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; border: 2px solid #fff; opacity: 0; pointer-events: none; transition: opacity .5s var(--ease); }
+:is(a, .card):is(:hover, :focus-visible) .frame::before, .frame:is(:hover, :focus-visible)::before { opacity: 1; }
+
 /* moving between pages: the old page lifts away, a clicked photo grows into the next one */
 @keyframes page-out { to { opacity: 0; transform: translateY(-24px); } }
 @keyframes page-in { from { opacity: 0; } }
 ::view-transition-old(root) { animation: page-out .38s cubic-bezier(.5, 0, .75, 0) both !important; }
 ::view-transition-new(root) { animation: page-in .45s .24s var(--ease) both !important; }
+/* the name is on only while pages change (site.ts): it would switch the bar's blur off */
+html.moving .hdr { view-transition-name: hdr; }
+::view-transition-group(hdr) { z-index: 2; }
+::view-transition-old(hdr) { display: none; }
+::view-transition-new(hdr) { animation: none !important; }
 ::view-transition-group(photo) { animation-duration: .85s; animation-timing-function: cubic-bezier(.77, 0, .175, 1); z-index: 1; }
 ::view-transition-old(photo), ::view-transition-new(photo) { height: 100%; width: 100%; object-fit: cover; overflow: clip; border-radius: 16px; }
 /* room for descenders inside the line masks */

@@ -19,7 +19,7 @@ import { link } from '../links';
 
   <ul class="cards rv" data-cards>
     {works.map((w, i) => (
-      <li class:list={['card', { 'is-on': i === 0 }]} data-card={i}>
+      <li class:list={['card frame', { 'is-on': i === 0 }]} data-card={i}>
         <Image class="card__img" style={w.pos ? `object-position:${w.pos}` : undefined} src={w.img} alt={w.alt} widths={[400, 700, 1000, 1300]} sizes="(min-width: 901px) 46vw, 92vw" loading="lazy" />
         <ul class="card__tags" aria-label="Tags">{w.tags.map((t) => <li>{t}</li>)}</ul>
         <div class="card__body">
@@ -46,19 +46,19 @@ import { link } from '../links';
   .cards { --g: 1.25rem; display: flex; gap: var(--g); margin-top: clamp(40px, 4vw, 102.4px); height: clamp(460px, 45.6vw, 1167.36px); }
   .card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-lg); flex: 1 1 0; min-width: 0; transition: flex-grow .8s var(--ease); background: #2a2a27; }
   .card.is-on { flex-grow: 1.86; }
-  .card__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-  .card:hover .card__img { transform: scale(1.03); }
+  .card__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
   .card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%); }
-  .card__tags { position: absolute; top: 1.75rem; right: 1.75rem; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 18.125rem; opacity: 0; transform: translateY(-8px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
-  .card__tags li { height: 2.25rem; display: inline-flex; align-items: center; padding: 0 1rem; border-radius: 999px; font-size: 0.8125rem; color: rgba(255,255,255,.92); background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.32); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); white-space: nowrap; }
-  .card.is-on .card__tags { opacity: 1; transform: none; transition-delay: .25s; }
-  .card__body { position: absolute; left: 1.75rem; right: 1.75rem; bottom: 1.75rem; display: grid; }
+  .card__tags { position: absolute; top: 1.75rem; right: 1.75rem; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 18.125rem; }
+  .card__tags li { height: 2.25rem; display: inline-flex; align-items: center; padding: 0 1rem; border-radius: 999px; font-size: 0.8125rem; color: rgba(255,255,255,.92); background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.32); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); white-space: nowrap; opacity: 0; transform: translateY(-8px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+  .card.is-on .card__tags li { opacity: 1; transform: none; transition-delay: .25s; }
+  .card__body { position: absolute; inset: 0; padding: 1.75rem; display: grid; align-content: end; }
   .card__title { font-size: var(--t-card); line-height: 1.3; font-weight: 600; letter-spacing: -0.015em; max-width: 19em; }
   .card__text { max-height: 0; font-size: 0.8125rem; line-height: 1.55; color: rgba(255,255,255,.7); max-width: 34em; opacity: 0; transition: max-height .6s var(--ease), opacity .4s var(--ease), margin .6s var(--ease); margin-top: 0; overflow: hidden; }
   .card.is-on .card__text { max-height: 6.4em; opacity: 1; margin-top: 8px; transition-delay: 0s, .2s, 0s; }
   .card__btn { margin-top: 1.5rem; height: 3.5rem; display: flex; align-items: center; justify-content: space-between; padding: 0 1.75rem 0 2rem; border-radius: 999px; font-size: clamp(13px, 1.05vw, 26.88px); font-weight: 600; letter-spacing: -0.005em; text-transform: uppercase; color: #fff; border: 1px solid rgba(255,255,255,.55); transition: background .4s var(--ease), color .4s var(--ease), border-color .4s; }
   .card__btn :global(svg) { width: 1.125rem; height: 1.125rem; transition: transform .4s var(--ease); }
   .card.is-on .card__btn { background: #fff; color: var(--bg); border-color: #fff; }
+  .card__btn::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-lg); } /* the whole photo opens the project */
   .card__btn:hover :global(svg) { transform: translateX(4px); }
 
   @media (max-width: 1100px) {
@@ -67,14 +67,14 @@ import { link } from '../links';
   @media (max-width: 900px) {
     .cards { flex-direction: column; height: auto; }
     .card, .card.is-on { flex: none; height: clamp(420px, 110vw, 620px); }
-    .card__tags, .card__text { opacity: 1; transform: none; }
+    .card__tags li, .card__text { opacity: 1; transform: none; }
     .card__text { max-height: none; margin-top: 8px; }
   }
   @media (max-width: 600px) {
     .card, .card.is-on { height: clamp(380px, 128vw, 560px); }
     .card__tags { top: 16px; right: 16px; left: 16px; max-width: none; }
     .card__tags li { height: 30px; padding: 0 12px; font-size: 12px; }
-    .card__body { left: 18px; right: 18px; bottom: 18px; }
+    .card__body { padding: 18px; }
     .card__btn { height: 50px; padding: 0 20px 0 24px; }
   }
 

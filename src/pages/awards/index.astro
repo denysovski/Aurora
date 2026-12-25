@@ -7,7 +7,7 @@ import { awards } from '../../data';
   <section class="wrap aws" aria-label="Awards">
     {awards.map((a) => (
       <article class="awx" id={`y${a.year}`}>
-        <div class="awx__img pic"><Image src={a.img} alt={a.alt} widths={[480, 900, 1400]} sizes="(min-width: 901px) 56vw, 92vw" /></div>
+        <div class="awx__img pic frame"><Image src={a.img} alt={a.alt} widths={[480, 900, 1400]} sizes="(min-width: 901px) 56vw, 92vw" /></div>
         <div class="awx__txt">
           <p class="awx__year rv">{a.year}</p>
           <h2 class="sec__h rv">{a.name}</h2>
@@ -19,7 +19,7 @@ import { awards } from '../../data';
 </Page>
 <style>
   .aws { display: grid; gap: clamp(64px, 7.5vw, 190px); padding-top: clamp(40px, 4.6vw, 118px); }
-  .awx { display: grid; grid-template-columns: 58.4% minmax(0, 1fr); gap: clamp(24px, 3.6vw, 92px); align-items: end; scroll-margin-top: 24px; }
+  .awx { display: grid; grid-template-columns: 58.4% minmax(0, 1fr); gap: clamp(24px, 3.6vw, 92px); align-items: end; scroll-margin-top: 0; }
   .awx:nth-child(even) { grid-template-columns: minmax(0, 1fr) 58.4%; }
   .awx:nth-child(even) .awx__img { order: 2; }
   .awx__img { aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r-lg); }
