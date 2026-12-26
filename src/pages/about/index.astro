@@ -14,6 +14,11 @@ const values = [
   { t: 'Leave the land alone', d: 'The old paths stay open, the grass keeps growing and the house takes only the space it needs.' },
   { t: 'Made to last', d: 'Simple shapes and honest timber, built for wind and salt, so the house gets better with age.' },
 ];
+const people = [
+  { n: '20+', t: 'Administration', d: 'Contracts, permits and calendars. They keep every project moving and pick up when you call.', open: 2 },
+  { n: '45+', t: 'Architects', d: 'They walk the land first and draw second. Each house has one architect from the sketch to the keys.', open: 5 },
+  { n: '150+', t: 'Engineers', d: 'Structure, energy, water and timber. They make sure the house stands in a storm and runs without the grid.', open: 9 },
+];
 ---
 <Page name="About our remote houses" description="AURORA builds timber houses in remote places near the ocean, for people who want silence and open land. How we work and what we care about."
   hero={{ title: 'We go where the road ends, then we build', img: hero, alt: 'A small timber house alone in wide green dunes with a forest and the sea behind it' }}>
@@ -32,6 +37,17 @@ const values = [
     <h2 class="sec__h rv" id="val-h">What we hold on to</h2>
     <ul class="vals">{values.map((v) => <li class="rv"><h3>{v.t}</h3><p>{v.d}</p></li>)}</ul>
   </section>
+  <section class="sec wrap" aria-labelledby="ppl-h">
+    <h2 class="sec__h rv" id="ppl-h">The people behind the houses</h2>
+    <ul class="ppl">{people.map((p) => (
+      <li class="rv">
+        <p class="ppl__n">{p.n}</p>
+        <div class="ppl__txt"><h3>{p.t}</h3><p>{p.d}</p></div>
+        <p class="ppl__open"><span>Open positions</span><b>{p.open}</b></p>
+      </li>
+    ))}</ul>
+    <Cta class="rv ppl__cta" href={`${link('contact/')}?type=collaboration`} label="Work with us" />
+  </section>
   <Steps />
 </Page>
 <style>
@@ -41,5 +57,15 @@ const values = [
   .vals li { display: grid; grid-template-columns: minmax(0, 1fr) 52.5%; gap: 0.75rem 2.5rem; padding: clamp(22px, 2.2vw, 56px) 0; border-top: 1px solid var(--line); }
   .vals h3 { font-size: var(--t-row); font-weight: 500; letter-spacing: -0.02em; }
   .vals p { color: var(--ink-2); font-size: clamp(16px, 1.2vw, 24px); max-width: 34em; }
+  .ppl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .ppl li { display: grid; grid-template-rows: auto 1fr auto; padding: clamp(22px, 2.2vw, 56px); border-radius: var(--r-lg); background: var(--surface); }
+  .ppl__n { font-size: clamp(56px, 7.4vw, 190px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; }
+  .ppl__txt { margin-top: clamp(40px, 6vw, 154px); }
+  .ppl h3 { font-size: var(--t-row); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; }
+  .ppl__txt p { margin-top: 0.6rem; max-width: 30em; color: var(--ink-2); font-size: clamp(16px, 1.1vw, 22px); line-height: 1.6; }
+  .ppl__open { display: flex; justify-content: space-between; align-items: baseline; margin-top: clamp(24px, 2.4vw, 60px); padding-top: 1.1rem; border-top: 1px solid rgba(255,255,255,.2); font-size: clamp(16px, 1.25vw, 26px); color: var(--ink-2); }
+  .ppl__open b { font-weight: 500; color: var(--ink); }
+  .ppl + :global(.ppl__cta) { margin-top: clamp(28px, 3vw, 76px); }
+  @media (max-width: 900px) { .ppl { grid-template-columns: 1fr; } .ppl__txt { margin-top: 28px; } }
   @media (max-width: 900px) { .pair, .vals li { grid-template-columns: 1fr; } .pair .pic { display: block; height: 72vw; } }
 </style>

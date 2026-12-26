@@ -286,17 +286,61 @@ function filter() {
   const idle = setTimeout(() => btns.forEach((b) => warm(photos(b.dataset.f!).slice(0, 3))), 1800);
   life.signal.addEventListener('abort', () => clearTimeout(idle));
   btns.forEach((b) => ['pointerenter', 'focus'].forEach((n) => b.addEventListener(n, () => warm(photos(b.dataset.f!)))));
-  btns.forEach((b) => b.addEventListener('click', () => {
-    const f = b.dataset.f!;
+  const grid = $('[data-loose]', root)!, says = $$('[data-say]', root);
+  let turn = 0, now = 'all';
+  btns.forEach((b) => b.addEventListener('click', async () => {
+    const f = b.dataset.f!; if (f === now) return;
+    now = f; const mine = ++turn;
     btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    items.forEach((it) => { it.hidden = f !== 'all' && it.dataset.cat !== f; });
-    const shown = items.filter((it) => !it.hidden);
-    // the shapes start again from the first one, so any selection keeps the rhythm of the grid
-    shown.forEach((it, i) => { it.dataset.l = String((i % 6) + 1); });
-    $$('[data-say]', root).forEach((x) => { x.hidden = f !== 'all'; });
-    status.textContent = `${shown.length} projects shown`;
-    document.dispatchEvent(new CustomEvent('aurora:list', { detail: shown }));
+    const next = items.filter((it) => f === 'all' || it.dataset.cat === f);
+    status.textContent = `${next.length} projects shown`;
+    const ready = Promise.race([Promise.all(next.slice(0, 3).map((it) => { const im = $<HTMLImageElement>('img', it)!; im.loading = 'eager'; return im.decode().catch(() => {}); })), new Promise((r) => setTimeout(r, 900))]);
+    // the old selection dissolves as a whole, the page changes while nothing is visible
+    if (!reduce) {
+      const o = Number(getComputedStyle(grid).opacity); grid.getAnimations().forEach((a) => a.cancel());
+      await grid.animate([{ opacity: o }, { opacity: 0 }], { duration: 380 * o + 1, easing: 'cubic-bezier(.4, 0, .6, 1)', fill: 'forwards' }).finished.catch(() => {});
+    }
+    await ready; if (mine !== turn) return;
+    items.forEach((it) => { it.hidden = !next.includes(it); });
+    next.forEach((it, i) => { it.dataset.l = String((i % 6) + 1); it.getAnimations({ subtree: true }).forEach((a) => a.cancel()); });
+    says.forEach((x) => { x.hidden = f !== 'all'; });
+    grid.dataset.g = f;
+    document.dispatchEvent(new CustomEvent('aurora:list', { detail: next }));
+    grid.getAnimations().forEach((a) => a.cancel());
+    if (reduce) return;
+    // and the new one develops in place, photo by photo; nothing travels
+    next.slice(0, 8).forEach((it, i) => {
+      it.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: i * 110, easing: 'cubic-bezier(.4, 0, .3, 1)', fill: 'backwards' });
+      $('img', it)?.animate([{ transform: 'scale(1.06)' }, { transform: 'none' }], { duration: 1500, delay: i * 110, easing: 'cubic-bezier(.2, .6, .2, 1)', fill: 'backwards' });
+    });
   }));
+}
+
+/* ---------- questions: the answer unrolls and rolls up again, one open at a time ---------- */
+function questions() {
+  const root = $('[data-faq]'); if (!root || reduce) return;
+  const all = $$<HTMLDetailsElement>('details', root);
+  const runs = new Map<HTMLElement, Animation[]>();
+  const set = (d: HTMLDetailsElement, on: boolean) => {
+    if (on === (d.open && !d.classList.contains('is-closing'))) return;
+    const box = $('.fq__a', d)!, text = box.firstElementChild as HTMLElement;
+    // starts from what is on screen, so a quick second click turns the movement round
+    const h0 = d.open ? box.getBoundingClientRect().height : 0, o0 = d.open ? Number(getComputedStyle(text).opacity) : 0;
+    runs.get(box)?.forEach((a) => a.cancel());
+    d.classList.toggle('is-closing', !on); if (on) d.open = true;
+    const h1 = on ? box.offsetHeight : 0, t = { duration: 600, easing: 'cubic-bezier(.5, 0, .15, 1)', fill: 'forwards' as const };
+    const a = box.animate([{ height: `${h0}px` }, { height: `${h1}px` }], t);
+    const b = text.animate([{ opacity: o0 }, { opacity: on ? 1 : 0 }], { ...t, duration: on ? 520 : 300, delay: on ? 120 : 0, easing: 'ease-out', fill: 'both' });
+    runs.set(box, [a, b]);
+    a.finished.then(() => { if (!on) { d.open = false; d.classList.remove('is-closing'); } a.cancel(); b.finished.then(() => b.cancel()).catch(() => {}); }).catch(() => {});
+  };
+  all.forEach((d) => {
+    d.removeAttribute('name');
+    $('summary', d)!.addEventListener('click', (e) => {
+      e.preventDefault(); const on = !d.open || d.classList.contains('is-closing');
+      all.forEach((x) => { if (x !== d) set(x, false); }); set(d, on);
+    });
+  });
 }
 
 /* ---------- contact: one question, then a short form for the answer; the text goes to the visitor's e-mail app ---------- */
@@ -304,26 +348,37 @@ function onboarding() {
   const root = $('[data-ob]'); if (!root) return;
   const start = $('[data-ob-start]', root)!, forms = $$<HTMLFormElement>('[data-ob-form]', root);
   let now: HTMLElement = start, busy: Animation[] = [];
-  /** The next step dissolves in while the card glides to its new height. */
-  const show = (next: HTMLElement, instant = false) => {
-    if (next === now) return;
-    const last = now; now = next;
-    busy.forEach((a) => a.finish()); busy = [];
-    closeMenus();
-    const h0 = root.offsetHeight;
-    last.hidden = true; next.hidden = false;
-    if (!instant) $<HTMLElement>('[data-ob-focus]', next)?.focus({ preventScroll: true });
-    if (instant || reduce) return;
-    const h1 = root.offsetHeight;
+  let step = 0;
+  /** Any change inside the card: it stretches to its new height, and the rest of the page moves along with it. */
+  const stretch = (change: () => void) => {
+    const h0 = root.getBoundingClientRect().height;
+    busy.forEach((a) => a.cancel()); busy = [];
+    change();
+    const h1 = root.offsetHeight; if (reduce || Math.abs(h1 - h0) < 1) { root.style.overflow = ''; return; }
     root.style.overflow = 'clip';
-    const box = root.animate([{ height: `${h0}px` }, { height: `${h1}px` }], { duration: 620, easing: 'cubic-bezier(.65, 0, .2, 1)' });
+    const box = root.animate([{ height: `${h0}px` }, { height: `${h1}px` }], { duration: Math.min(800, 420 + Math.abs(h1 - h0) * 0.6), easing: 'cubic-bezier(.5, 0, .15, 1)' });
     box.finished.then(() => { root.style.overflow = ''; }).catch(() => {});
-    busy = [box, ...Array.from(next.children).map((el, i) => el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 120 + i * 45, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' }))];
+    busy = [box];
+  };
+  const rise = (els: Element[], from = 0) => { if (!reduce) els.forEach((el, i) => busy.push(el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: from + i * 45, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' }))); };
+  /** The step on screen fades first, then the card stretches while the next one rises in. */
+  const show = async (next: HTMLElement, instant = false, focus = $<HTMLElement>('[data-ob-focus]', next)) => {
+    if (next === now) return;
+    const last = now, mine = ++step; now = next; closeMenus();
+    if (!instant && !reduce) {
+      const out = last.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-in', fill: 'forwards' });
+      await out.finished.catch(() => {}); out.cancel();
+      if (mine !== step) { last.hidden = true; return; }
+    }
+    const change = () => { [start, ...forms].forEach((x) => { x.hidden = x !== next; }); };
+    if (instant) { change(); return; }
+    stretch(change); rise(Array.from(next.children), 60);
+    focus?.focus({ preventScroll: true });
   };
   const open = (id: string, instant = false) => { const f = forms.find((x) => x.dataset.obForm === id); if (f) show(f, instant); };
   $$<HTMLButtonElement>('[data-ob-go]', root).forEach((b) => b.addEventListener('click', () => open(b.dataset.obGo!)));
   $$('[data-ob-back]', root).forEach((b) => b.addEventListener('click', () => {
-    const id = now.dataset.obForm; show(start); $<HTMLElement>(`[data-ob-go="${id}"]`, start)?.focus({ preventScroll: true });
+    show(start, false, $<HTMLElement>(`[data-ob-go="${now.dataset.obForm}"]`, start));
   }));
 
   /* the list of country codes, one copy shared by every phone field */
@@ -401,9 +456,8 @@ function onboarding() {
     const set = (v: string) => parts.forEach((p) => {
       const on = p.dataset.wayPart === v; p.hidden = !on;
       $$<HTMLInputElement>('input, textarea, button', p).forEach((x) => { x.disabled = !on; });
-      if (on && !reduce) p.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2, .7, .2, 1)' });
     });
-    $$<HTMLInputElement>('[name="way"]', box).forEach((r) => r.addEventListener('change', () => { closeMenus(); set(r.dataset.v!); }));
+    $$<HTMLInputElement>('[name="way"]', box).forEach((r) => r.addEventListener('change', () => { closeMenus(); stretch(() => set(r.dataset.v!)); rise(Array.from(parts.find((p) => !p.hidden)!.children), 40); }));
     set('email');
   });
 
@@ -415,10 +469,11 @@ function onboarding() {
     return !bad;
   };
   forms.forEach((f) => {
-    f.addEventListener('input', (e) => { const el = e.target as HTMLInputElement; if (el.getAttribute('aria-invalid')) check(el); });
+    f.addEventListener('input', (e) => { const el = e.target as HTMLInputElement; if (el.getAttribute('aria-invalid') && el.value.trim() && el.validity.valid) stretch(() => { check(el); }); });
     f.addEventListener('submit', (e) => {
       e.preventDefault();
-      const bad = $$<HTMLInputElement>('[required]:not(:disabled)', f).filter((el) => !check(el));
+      let bad: HTMLInputElement[] = [];
+      stretch(() => { bad = $$<HTMLInputElement>('[required]:not(:disabled)', f).filter((el) => !check(el)); });
       if (bad.length) { bad[0].focus(); return; }
       const d = new FormData(f), rows: string[] = [];
       let dial = '';
@@ -539,7 +594,7 @@ document.addEventListener('astro:page-load', () => {
   (window as unknown as { __aurora: boolean }).__aurora = true;
   life = new AbortController();
   if (!reduce) lenis = new Lenis({ lerp: 0.1 });
-  header(); hero(); menu(); expertise(); cards(); awards(); filter(); onboarding(); scrollbar();
+  header(); hero(); menu(); expertise(); cards(); awards(); filter(); onboarding(); questions(); scrollbar();
   if (lenis) motion(lenis, flight);
   morphing = false; flight = null;
 });

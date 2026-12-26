@@ -34,9 +34,9 @@ const { title, text, img, alt = '', pos, back, tall = false } = Astro.props;
   .ph__txt { align-self: end; display: grid; justify-items: start; gap: clamp(16px, 1.8vw, 40px); }
   .ph__title { max-width: 13em; font-size: clamp(36px, min(5vw, 9.4svh), 128px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
   .ph__text { max-width: 36em; font-size: clamp(16px, 1.25vw, 26px); line-height: 1.55; color: rgba(255,255,255,.82); }
-  .ph__back { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; font-size: 0.9375rem; font-weight: 500; color: rgba(255,255,255,.88); }
-  .ph__back :global(svg) { width: 1rem; height: 1rem; transition: transform .35s var(--ease); }
-  .ph__back:hover :global(svg) { transform: translateX(-4px); }
+  .ph__back { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; font-size: 0.9375rem; font-weight: 500; color: rgba(255,255,255,.72); transition: color .45s cubic-bezier(.4, 0, .2, 1); }
+  .ph__back :global(svg) { width: 1rem; height: 1rem; }
+  .ph__back:is(:hover, :focus-visible) { color: #fff; }
   /* text pages: the title lines up with the content below */
   .ph:not(.ph--img) .ph__txt { margin-inline: calc(-1 * var(--hero-x)); }
   @media (max-width: 360px) { .ph__title { font-size: 31px; } }

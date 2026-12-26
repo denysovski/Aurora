@@ -63,7 +63,7 @@ const isHere = (h: string) => (h === '' ? here === link() : here.startsWith(link
   .hdr.is-compact .hdr__burger { background-color: transparent; border-color: transparent; }
 
   /* first visit: hidden under the loader, then faded in. No inline styles, so a quick click can never leave the bar empty */
-  :global(html.intro) .hdr::before, :global(html.intro) .hdr :is(.hdr__logo, .hdr__nav ul, .hdr__burger), :global(html.intro) .hdr :global(.hdr__cta) { animation: hdr-in 1s .7s cubic-bezier(.37, 0, .63, 1) backwards; }
+  :global(html.intro) .hdr::before, :global(html.intro) .hdr :is(.hdr__logo, .hdr__nav ul, .hdr__burger), :global(html.intro) .hdr :global(.hdr__cta) { animation: hdr-in .9s var(--hdr-d, .45s) cubic-bezier(.37, 0, .63, 1) backwards; }
   @keyframes hdr-in { from { opacity: 0; } }
 
   @media (max-width: 1100px) {

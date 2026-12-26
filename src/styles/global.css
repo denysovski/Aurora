@@ -58,6 +58,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 ::selection { background: #fff; color: var(--bg); }
 :focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 999px; }
 
+/* no blinking text cursor on the page (browsers draw one with caret browsing, F7); fields keep theirs */
+html { caret-color: transparent; }
+input, textarea { caret-color: #fff; }
 .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip { position: fixed; left: 1rem; top: -60px; z-index: 100; background: #fff; color: var(--bg); padding: 10px 1rem; border-radius: 999px; font-weight: 600; transition: top .2s var(--ease); }

@@ -115,10 +115,9 @@ const note = 'Opens your e-mail app with everything filled in, ready to send.';
   .ob > .ob__form { padding: var(--p); }
   .ob__top { display: grid; gap: 0.5rem; justify-items: start; }
   .ob__top h2 { font-size: var(--t-row); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; }
-  .ob__back { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; margin: -0.75rem 0 0 -0.25rem; font-size: 0.9375rem; font-weight: 500; color: var(--ink-2); transition: color .3s; }
-  .ob__back:hover { color: #fff; }
-  .ob__back :global(svg) { width: 1rem; height: 1rem; transition: transform .35s var(--ease); }
-  .ob__back:hover :global(svg) { transform: translateX(-4px); }
+  .ob__back { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; margin: -0.75rem 0 0 -0.25rem; font-size: 0.9375rem; font-weight: 500; color: var(--ink-2); transition: color .45s cubic-bezier(.4, 0, .2, 1); }
+  .ob__back:is(:hover, :focus-visible) { color: #fff; }
+  .ob__back :global(svg) { width: 1rem; height: 1rem; }
   .ob__note { font-size: 0.9375rem; color: rgba(255,255,255,.72); }
 
   fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
