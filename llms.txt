@@ -13,9 +13,9 @@
 - [Lonely Life in the Dunes](https://denysovski.github.io/Aurora/projects/lonely-life-in-the-dunes/): Land, Dune coast
 - [A Roof between the Dunes and the Sea](https://denysovski.github.io/Aurora/projects/a-roof-between-the-dunes-and-the-sea/): Land, Dune coast
 - [Silent House in the Dune Grass](https://denysovski.github.io/Aurora/projects/silent-house-in-the-dune-grass/): Land, Dune coast
-- [Horses by the House in the Dunes](https://denysovski.github.io/Aurora/projects/horses-by-the-house-in-the-dunes/): Nature, North coast
-- [Majestic Neighbours of the North](https://denysovski.github.io/Aurora/projects/majestic-neighbours-of-the-north/): Nature, North coast
-- [The Quietest Neighbours](https://denysovski.github.io/Aurora/projects/the-quietest-neighbours/): Nature, North coast
+- [A Table at the Edge of the Dunes](https://denysovski.github.io/Aurora/projects/a-table-at-the-edge-of-the-dunes/): Nature, Dune coast
+- [A Sauna Facing the Grass](https://denysovski.github.io/Aurora/projects/a-sauna-facing-the-grass/): Nature, Dune coast
+- [Timber Shaped by the Wind](https://denysovski.github.io/Aurora/projects/timber-shaped-by-the-wind/): Nature, North coast
 - [The Veranda out of the Wind](https://denysovski.github.io/Aurora/projects/the-veranda-out-of-the-wind/): Houses, Dune coast
 - [The House from Above](https://denysovski.github.io/Aurora/projects/the-house-from-above/): Houses, Dune coast
 - [A Door of Weathered Wood](https://denysovski.github.io/Aurora/projects/a-door-of-weathered-wood/): Houses, Dune coast
@@ -23,7 +23,10 @@
 - [A Serene Silhouette under the Mountains](https://denysovski.github.io/Aurora/projects/a-serene-silhouette-under-the-mountains/): Off-grid, North coast
 - [Stones around the Fire Pit](https://denysovski.github.io/Aurora/projects/stones-around-the-fire-pit/): Off-grid, Dune coast
 - [A Living Room Open to the Dunes](https://denysovski.github.io/Aurora/projects/a-living-room-open-to-the-dunes/): Interiors, Dune coast
+- [Waking Up with the Dunes](https://denysovski.github.io/Aurora/projects/waking-up-with-the-dunes/): Interiors, Dune coast
+- [A Long Table under Dark Beams](https://denysovski.github.io/Aurora/projects/a-long-table-under-dark-beams/): Interiors, Dune coast
 - [Moments Framed by Glass Walls](https://denysovski.github.io/Aurora/projects/moments-framed-by-glass-walls/): Interiors, Dune coast
+- [A Bath with a View of the Sea](https://denysovski.github.io/Aurora/projects/a-bath-with-a-view-of-the-sea/): Interiors, Dune coast
 - [A Sofa with a View](https://denysovski.github.io/Aurora/projects/a-sofa-with-a-view/): Interiors, Dune coast
 
 ## Company
