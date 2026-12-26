@@ -3,10 +3,10 @@
 > AURORA finds land and builds timber houses in remote places near the ocean.
 
 ## Services
-- [Finding the land](https://denysovski.github.io/Aurora/services/land/): Plots by the ocean, far from the next house.
+- [Finding the land](https://denysovski.github.io/Aurora/services/land/): Plots by the ocean, checked before you fall for them.
 - [Living with nature](https://denysovski.github.io/Aurora/services/nature/): A house that leaves the land the way it found it.
-- [House building](https://denysovski.github.io/Aurora/services/houses/): Timber houses made for salt, wind and silence.
-- [Off-grid living](https://denysovski.github.io/Aurora/services/off-grid/): Power, water and heat, even where the road ends.
+- [House building](https://denysovski.github.io/Aurora/services/houses/): Timber houses made for salt, wind and long winters.
+- [Off-grid living](https://denysovski.github.io/Aurora/services/off-grid/): Power, water and heat that the house makes itself.
 - [Interiors](https://denysovski.github.io/Aurora/services/interiors/): Warm, quiet rooms that look out to the sea.
 
 ## Projects
