@@ -179,6 +179,8 @@ export function motion(lenis: Lenis, flight: Promise<unknown> | null = null) {
   const root = document.documentElement;
   // everything heavy (splitting, measuring, scroll triggers) happens while the logo is still filling
   const prepare = () => { if (ctx === c) c.add(() => { scroll(); ScrollTrigger.refresh(); }); };
+  // between pages the same work is done while the new page is still invisible, so nothing competes with the opening photo
+  if (!first) prepare();
   const ready = first ? preload(prepare) : Promise.race([Promise.all([document.fonts.ready, photo()]), wait(1200)]).then(() => flight).then(() => {});
   ready.then(() => requestAnimationFrame(() => {
     if (ctx !== c) return;
@@ -186,7 +188,6 @@ export function motion(lenis: Lenis, flight: Promise<unknown> | null = null) {
       // the fade of the bar plays once and is then gone, so nothing can ever replay it and hide the links
       setTimeout(() => root.classList.remove('intro'), 1900); }
     c.add(() => { load(morph, first); });
-    if (!first) prepare();
     lenis.start();
   }));
 

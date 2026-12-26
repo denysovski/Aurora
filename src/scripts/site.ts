@@ -28,7 +28,7 @@ function hero() {
     root.classList.add('is-ready');
     // the other photos are decoded ahead, so a change never has to wait for one
     imgs.slice(1).forEach((im) => { im.loading = 'eager'; im.decode().catch(() => {}); });
-  }, 1500));
+  }, 3200));
   const deck = $('[data-hero-thumbs]', root)!;
   let cur = 0, start = performance.now(), raf = 0, hiddenAt = 0, shown = 0, from = 0;
 
@@ -494,7 +494,7 @@ let flight: Promise<unknown> | null = null;
 type Prepare = Event & { sourceElement?: Element; to: URL; newDocument: Document; loader: () => Promise<void> };
 /** Downloads the photo at the top of the next page, so it is there when the clicked one starts to grow. */
 const fetchPhoto = (next: Document) => {
-  const s = next.querySelector<HTMLSourceElement>('.ph__media source'); if (!s) return;
+  const s = Array.from(next.querySelectorAll<HTMLSourceElement>('.hero__media picture:first-of-type source')).find((x) => !x.media || matchMedia(x.media).matches); if (!s) return;
   const im = new Image(); im.sizes = s.sizes; im.srcset = s.srcset;
   return Promise.race([im.decode().catch(() => {}), new Promise((r) => setTimeout(r, 900))]);
 };
@@ -514,7 +514,7 @@ document.addEventListener('astro:before-preparation', (ev) => {
   // every other link: only the content leaves, the bar above it stays live and untouched
   const load = e.loader;
   const out = $$('#main, .contact-wrap').map((el) => el.animate({ opacity: [1, 0] }, { duration: 240, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {}));
-  e.loader = async () => { await Promise.all([load(), ...out]); };
+  e.loader = async () => { await Promise.all([load().then(() => fetchPhoto(e.newDocument)), ...out]); };
 });
 document.addEventListener('astro:before-swap', (e) => {
   const next = e.newDocument;
