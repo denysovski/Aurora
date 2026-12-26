@@ -6,14 +6,14 @@ interface Props { img: ImageMetadata; tall: ImageMetadata; alt: string; first?: 
 const { img, tall, alt, first = false, class: cls, ...rest } = Astro.props;
 const set = async (src: ImageMetadata, widths: number[], format: 'avif' | 'webp', quality: number) =>
   (await Promise.all(widths.map(async (w) => `${(await getImage({ src, width: w, format, quality })).src} ${w}w`))).join(', ');
-const wide = [960, 1440, 1920, 2560], narrow = [480, 720, 960];
-const phone = '(max-width: 600px)', sizes = '(min-width: 2560px) 2472px, 100vw', phoneSizes = '130vw';
+const wide = [800, 1200, 1800, 2560], narrow = [480, 720, 960];
+const phone = '(max-width: 600px)', sizes = '(min-width: 2560px) 2472px, 100vw', phoneSizes = '145vw';
 const fallback = await getImage({ src: img, width: 1440, format: 'webp', quality: 74 });
 ---
 <picture>
-  <source media={phone} type="image/avif" srcset={await set(tall, narrow, 'avif', 58)} sizes={phoneSizes} />
+  <source media={phone} type="image/avif" srcset={await set(tall, narrow, 'avif', 60)} sizes={phoneSizes} />
   <source media={phone} type="image/webp" srcset={await set(tall, narrow, 'webp', 74)} sizes={phoneSizes} />
-  <source type="image/avif" srcset={await set(img, wide, 'avif', 58)} sizes={sizes} />
+  <source type="image/avif" srcset={await set(img, wide, 'avif', 60)} sizes={sizes} />
   <source type="image/webp" srcset={await set(img, wide, 'webp', 74)} sizes={sizes} />
   <img class={cls as string} src={fallback.src} alt={alt} width={img.width} height={img.height} loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : 'low'} decoding="async" {...rest} />
 </picture>

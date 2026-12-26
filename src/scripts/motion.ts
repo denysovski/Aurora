@@ -84,7 +84,8 @@ function load(morph: boolean, first: boolean) {
     }
     hero.style.clipPath = '';
     play(hero, [{ clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 16px)' }], first ? 1300 : 1200, first ? 'cubic-bezier(.6, .02, .1, 1)' : 'cubic-bezier(.77, 0, .1, 1)');
-    play(one('.hero__media'), [{ transform: 'scale(1.12)' }, { transform: 'scale(1)' }], 1600, 'cubic-bezier(.2, .7, .2, 1)');
+    // `scale`, not `transform`: the scroll moves the same photo with a transform, so both add up and scrolling early never makes it jump
+    play(one('.hero__media'), [{ scale: 1.12 }, { scale: 1 }], 1600, 'cubic-bezier(.2, .7, .2, 1)');
   }
   if (first) {
     all('.ld i').forEach((el, i) => play(el, [{ transform: 'none', opacity: 1 }, { transform: `translate(${i % 2 ? 40 : -40}px, ${i > 1 ? 40 : -40}px)`, opacity: 0 }], 520, 'cubic-bezier(.5, 0, .6, 1)')
@@ -93,6 +94,8 @@ function load(morph: boolean, first: boolean) {
   // Glass only fades, each piece by itself. Moving it makes the browser blur a new area every frame, which shimmers,
   // and a half-transparent parent would switch the blur off until the end.
   const glass = { opacity: 1, duration: 1.3, ease: 'sine.inOut', clearProps: 'opacity' };
+  // the photo lands bright and then darkens behind the words
+  if (morph) gsap.to('.ph__shade', { opacity: 1, duration: 0.9, ease: 'sine.out', clearProps: 'opacity' });
   tl.add(() => { if (title) lines(title, { duration: 1.35, stagger: 0.11 }); }, t)
     .fromTo('.rise', { y: 26, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, clearProps: 'transform,opacity' }, t + 0.3)
     .fromTo('.hero__tags a', { opacity: 0 }, { ...glass, duration: 1, stagger: 0.06 }, t + 0.35)
@@ -110,11 +113,11 @@ function scroll() {
     onEnter: (b) => gsap.fromTo(b, { y: 34, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.09, clearProps: 'transform,opacity' }),
   });
 
-  const track = one('.exp__panel:not([hidden]) .exp__track');
+  const track = one('.exp__panel.is-on .exp__track');
   if (track) {
     // only a fade: moving photos inside a row that snaps makes it jump and cuts their edges
     gsap.from(all('.exp__slide', track), { opacity: 0, duration: 1.2, ease: 'sine.inOut', stagger: 0.15, clearProps: 'opacity', scrollTrigger: enter(track) });
-    gsap.from('.exp__panel:not([hidden]) :is(.exp__caption, .exp__ctrl)', { y: 30, opacity: 0, delay: 0.35, stagger: 0.1, clearProps: 'transform,opacity', scrollTrigger: enter(track) });
+    gsap.from('.exp__panel.is-on :is(.exp__caption, .exp__ctrl)', { y: 30, opacity: 0, delay: 0.35, stagger: 0.1, clearProps: 'transform,opacity', scrollTrigger: enter(track) });
   }
 
   // portfolio cards open from the bottom edge
@@ -157,7 +160,9 @@ function scroll() {
 let ctx: gsap.Context | null = null;
 let tick: ((t: number) => void) | null = null;
 
-export function motion(lenis: Lenis, morph = false) {
+/** `flight` is the photo on its way from the page before. Everything else waits for it to land, because it covers the page. */
+export function motion(lenis: Lenis, flight: Promise<unknown> | null = null) {
+  const morph = !!flight;
   lenis.on('scroll', ScrollTrigger.update);
   tick = (t) => lenis.raf(t * 1000);
   gsap.ticker.add(tick);
@@ -166,6 +171,7 @@ export function motion(lenis: Lenis, morph = false) {
   const c = (ctx = gsap.context(() => {
     gsap.set('.rv, .rise, .pic, .hero__title, .hero__tags a, .hero__progress, .hero__thumbs .thumb:not([hidden])', { opacity: 0 });
     if (one('.hero') && !morph) gsap.set('.hero', { clipPath: 'inset(7% 5% 7% 5% round 28px)' });
+    if (morph) gsap.set('.ph__shade', { opacity: 0 });
   }));
   document.documentElement.classList.remove('anim');
   const first = document.documentElement.classList.contains('load');
@@ -173,7 +179,7 @@ export function motion(lenis: Lenis, morph = false) {
   const root = document.documentElement;
   // everything heavy (splitting, measuring, scroll triggers) happens while the logo is still filling
   const prepare = () => { if (ctx === c) c.add(() => { scroll(); ScrollTrigger.refresh(); }); };
-  const ready = first ? preload(prepare) : Promise.race([Promise.all([document.fonts.ready, photo()]), wait(1200)]).then(() => {});
+  const ready = first ? preload(prepare) : Promise.race([Promise.all([document.fonts.ready, photo()]), wait(1200)]).then(() => flight).then(() => {});
   ready.then(() => requestAnimationFrame(() => {
     if (ctx !== c) return;
     if (first) { window.scrollTo(0, 0); one('.ld')?.classList.add('is-out'); root.classList.replace('load', 'intro');

@@ -1,0 +1,31 @@
+---
+/* One project in the loose grid of the projects page. The shape comes from data-l (1 to 6), see pages/projects/index.astro. */
+import { Picture } from 'astro:assets';
+import { link } from '../links';
+import { catName, type projects } from '../data';
+import { spec } from '../specs';
+import { sizes, widths } from '../sizes';
+interface Props { p: (typeof projects)[number]; eager?: boolean }
+const { p, eager = false } = Astro.props;
+const s = spec(p.title);
+---
+<a class="pt" href={link(`projects/${p.slug}/`)}>
+  <span class="pt__media pic frame"><Picture formats={['avif']} fallbackFormat="webp" quality={60} src={p.img} alt={p.alt} widths={widths} sizes={sizes.tile} style={`object-position:${s.focus ?? '50% 50%'}`} loading={eager ? 'eager' : 'lazy'} /></span>
+  <span class="pt__txt">
+    <span class="pt__title">{p.title}</span>
+    <span class="pt__side">
+      <span class="pt__note">{s.note}</span>
+      <span class="pt__meta"><span>{catName(p.cat)}, {p.place}</span><span>{s.partner[0]} with {s.partner[1]}</span><span>{s.time}</span></span>
+    </span>
+  </span>
+</a>
+<style>
+  .pt { display: block; border-radius: var(--r-md); }
+  .pt__media { display: block; aspect-ratio: var(--r, 4 / 5); overflow: hidden; border-radius: var(--r-md); background: #2a2a27; }
+  .pt__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .pt__txt { display: grid; gap: 0.75rem; margin-top: 1.4rem; }
+  .pt__title { font-size: var(--t-card); line-height: 1.25; font-weight: 500; letter-spacing: -0.015em; max-width: 17em; }
+  .pt__side { display: grid; gap: 1rem; }
+  .pt__note { font-size: 1rem; line-height: 1.55; color: var(--ink-2); max-width: 26em; }
+  .pt__meta { display: grid; gap: 0.15rem; font-size: 0.8125rem; line-height: 1.5; color: var(--ink-3); }
+</style>

@@ -4,6 +4,7 @@ import Cta from './Cta.astro';
 import Icon from './Icon.astro';
 import { works, slug } from '../data';
 import { link } from '../links';
+import { sizes, widths } from '../sizes';
 ---
 <section class="work wrap" id="work" aria-labelledby="work-h">
   <div class="work__head">
@@ -20,7 +21,7 @@ import { link } from '../links';
   <ul class="cards rv" data-cards>
     {works.map((w, i) => (
       <li class:list={['card frame', { 'is-on': i === 0 }]} data-card={i}>
-        <Picture formats={['avif']} fallbackFormat="webp" quality={60} class="card__img" style={w.pos ? `object-position:${w.pos}` : undefined} src={w.img} alt={w.alt} widths={[400, 700, 1000, 1300]} sizes="(min-width: 901px) 46vw, 92vw" loading="lazy" />
+        <Picture formats={['avif']} fallbackFormat="webp" quality={60} class="card__img" style={w.pos ? `object-position:${w.pos}` : undefined} src={w.img} alt={w.alt} widths={widths} sizes={sizes.card} loading="lazy" />
         <ul class="card__tags" aria-label="Tags">{w.tags.map((t) => <li>{t}</li>)}</ul>
         <div class="card__body">
           <h3 class="card__title">{w.title}</h3>
@@ -47,7 +48,7 @@ import { link } from '../links';
   .card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-lg); flex: 1 1 0; min-width: 0; transition: flex-grow .8s var(--ease); background: #2a2a27; }
   .card.is-on { flex-grow: 1.86; }
   .card__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-  .card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%); }
+  .card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(130% 75% at 100% 0%, rgba(8,8,10,.8) 0%, rgba(8,8,10,.55) 32%, rgba(8,8,10,.18) 62%, rgba(8,8,10,0) 80%), linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.6) 100%); } /* the corner behind the tags is darker, so they read on a bright sky too */
   .card__tags { position: absolute; top: 1.75rem; right: 1.75rem; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 18.125rem; }
   .card__tags li { height: 2.25rem; display: inline-flex; align-items: center; padding: 0 1rem; border-radius: 999px; font-size: 0.8125rem; color: rgba(255,255,255,.92); background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.32); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); white-space: nowrap; opacity: 0; transform: translateY(-8px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
   .card.is-on .card__tags li { opacity: 1; transform: none; transition-delay: .25s; }

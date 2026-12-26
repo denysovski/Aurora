@@ -5,17 +5,18 @@ import Steps from '../../components/Steps.astro';
 import Cta from '../../components/Cta.astro';
 import { link } from '../../links';
 import { slug } from '../../data';
-import hero from '../../assets/photos/icelandic-horses-dune-house.jpg';
-import a from '../../assets/photos/grey-horse-grazing.jpg';
+import { sizes, widths } from '../../sizes';
+import hero from '../../assets/photos/dune-house-landscape.jpg';
+import a from '../../assets/photos/weathered-timber-detail.jpg';
 import b from '../../assets/photos/dune-house-living-room.jpg';
 const values = [
   { t: 'Distance first', d: 'We start with the land, not with the drawing. If you can hear a road, we keep looking.' },
-  { t: 'Leave the land alone', d: 'Animals keep their paths, the grass keeps growing and the house takes only the space it needs.' },
+  { t: 'Leave the land alone', d: 'The old paths stay open, the grass keeps growing and the house takes only the space it needs.' },
   { t: 'Made to last', d: 'Simple shapes and honest timber, built for wind and salt, so the house gets better with age.' },
 ];
 ---
 <Page name="About our remote houses" description="AURORA builds timber houses in remote places near the ocean, for people who want silence and open land. How we work and what we care about."
-  hero={{ title: 'We go where the road ends, then we build', img: hero, alt: 'Four horses grazing in front of a timber house, with dark mountains and the sea behind' }}>
+  hero={{ title: 'We go where the road ends, then we build', img: hero, alt: 'A small timber house alone in wide green dunes with a forest and the sea behind it' }}>
   <section class="sec wrap split">
     <div class="body rv"><p>AURORA finds land by the ocean and builds houses on it. The places are different, the idea is the same: a warm home, a wide horizon and no neighbours in the window.</p></div>
     <div class="stack">
@@ -24,8 +25,8 @@ const values = [
     </div>
   </section>
   <section class="sec wrap pair">
-    <a class="pic frame" href={link(`projects/${slug('The Quietest Neighbours')}/`)}><Picture formats={['avif']} fallbackFormat="webp" quality={60} src={a} alt="A grey-brown horse grazing in the grass beside mossy rocks" widths={[480, 800, 1200]} sizes="(min-width: 901px) 38vw, 92vw" /></a>
-    <a class="pic frame" href={link(`projects/${slug('A Living Room Open to the Dunes')}/`)}><Picture formats={['avif']} fallbackFormat="webp" quality={60} src={b} alt="A living room with dark beams, a wood stove and glass walls facing the dunes" widths={[480, 900, 1400, 1800]} sizes="(min-width: 901px) 56vw, 92vw" /></a>
+    <a class="pic frame" href={link(`projects/${slug('Timber Shaped by the Wind')}/`)}><Picture formats={['avif']} fallbackFormat="webp" quality={60} src={a} alt="Weathered timber boards, a black window frame and a stone base" widths={widths} sizes={sizes.pair} /></a>
+    <a class="pic frame" href={link(`projects/${slug('A Living Room Open to the Dunes')}/`)}><Picture formats={['avif']} fallbackFormat="webp" quality={60} src={b} alt="A living room with dark beams, a wood stove and glass walls facing the dunes" widths={widths} sizes={sizes.pair} /></a>
   </section>
   <section class="sec wrap" aria-labelledby="val-h">
     <h2 class="sec__h rv" id="val-h">What we hold on to</h2>

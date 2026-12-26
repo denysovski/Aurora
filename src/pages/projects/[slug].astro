@@ -3,18 +3,46 @@ import Page from '../../layouts/Page.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Cta from '../../components/Cta.astro';
 import Icon from '../../components/Icon.astro';
+import { Picture } from 'astro:assets';
 import { projects, catName } from '../../data';
+import { detail } from '../../details';
+import { spec } from '../../specs';
+import { sizes, widths } from '../../sizes';
 import { link } from '../../links';
 export function getStaticPaths() { return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length], prev: projects[(i - 1 + projects.length) % projects.length] } })); }
 const { p, next, prev } = Astro.props;
 const more = projects.filter((x) => x.cat === p.cat && x.slug !== p.slug).slice(0, 3);
+const d = detail(p.title), s = spec(p.title);
+const sheet = [
+  { name: 'Dimensions', rows: s.size },
+  { name: 'The project', rows: [['Duration', s.time], ['People involved', s.people], ['Architect', s.architect], ['Lead coordinator', s.lead], s.partner] },
+];
 const tallPic = p.img.height > p.img.width;
 ---
 <Page crumbs={[{ name: 'Projects', path: 'projects/' }]} name={p.title} description={`${p.text} Remote house by the ocean, ${p.place}.`}
   hero={{ title: p.title, img: p.img, alt: p.alt, tall: true, pos: tallPic ? '50% 38%' : undefined, back: { href: link('projects/'), label: 'All projects' } }}>
   <section class="sec wrap split">
     <dl class="facts rv"><div><dt>Place</dt><dd>{p.place}</dd></div><div><dt>Category</dt><dd><a href={link(`services/${p.cat}/`)}>{catName(p.cat)}</a></dd></div></dl>
-    <div class="stack"><p class="lead rv">{p.text}</p><Cta class="rv" href={`${link('contact/')}?type=${p.cat}`} label="Plan something similar" /></div>
+    <div class="stack"><p class="lead rv">{p.text}</p>{d.more.map((t) => <p class="body rv">{t}</p>)}<Cta class="rv" href={`${link('contact/')}?type=${p.cat}`} label="Plan something similar" /></div>
+  </section>
+  <section class="sec wrap" aria-labelledby="mat-h">
+    <h2 class="sec__h rv" id="mat-h">What it is made of</h2>
+    <div class="made">
+      <div class="made__img pic"><Picture formats={['avif']} fallbackFormat="webp" quality={60} src={d.pic} alt={d.picAlt} widths={widths} sizes={sizes.detail} loading="lazy" /></div>
+      <dl class="made__list">{d.made.map((m) => <div class="rv"><dt>{m.name}</dt><dd>{m.text}</dd></div>)}</dl>
+    </div>
+  </section>
+  <section class="sec wrap sheet" aria-label="Project data">
+    {sheet.map((g) => (
+      <div class="sheet__g">
+        <h2 class="sec__h rv">{g.name}</h2>
+        <dl>{g.rows.map(([k, v]) => <div class="rv"><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+    ))}
+  </section>
+  <section class="sec wrap" aria-labelledby="ref-h">
+    <h2 class="sec__h rv" id="ref-h">What shaped it</h2>
+    <ul class="grid3 refs">{d.refs.map((r) => <li class="rv"><h3>{r.name}</h3><p>{r.text}</p></li>)}</ul>
   </section>
   <section class="sec wrap" aria-labelledby="m-h">
     <h2 class="sec__h rv" id="m-h">More from {catName(p.cat).toLowerCase()}</h2>
@@ -30,6 +58,28 @@ const tallPic = p.img.height > p.img.width;
   .facts { margin: 0; display: grid; gap: 1.25rem; }
   .facts dt { font-size: 0.875rem; color: var(--ink-2); } .facts dd { margin: 0.2rem 0 0; font-size: var(--t-card); font-weight: 500; }
   .facts a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .stack .lead + .body { margin-top: 0.5rem; }
+  .stack :global(.cta) { margin-top: 0.75rem; }
+  .made { display: grid; grid-template-columns: minmax(0, 1fr) 52.5%; gap: 2.5rem; align-items: stretch; }
+  .made__img { min-height: 100%; position: relative; border-radius: var(--r-lg); overflow: hidden; background: #2a2a27; }
+  .made__img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .made__list { margin: 0; }
+  .made__list div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0.5rem 2rem; padding: clamp(22px, 2.2vw, 56px) 0; border-top: 1px solid var(--line); }
+  .made__list div:last-child { border-bottom: 1px solid var(--line); }
+  .made__list dt { font-size: var(--t-card); line-height: 1.3; font-weight: 500; letter-spacing: -0.015em; }
+  .made__list dd { margin: 0; color: var(--ink-2); font-size: clamp(16px, 1.1vw, 22px); line-height: 1.6; }
+  /* the data sheet: the name on the left edge, the value on the right edge, both the same size */
+  .sheet { display: grid; gap: clamp(56px, 6.4vw, 164px); }
+  .sheet dl { margin-bottom: 0; }
+  .sheet dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: clamp(14px, 1.35vw, 34px) 0; border-top: 1px solid var(--line); font-size: clamp(20px, 2.2vw, 56px); line-height: 1.25; letter-spacing: -0.02em; }
+  .sheet dl div:last-child { border-bottom: 1px solid var(--line); }
+  .sheet dt { color: var(--ink-2); }
+  .sheet dd { margin: 0; text-align: right; font-weight: 500; }
+  .refs li { padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,.24); }
+  .refs h3 { font-size: var(--t-card); line-height: 1.3; font-weight: 500; letter-spacing: -0.015em; }
+  .refs p { margin-top: 0.6rem; color: var(--ink-2); font-size: clamp(16px, 1.1vw, 22px); line-height: 1.6; max-width: 28em; }
+  @media (max-width: 1100px) { .made__list div { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .made { grid-template-columns: 1fr; gap: 1.75rem; } .made__img { min-height: 0; aspect-ratio: 4 / 3; } }
   .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
   .pn a { display: grid; gap: 0.5rem; padding: 1.5rem 0; border-top: 1px solid rgba(255,255,255,.24); align-content: start; }
   .pn a:last-child { justify-items: end; text-align: right; }

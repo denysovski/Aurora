@@ -14,7 +14,7 @@ import { link } from '../links';
   <ul class="menu__list">
     {menuNav.map((n, i) => <li style={`--i:${i}`}><a href={link(n.href)} data-menu-link>{n.label}</a></li>)}
   </ul>
-  <div class="menu__foot"><Cta href={link('contact/')} label="Book a call" solid /></div>
+  <div class="menu__foot"><Cta href={`${link('contact/')}?type=call`} label="Book a call" solid /></div>
 </div>
 
 <style>

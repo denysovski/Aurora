@@ -17,7 +17,7 @@ const isHere = (h: string) => (h === '' ? here === link() : here.startsWith(link
     </ul>
   </nav>
   <div class="hdr__end">
-    <Cta class="hdr__cta" href={link('contact/')} label="Book a call" solid />
+    <Cta class="hdr__cta" href={`${link('contact/')}?type=call`} label="Book a call" solid />
     <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
       <span class="sr-only">Open menu</span><Icon name="menu" />
     </button>

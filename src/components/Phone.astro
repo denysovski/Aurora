@@ -1,0 +1,43 @@
+---
+/* Phone number with our own menu of country codes (src/assets/dial-codes.csv). The list itself is one template on the page. */
+interface Props { id: string; label?: string }
+const { id, label = 'Phone' } = Astro.props;
+---
+<div class="fld ph" data-dial>
+  <label for={id}>{label}</label>
+  <div class="ph__row">
+    <button class="ph__btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Country code" data-dial-btn>
+      <span data-dial-code>+1</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+    </button>
+    <input type="hidden" name="dial" value="+1" data-dial-value />
+    <input id={id} name="Phone" type="tel" inputmode="tel" autocomplete="tel-national" required data-msg="Please add a phone number." />
+  </div>
+  <div class="ph__pop" data-dial-pop hidden>
+    <input type="search" placeholder="Country or code" aria-label="Find a country" role="combobox" aria-expanded="true" aria-controls={`${id}-l`} aria-autocomplete="list" autocomplete="off" spellcheck="false" />
+    <ul id={`${id}-l`} role="listbox" aria-label="Country codes" data-lenis-prevent></ul>
+    <p data-dial-none hidden>No country found</p>
+  </div>
+  <p class="fld__err" id={`${id}-e`} hidden></p>
+</div>
+<style>
+  .ph { position: relative; }
+  .ph__row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.625rem; }
+  .ph__btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 0.6rem; min-width: 6.25rem; padding: 0 0.9rem 0 1rem; font-size: 1.0625rem; font-variant-numeric: tabular-nums; border: 1px solid rgba(255,255,255,.45); border-radius: var(--r-md); background: rgba(0,0,0,.2); white-space: nowrap; transition: border-color .25s, background .25s; }
+  .ph__btn:hover, .ph__btn[aria-expanded='true'] { border-color: #fff; background: rgba(0,0,0,.32); }
+  .ph__btn svg { width: 1.125rem; height: 1.125rem; flex: none; transition: transform .38s var(--ease); }
+  .ph__btn[aria-expanded='true'] svg { transform: rotate(180deg); }
+  .ph__pop { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 0.5rem); padding: 0.5rem; border-radius: var(--r-md); background: #1b1b20; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 24px 60px -20px rgba(0,0,0,.7); }
+  .ph__pop.is-up { top: auto; bottom: calc(100% - 1.4rem); }
+  .ph__pop[hidden] { display: none; }
+  .ph__pop input { width: 100%; font: inherit; font-size: 1rem; color: #fff; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 0.65rem 0.75rem 0.85rem; outline: none; border-radius: 0; -webkit-appearance: none; appearance: none; }
+  .ph__pop input:focus { border-bottom-color: #fff; }
+  .ph__pop ul { position: relative; margin-top: 0.4rem; max-height: 16.5rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.34) transparent; }
+  .ph__pop :global(li) { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0.75rem; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+  .ph__pop :global(li[hidden]) { display: none; }
+  .ph__pop :global(li span:last-child) { color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ph__pop :global(li:hover), .ph__pop :global(li.is-at) { background: rgba(255,255,255,.08); }
+  .ph__pop :global(li[aria-selected='true']) { background: #fff; color: var(--bg); }
+  .ph__pop :global(li[aria-selected='true'] span:last-child) { color: inherit; }
+  .ph__pop p { padding: 0.9rem 0.75rem; color: var(--ink-2); }
+</style>

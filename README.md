@@ -16,17 +16,21 @@
 
 <br />
 
-| | |
-| --- | --- |
-| <img src="docs/projects.jpg" alt="Projects page with photographs of the house, the horses and the interior" /> | <img src="docs/project.jpg" alt="A project page with a living room open to the dunes" /> |
+<div align="center">
+
+<img src="docs/projects.jpg" width="49%" alt="Projects page with photographs of the house, the terrace and the interior" />
+<img src="docs/project.jpg" width="49%" alt="A project page with a living room open to the dunes" />
+
+</div>
 
 ## What it does
 
 - **A loader that tells the truth.** The four shapes of the logo fill as the code, the font and the photo really arrive. Then the photo opens out of the logo.
 - **Pages without reloads.** The navigation stays on screen the whole time, and a clicked photo grows into the top of the next page.
 - **A bar that travels with you.** Wide at the top, compact as soon as you scroll.
-- **Every place has its own page**, with a story, related photos and the next project.
-- **A year in the house.** Four seasons to walk through, from horses in spring to snow by the sea.
+- **Every place has its own page**, with a story, the materials, what shaped it, related photos and the next project.
+- **A year in the house.** Four seasons to walk through, from breakfast outside in spring to snow by the sea.
+- **One question first.** The contact page asks what you need and shows only the fields for that answer, with its own menu of country codes.
 - **Works everywhere.** From wide desktops down to the cover screen of a Galaxy Fold, by touch, mouse and keyboard. Visitors who prefer less motion get a calm version.
 
 ## Fast and easy to find
@@ -42,4 +46,4 @@
 
 ## Photos
 
-All photographs were generated with **Google Nano Banana 3**, Google's newest image model. The house, the horses and the rooms do not exist, and neither does the company: AURORA is a design project and its contact details are sample content.
+All photographs were generated with **Google Nano Banana 3**, Google's newest image model. The house, the land and the rooms do not exist, and neither does the company: AURORA is a design project and its contact details are sample content.
