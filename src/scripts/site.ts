@@ -165,10 +165,8 @@ function expertise() {
     return best;
   };
   const update = (panel: HTMLElement) => {
-    const track = $('[data-track]', panel)!; const slides = $$<HTMLElement>('.exp__slide', track);
-    const i = index(track); const s = slides[i];
-    const title = $('[data-cap-title]', panel)!, place = $('[data-cap-place]', panel)!;
-    if (title.textContent !== s.dataset.title) { title.textContent = s.dataset.title!; place.textContent = s.dataset.place!; }
+    const track = $('[data-track]', panel)!, i = index(track);
+    $$('[data-cap]', panel).forEach((c, k) => c.classList.toggle('is-on', k === i));
     const max = track.scrollWidth - track.clientWidth - 2;
     ($('[data-prev]', panel) as HTMLButtonElement).disabled = track.scrollLeft <= 2;
     ($('[data-next]', panel) as HTMLButtonElement).disabled = track.scrollLeft >= max;
@@ -447,21 +445,14 @@ function header() {
   const h = $('[data-hdr]'); if (!h || h.dataset.on) { markPage(); return; }
   h.dataset.on = '1';
   const ul = $('[data-hdr-nav]', h)!, ind = $('[data-hdr-ind]', h)!, links = $$<HTMLAnchorElement>('a', ul);
-  let over: HTMLElement | null = null;
   const place = (smooth = true) => {
-    const a = over ?? links.find((x) => x.hasAttribute('aria-current'));
+    const a = links.find((x) => x.hasAttribute('aria-current'));
     ind.style.opacity = a ? '1' : '0'; if (!a) return;
     // first appearance and resizing follow at once, everything else glides
     ind.style.transitionProperty = smooth && ind.offsetWidth ? '' : 'opacity';
     const li = a.parentElement!;
     ind.style.width = `${li.offsetWidth}px`; ind.style.transform = `translateX(${li.offsetLeft}px)`;
   };
-  links.forEach((a) => {
-    a.addEventListener('pointerenter', () => { if (finePointer.matches) { over = a; place(); } });
-    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) { over = a; place(); } });
-    a.addEventListener('blur', () => { over = null; place(); });
-  });
-  ul.addEventListener('pointerleave', () => { over = null; place(); });
   new ResizeObserver(() => place(false)).observe(ul);
   // two thresholds, so the bar never flickers between its sizes
   let hold = false;
@@ -470,7 +461,7 @@ function header() {
   markPage = (path = location.pathname) => {
     const at = path.replace(/\/?$/, '/'), home = links[0].pathname;
     links.forEach((a) => { if (a.pathname === home ? at === home : at.startsWith(a.pathname)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    over = null; size(); place();
+    size(); place();
   };
   // The router puts the bar into the new page, and that would cut its movement short: the wide bar would just be there.
   // So the state is kept over the change, and the bar opens (and the bubble glides on) as soon as the new page is drawn.

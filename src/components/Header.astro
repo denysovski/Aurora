@@ -42,9 +42,9 @@ const isHere = (h: string) => (h === '' ? here === link() : here.startsWith(link
   /* centred on the bar itself, so the changing width of the logo and the button never pushes the links aside */
   .hdr__nav { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
   .hdr__nav ul { position: relative; display: flex; align-items: center; height: 3rem; padding: 0 4px; border-radius: 999px; background: rgba(24,23,28,.26); border: 1px solid rgba(255,255,255,.18); -webkit-backdrop-filter: blur(0.875rem) saturate(1.2); backdrop-filter: blur(0.875rem) saturate(1.2); transition: background-color .5s var(--ease), border-color .5s var(--ease); }
-  .hdr__nav a { position: relative; display: block; padding: 0 clamp(16px, 2vw, 48px); line-height: 3rem; font-size: 0.9375rem; font-weight: 500; white-space: nowrap; color: rgba(255,255,255,.8); border-radius: 999px; transition: color .3s var(--ease), padding var(--t); }
-  .hdr__nav a:hover, .hdr__nav a[aria-current] { color: #fff; }
-  /* glides to the link under the pointer and back to the current page */
+  .hdr__nav a { position: relative; display: block; padding: 0 clamp(16px, 2vw, 48px); line-height: 3rem; font-size: 0.9375rem; font-weight: 500; white-space: nowrap; color: rgba(255,255,255,.68); border-radius: 999px; transition: color .45s cubic-bezier(.4, 0, .2, 1), padding var(--t); }
+  .hdr__nav a:is(:hover, :focus-visible, [aria-current]) { color: #fff; }
+  /* marks the page you are on, and glides only when you go to another one; other links just turn white under the pointer */
   .hdr__ind { position: absolute; left: 0; top: 4px; bottom: 4px; width: 0; border-radius: 999px; background: rgba(255,255,255,.17); opacity: 0; transition: transform .5s var(--ease), width .5s var(--ease), opacity .3s; }
   .hdr__end { justify-self: end; display: flex; align-items: center; gap: 8px; }
   .hdr :global(.hdr__cta .cta__pill) { height: var(--cta); padding: 0 2rem; transition: height var(--t), padding var(--t), font-size var(--t), background .4s var(--ease); }
