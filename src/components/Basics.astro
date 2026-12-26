@@ -1,0 +1,33 @@
+---
+import Cta from './Cta.astro';
+import { basics } from '../living';
+import { link } from '../links';
+---
+<section class="basics wrap" id="basics" aria-labelledby="bs-h">
+  <div class="basics__head">
+    <p class="label rv"><span>(04)</span><span>How It Works</span></p>
+    <h2 class="duo rv" id="bs-h"><b>Light, water, warmth</b> and a good connection. What the house does <b>on its own</b> every day</h2>
+  </div>
+  <dl class="basics__list">
+    {basics.map((b) => <div class="rv"><dt>{b.name}</dt><dd class="basics__txt">{b.text}</dd><dd class="basics__val">{b.value}</dd></div>)}
+  </dl>
+  <Cta class="rv" href={link('faq/')} label="More answers" />
+</section>
+<style>
+  .basics { padding-top: clamp(80px, 12.15vw, 311.04px); }
+  .basics__head { display: grid; grid-template-columns: minmax(0, 1fr) 52.5%; gap: 2.5rem; align-items: start; }
+  .basics .duo { max-width: 14.4em; }
+  .basics__list { margin: clamp(36px, 4.1vw, 105px) 0 clamp(28px, 3vw, 76px); }
+  .basics__list div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem) minmax(0, 1fr); gap: 0.5rem 2.5rem; align-items: baseline; padding: clamp(20px, 1.9vw, 48px) 0; border-top: 1px solid var(--line); }
+  .basics__list div:last-child { border-bottom: 1px solid var(--line); }
+  .basics__list dt, .basics__val { font-size: var(--t-row); line-height: 1.35; letter-spacing: -0.02em; }
+  .basics__list dt { font-weight: 500; }
+  .basics__list dd { margin: 0; }
+  .basics__txt { color: var(--ink-2); font-size: clamp(16px, 1.1vw, 22px); line-height: 1.6; }
+  .basics__val { text-align: right; color: var(--ink-2); }
+  @media (max-width: 900px) {
+    .basics__head { grid-template-columns: 1fr; gap: 20px; }
+    .basics__list div { grid-template-columns: minmax(0, 1fr); }
+    .basics__val { text-align: left; font-size: 1.0625rem; color: var(--ink); grid-row: 2; }
+  }
+</style>

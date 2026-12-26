@@ -3,7 +3,7 @@ import Page from '../../layouts/Page.astro';
 import { faq } from '../../data';
 import { faqPage } from '../../seo';
 ---
-<Page schema={[faqPage(faq)]} name="Questions about remote living" description="Answers about remote land, off-grid power and water, storms, winter access and how to start building a house by the ocean with AURORA." hero={{ title: 'Good to know before you move away' }}>
+<Page schema={[faqPage(faq)]} name="Questions about remote living" description="Can the house join the grid, is rainwater safe to drink, does the internet work and who clears the road? Answers about living in a house by the ocean." hero={{ title: 'Good to know before you move away' }}>
   <section class="wrap fq" data-faq>
     {faq.map((f, i) => <details class="rv" name="faq" open={i === 0}><summary>{f.q}<i aria-hidden="true"></i></summary><div class="fq__a"><p>{f.a}</p></div></details>)}
   </section>

@@ -15,7 +15,7 @@ import { NAME, studio, website } from '../seo';
 interface Props { title?: string; description?: string; image?: ImageMetadata; imageAlt?: string; schema?: object[]; noindex?: boolean }
 const {
   title = 'AURORA · Remote houses by the ocean, built for silence',
-  description = 'AURORA finds land and builds timber houses in remote places near the ocean. Off-grid homes with open land, wide views and no neighbours. Book a call.',
+  description = 'AURORA finds land and builds timber houses in remote places near the ocean. Own power, water and internet, wide views and everything planned for you. Book a call.',
   image = heroImg, imageAlt = 'A dark timber house behind tall dune grass under a grey sky', schema = [], noindex = false,
 } = Astro.props;
 const og = await getImage({ src: image, width: 1200, height: 630, format: 'jpg', fit: 'cover', quality: 80 });

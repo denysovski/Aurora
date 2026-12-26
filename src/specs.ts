@@ -6,7 +6,7 @@ const box = (h: string, w: string, d: string, last: Row): Row[] => [['Height', `
 const IDA = 'Ida Norvang', EMIL = 'Emil Harsund', KLARA = 'Klara Wintheim', OSKAR = 'Oskar Lindhavn';
 
 const specs: Record<string, Spec> = {
-  'Lonely Life in the Dunes': s(box('4.6', '18.2', '7.4', ['Plot', '3.8 ha']), '7 months', '20+ people', IDA, KLARA, ['Land survey', 'Hav & Sand'], 'Three seasons of walking before the first line on paper.', '50% 60%'),
+  'Lonely Life in the Dunes': s(box('4.6', '18.2', '7.4', ['Plot', '3.8 ha']), '7 months', '20+ people', IDA, KLARA, ['Land survey', 'Hav & Sand'], 'The well came first, the house second.', '50% 60%'),
   'A Roof between the Dunes and the Sea': s(box('4.4', '24.0', '6.2', ['Floor area', '138 m²']), '14 months', '40+ people', IDA, OSKAR, ['Timber frame', 'Tarn Joinery'], 'One room deep, so every window gets the horizon.', '50% 50%'),
   'Silent House in the Dune Grass': s(box('4.2', '19.6', '8.0', ['Floor area', '142 m²']), '16 months', '50+ people', EMIL, KLARA, ['Planting', 'Marram Works'], 'The grass was put back by hand, tuft by tuft.', '50% 50%'),
   'A Table at the Edge of the Dunes': s(box('3.1', '9.4', '5.6', ['Terrace area', '53 m²']), '4 months', '15+ people', EMIL, OSKAR, ['Decking', 'Tarn Joinery'], 'The room that gets used most has only two walls.', '42% 50%'),
@@ -22,7 +22,7 @@ const specs: Record<string, Spec> = {
   'Waking Up with the Dunes': s(box('3.4', '5.8', '4.6', ['Floor area', '27 m²']), '4 months', '15+ people', EMIL, KLARA, ['Linen', 'Undyed'], 'The first thing you see is the weather.', '62% 50%'),
   'A Long Table under Dark Beams': s([['Height', '0.74 m'], ['Length', '3.2 m'], ['Width', '1.05 m'], ['Seats', '10']], '10 weeks', '10+ people', EMIL, OSKAR, ['Table', 'Tarn Joinery'], 'Two boards, one beam above and room for ten.', '66% 50%'),
   'Moments Framed by Glass Walls': s(box('3.6', '7.2', '5.4', ['Glass', '31 m²']), '6 months', '25+ people', IDA, KLARA, ['Stove', 'Iron & Ember'], 'The best seat in the house can be carried around.', '55% 50%'),
-  'A Bath with a View of the Sea': s(box('3.2', '4.6', '3.8', ['Floor area', '17 m²']), '4 months', '15+ people', EMIL, OSKAR, ['Slate', 'Low Tide Stone'], 'Nobody walks past, so the glass stays clear.', '74% 50%'),
+  'A Bath with a View of the Sea': s(box('3.2', '4.6', '3.8', ['Floor area', '17 m²']), '4 months', '15+ people', EMIL, OSKAR, ['Slate', 'Low Tide Stone'], 'Slate that turns almost black when it gets wet.', '74% 50%'),
   'A Sofa with a View': s([['Seat height', '0.41 m'], ['Length', '3.1 m'], ['Depth', '1.08 m'], ['Linen', '24 m']], '9 weeks', '5+ people', IDA, KLARA, ['Upholstery', 'Undyed'], 'Slightly too long, on purpose.', '45% 50%'),
 };
 export const spec = (title: string) => { const x = specs[title]; if (!x) throw new Error(`No specs for "${title}"`); return x; };
