@@ -8,6 +8,8 @@
 
 [**See it live →**](https://denysovski.github.io/Aurora/)
 
+<sub>A website design concept. The company and all its data are fictional.</sub>
+
 <br />
 
 <a href="https://denysovski.github.io/Aurora/"><img src="docs/home.jpg" alt="AURORA home page: a dark timber house in dune grass under the headline Houses by the ocean, far away from everyone else" /></a>
@@ -46,4 +48,8 @@
 
 ## Photos
 
-All photographs were generated with **Google Nano Banana 3**, Google's newest image model. The house, the land and the rooms do not exist, and neither does the company: AURORA is a design project and its contact details are sample content.
+All photographs were generated with **Google Nano Banana 3**, Google's newest image model.
+
+## A design concept
+
+AURORA is only a concept of a website design, not a real project. The company does not exist, and all the data on the site is made up: the houses, the land, the names of people and firms, the measurements, the numbers and the contact details. Any resemblance to real people, companies or places is purely coincidental.
