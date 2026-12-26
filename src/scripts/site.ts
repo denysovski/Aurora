@@ -24,37 +24,26 @@ function hero() {
   const thumbs = $$<HTMLButtonElement>('[data-hero-go]', root);
   const bar = $('[data-hero-bar]', root)!;
   const n = imgs.length, DUR = 7000;
-  imgs[0].decode().catch(() => {}).finally(() => setTimeout(() => root.classList.add('is-ready'), 1500));
+  imgs[0].decode().catch(() => {}).finally(() => setTimeout(() => {
+    root.classList.add('is-ready');
+    // the other photos are decoded ahead, so a change never has to wait for one
+    imgs.slice(1).forEach((im) => { im.loading = 'eager'; im.decode().catch(() => {}); });
+  }, 1500));
   const deck = $('[data-hero-thumbs]', root)!;
   let cur = 0, start = performance.now(), raf = 0, hiddenAt = 0, shown = 0, from = 0;
 
-  /** The cards are a queue: the first one becomes the photo, the rest move up and the story that just ended joins the end. */
-  const go = (i: number, picked = false) => {
-    const prev = cur; cur = (i + n) % n; if (cur === prev) { start = performance.now(); return; }
+  /** The cards are a queue: the first one becomes the photo, the next moves up and the story that just ended joins the end. */
+  const go = (i: number) => {
+    const prev = cur; cur = (i + n) % n; start = performance.now(); if (cur === prev) return;
+    from = shown;
     imgs.forEach((im, k) => { im.classList.toggle('is-on', k === cur); im.alt = k === cur ? im.dataset.alt || '' : ''; });
-    const leaving = thumbs[cur], order = Array.from({ length: n - 1 }, (_, k) => thumbs[(cur + 1 + k) % n]);
-    const x0 = new Map(order.filter((t) => !t.hidden).map((t) => [t, t.getBoundingClientRect().left]));
-    const spot = { left: leaving.offsetLeft, top: leaving.offsetTop, width: leaving.offsetWidth, height: leaving.offsetHeight };
-    const focused = document.activeElement === leaving;
-    thumbs.forEach((t) => { t.getAnimations().forEach((a) => a.cancel()); t.removeAttribute('style'); t.inert = false; });
-    order.forEach((t, pos) => { t.hidden = false; t.style.order = String(pos); });
-    if (picked) deck.scrollLeft = 0;
-    if (reduce) leaving.hidden = true;
-    else {
-      const ease = 'cubic-bezier(.65, 0, .2, 1)';
-      // the card that became the photo stays in its place while it fades out
-      Object.assign(leaving.style, { position: 'absolute', left: `${spot.left}px`, top: `${spot.top}px`, width: `${spot.width}px`, height: `${spot.height}px` });
-      leaving.inert = true;
-      leaving.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease-out', fill: 'forwards' })
-        .finished.then((a) => { leaving.hidden = true; leaving.inert = false; leaving.removeAttribute('style'); a.cancel(); }).catch(() => {});
-      order.forEach((t) => {
-        const was = x0.get(t), now = t.getBoundingClientRect().left;
-        if (was === undefined) t.animate([{ opacity: 0, transform: 'translateX(3rem)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 260, easing: ease, fill: 'backwards' });
-        else if (Math.abs(was - now) > 1) t.animate([{ transform: `translateX(${was - now}px)` }, { transform: 'none' }], { duration: 900, delay: 120, easing: ease, fill: 'backwards' });
-      });
-    }
-    if (focused) order[0].focus({ preventScroll: true });
-    start = performance.now(); from = shown;
+    const focused = document.activeElement === thumbs[cur], slot = (k: number) => (k - cur - 1 + n) % n;
+    deck.classList.add('is-live');
+    // the coming card is put next to its place first, then everything moves in one go
+    const fresh = thumbs[prev]; fresh.classList.add('is-new'); fresh.dataset.slot = String(slot(prev)); void fresh.offsetWidth;
+    fresh.classList.remove('is-new');
+    thumbs.forEach((t, k) => { t.dataset.slot = k === cur ? 'off' : String(slot(k)); t.inert = k === cur; });
+    if (focused) thumbs[(cur + 1) % n].focus({ preventScroll: true });
   };
 
   const tick = (t: number) => {
@@ -68,7 +57,7 @@ function hero() {
     if (p >= 1 && !reduce) go(cur + 1);
     raf = requestAnimationFrame(tick);
   };
-  thumbs.forEach((t) => t.addEventListener('click', () => go(Number(t.dataset.heroGo), true)));
+  thumbs.forEach((t) => t.addEventListener('click', () => go(Number(t.dataset.heroGo))));
   // always running; only a browser tab in the background stops it, because nothing is drawn there
   document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = performance.now(); else start += performance.now() - hiddenAt; }, { signal: life.signal });
   raf = requestAnimationFrame(tick);

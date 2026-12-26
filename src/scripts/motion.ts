@@ -91,7 +91,7 @@ function load(morph: boolean, first: boolean) {
     all('.ld i').forEach((el, i) => play(el, [{ transform: 'none', opacity: 1 }, { transform: `translate(${i % 2 ? 40 : -40}px, ${i > 1 ? 40 : -40}px)`, opacity: 0 }], 520, 'cubic-bezier(.5, 0, .6, 1)')
       ?.finished.then(() => { el.style.opacity = '0'; if (i === 3) one('.ld')?.remove(); }).catch(() => {}));
   }
-  // Glass only fades, each piece by itself. Moving it makes the browser blur a new area every frame, which shimmers,
+  // Glass only fades, each piece by itself. Moving blurred glass makes the browser blur a new area every frame, which shimmers,
   // and a half-transparent parent would switch the blur off until the end.
   const glass = { opacity: 1, duration: 1.3, ease: 'sine.inOut', clearProps: 'opacity' };
   // the photo lands bright and then darkens behind the words
@@ -100,7 +100,7 @@ function load(morph: boolean, first: boolean) {
     .fromTo('.rise', { y: 26, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, clearProps: 'transform,opacity' }, t + 0.3)
     .fromTo('.hero__tags a', { opacity: 0 }, { ...glass, duration: 1, stagger: 0.06 }, t + 0.35)
     .fromTo('.hero__progress', { opacity: 0 }, { opacity: 1, clearProps: 'opacity' }, t + 0.5)
-    .fromTo('.hero__thumbs .thumb:not([hidden])', { opacity: 0 }, { ...glass, stagger: 0.18 }, t + 0.6);
+    .fromTo('.hero__thumbs .thumb:not([data-slot="off"])', { opacity: 0 }, { ...glass, stagger: 0.18 }, t + 0.6);
 }
 
 function scroll() {
@@ -169,7 +169,7 @@ export function motion(lenis: Lenis, flight: Promise<unknown> | null = null) {
 
   // take over the hidden start state from the stylesheet, then play once the font is in
   const c = (ctx = gsap.context(() => {
-    gsap.set('.rv, .rise, .pic, .hero__title, .hero__tags a, .hero__progress, .hero__thumbs .thumb:not([hidden])', { opacity: 0 });
+    gsap.set('.rv, .rise, .pic, .hero__title, .hero__tags a, .hero__progress, .hero__thumbs .thumb:not([data-slot="off"])', { opacity: 0 });
     if (one('.hero') && !morph) gsap.set('.hero', { clipPath: 'inset(7% 5% 7% 5% round 28px)' });
     if (morph) gsap.set('.ph__shade', { opacity: 0 });
   }));
